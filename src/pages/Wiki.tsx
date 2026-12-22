@@ -24,6 +24,27 @@ import Pagination from "@components/Wiki/Pagination";
 
 type WikiContentType = "items" | "creatures" | "perks";
 
+const ITEMS_PER_PAGE = 12;
+
+const parseWikiParams = (search: string) => {
+  const parsed = queryString.parse(search);
+
+  const type = parsed.type;
+  const contentType: WikiContentType =
+    type === "items" || type === "creatures" || type === "perks"
+      ? type
+      : "items";
+
+  const categoryFilter =
+    typeof parsed.category === "string" && parsed.category !== ""
+      ? parsed.category
+      : "All";
+
+  const searchText = typeof parsed.s === "string" ? parsed.s : "";
+
+  return { contentType, categoryFilter, searchText };
+};
+
 const Wiki = () => {
   const location = useLocation();
   const navigate = useNavigate();
@@ -31,32 +52,38 @@ const Wiki = () => {
   const domain = getDomain();
   const wikiCanonical = `${domain}/wiki`;
   const wikiDescription = t("seo.wiki.description");
-  const [contentType, setContentType] = useState<WikiContentType>("items");
+  const { contentType, categoryFilter, searchText: appliedSearch } =
+    useMemo(() => parseWikiParams(location.search), [location.search]);
   const [wikiLastUpdate, setWikiLastUpdate] = useState<string>();
 
   // Items state
   const [items, setItems] = useState<Item[]>([]);
-  const [filteredItems, setFilteredItems] = useState<Item[]>([]);
-  const [displayedItems, setDisplayedItems] = useState<Item[]>([]);
 
   // Creatures state
   const [creatures, setCreatures] = useState<Creature[]>([]);
-  const [filteredCreatures, setFilteredCreatures] = useState<Creature[]>([]);
-  const [displayedCreatures, setDisplayedCreatures] = useState<Creature[]>([]);
 
   // Perks state
   const [perks, setPerks] = useState<Perk[]>([]);
-  const [filteredPerks, setFilteredPerks] = useState<Perk[]>([]);
-  const [displayedPerks, setDisplayedPerks] = useState<Perk[]>([]);
 
   // Common state
-  const [searchText, setSearchText] = useState<string>("");
-  const [categories, setCategories] = useState<string[]>([]);
-  const [categoryFilter, setCategoryFilter] = useState<string>("All");
+  const [searchText, setSearchText] = useState<string>(appliedSearch);
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [currentPage, setCurrentPage] = useState<number>(1);
-  const [hasMore, setHasMore] = useState<boolean>(true);
-  const ITEMS_PER_PAGE = 12;
+
+  // Keep the search input in sync with history navigation
+  useEffect(() => {
+    setSearchText(appliedSearch);
+  }, [appliedSearch]);
+
+  // Reset pagination when the active filters change
+  const filterKey = `${contentType}|${categoryFilter}|${appliedSearch}`;
+  const [lastFilterKey, setLastFilterKey] = useState(filterKey);
+  useEffect(() => {
+    if (lastFilterKey !== filterKey) {
+      setLastFilterKey(filterKey);
+      setCurrentPage(1);
+    }
+  }, [filterKey, lastFilterKey]);
 
   // Extract categories from data items
   const extractCategories = useCallback(
@@ -74,211 +101,151 @@ const Wiki = () => {
     [],
   );
 
-  // Update state with fetched items data
-  const processItemsData = useCallback(
-    (fetchedItems: Item[]) => {
-      const allCategories = extractCategories(fetchedItems);
-
-      setItems(fetchedItems);
-      setCategories(allCategories);
-      setFilteredItems(fetchedItems);
-      setDisplayedItems(fetchedItems.slice(0, ITEMS_PER_PAGE));
-      setHasMore(fetchedItems.length > ITEMS_PER_PAGE);
-    },
-    [extractCategories],
-  );
-
-  // Update state with fetched creatures data
-  const processCreaturesData = useCallback(
-    (fetchedCreatures: Creature[]) => {
-      const allCategories = extractCategories(fetchedCreatures);
-
-      setCreatures(fetchedCreatures);
-      setCategories(allCategories);
-      setFilteredCreatures(fetchedCreatures);
-      setDisplayedCreatures(fetchedCreatures.slice(0, ITEMS_PER_PAGE));
-      setHasMore(fetchedCreatures.length > ITEMS_PER_PAGE);
-    },
-    [extractCategories],
-  );
-
-  // Update state with fetched perks data
-  const processPerksData = useCallback((fetchedPerks: Perk[]) => {
-    // Perks don't have categories in the JSON, so we set empty categories
-    setPerks(fetchedPerks);
-    setCategories([]);
-    setFilteredPerks(fetchedPerks);
-    setDisplayedPerks(fetchedPerks.slice(0, ITEMS_PER_PAGE));
-    setHasMore(fetchedPerks.length > ITEMS_PER_PAGE);
-  }, []);
+  const categories = useMemo(() => {
+    if (contentType === "items") {
+      return extractCategories(items);
+    }
+    if (contentType === "creatures") {
+      return extractCategories(creatures);
+    }
+    return [];
+  }, [contentType, items, creatures, extractCategories]);
 
   useEffect(() => {
+    let cancelled = false;
+
     const loadData = async () => {
       setIsLoading(true);
       try {
         if (contentType === "items") {
           const fetchedItems = await getItems();
-          if (fetchedItems != null) {
-            processItemsData(fetchedItems);
+          if (!cancelled && fetchedItems != null) {
+            setItems(fetchedItems);
           }
         } else if (contentType === "creatures") {
           const fetchedCreatures = await getCreatures();
-          if (fetchedCreatures != null) {
-            processCreaturesData(fetchedCreatures);
+          if (!cancelled && fetchedCreatures != null) {
+            setCreatures(fetchedCreatures);
           }
         } else if (contentType === "perks") {
           const fetchedPerks = await getPerks();
-          if (fetchedPerks != null) {
-            processPerksData(fetchedPerks);
+          if (!cancelled && fetchedPerks != null) {
+            setPerks(fetchedPerks);
           }
         }
       } catch (error) {
         console.error(`Error fetching ${contentType}:`, error);
       } finally {
-        setIsLoading(false);
+        if (!cancelled) {
+          setIsLoading(false);
+        }
       }
     };
 
     const fetchWikiUpdate = async () => {
       const lastUpdate = await getWikiLastUpdate();
-      setWikiLastUpdate(lastUpdate);
+      if (!cancelled) {
+        setWikiLastUpdate(lastUpdate);
+      }
     };
 
     loadData();
     fetchWikiUpdate();
-  }, [contentType, processItemsData, processCreaturesData, processPerksData]);
 
-  const searchContent = useCallback(
-    (search: string, category: string) => {
-      if (contentType === "items") {
-        let filtered = items;
+    return () => {
+      cancelled = true;
+    };
+  }, [contentType]);
 
-        if (category && category !== "All") {
-          filtered = filtered.filter((item) => item.category === category);
-        }
-
-        if (search.trim()) {
-          const searchTerms = search.toLowerCase().split(" ").filter(Boolean);
-
-          filtered = filtered.filter((it) => {
-            const itemName = t(it.name).toLowerCase();
-            return searchTerms.every((term) => itemName.includes(term));
-          });
-        }
-
-        setFilteredItems(filtered);
-        setCurrentPage(1);
-        setDisplayedItems(filtered.slice(0, ITEMS_PER_PAGE));
-        setHasMore(filtered.length > ITEMS_PER_PAGE);
-      } else if (contentType === "creatures") {
-        let filtered = creatures;
-
-        if (category && category !== "All") {
-          filtered = filtered.filter(
-            (creature) => creature.category === category,
-          );
-        }
-
-        if (search.trim()) {
-          const searchTerms = search.toLowerCase().split(" ").filter(Boolean);
-
-          filtered = filtered.filter((cr) => {
-            const creatureName = t(cr.name, { ns: "creatures" }).toLowerCase();
-            return searchTerms.every((term) => creatureName.includes(term));
-          });
-        }
-
-        setFilteredCreatures(filtered);
-        setCurrentPage(1);
-        setDisplayedCreatures(filtered.slice(0, ITEMS_PER_PAGE));
-        setHasMore(filtered.length > ITEMS_PER_PAGE);
-      } else if (contentType === "perks") {
-        let filtered = perks;
-
-        // Perks don't have categories, so we skip category filtering
-
-        if (search.trim()) {
-          const searchTerms = search.toLowerCase().split(" ").filter(Boolean);
-
-          filtered = filtered.filter((perk) => {
-            const perkName = perk.name.toLowerCase();
-            const perkDescription = perk.description.toLowerCase();
-            return searchTerms.every(
-              (term) =>
-                perkName.includes(term) || perkDescription.includes(term),
-            );
-          });
-        }
-
-        setFilteredPerks(filtered);
-        setCurrentPage(1);
-        setDisplayedPerks(filtered.slice(0, ITEMS_PER_PAGE));
-        setHasMore(filtered.length > ITEMS_PER_PAGE);
-      }
-    },
-    [items, creatures, perks, t, contentType],
-  );
-
-  useEffect(() => {
-    if (location?.search) {
-      const parsed = queryString.parse(location.search);
-
-      if (
-        parsed?.type &&
-        (parsed.type === "items" ||
-          parsed.type === "creatures" ||
-          parsed.type === "perks")
-      ) {
-        setContentType(parsed.type);
-      }
-
-      // Read the category parameter from URL
-      if (parsed?.category && typeof parsed.category === "string") {
-        setCategoryFilter(parsed.category);
-      } else {
-        setCategoryFilter("All");
-      }
-
-      if (parsed?.s) {
-        setSearchText(String(parsed.s));
-        // Use the category from URL if available, or "All" if not
-        const categoryToUse = parsed?.category
-          ? String(parsed.category)
-          : "All";
-        searchContent(String(parsed.s), categoryToUse);
-      } else {
-        setSearchText("");
-      }
+  const filteredItems = useMemo(() => {
+    if (contentType !== "items") {
+      return [];
     }
-  }, [location, searchContent]);
+    let filtered = items;
+
+    if (categoryFilter !== "All") {
+      filtered = filtered.filter((item) => item.category === categoryFilter);
+    }
+
+    const search = appliedSearch.trim().toLowerCase();
+    if (search) {
+      const searchTerms = search.split(" ").filter(Boolean);
+      filtered = filtered.filter((it) => {
+        const itemName = t(it.name).toLowerCase();
+        return searchTerms.every((term) => itemName.includes(term));
+      });
+    }
+
+    return filtered;
+  }, [contentType, items, categoryFilter, appliedSearch, t]);
+
+  const filteredCreatures = useMemo(() => {
+    if (contentType !== "creatures") {
+      return [];
+    }
+    let filtered = creatures;
+
+    if (categoryFilter !== "All") {
+      filtered = filtered.filter(
+        (creature) => creature.category === categoryFilter,
+      );
+    }
+
+    const search = appliedSearch.trim().toLowerCase();
+    if (search) {
+      const searchTerms = search.split(" ").filter(Boolean);
+      filtered = filtered.filter((cr) => {
+        const creatureName = t(cr.name, { ns: "creatures" }).toLowerCase();
+        return searchTerms.every((term) => creatureName.includes(term));
+      });
+    }
+
+    return filtered;
+  }, [contentType, creatures, categoryFilter, appliedSearch, t]);
+
+  const filteredPerks = useMemo(() => {
+    if (contentType !== "perks") {
+      return [];
+    }
+    let filtered = perks;
+
+    const search = appliedSearch.trim().toLowerCase();
+    if (search) {
+      const searchTerms = search.split(" ").filter(Boolean);
+      filtered = filtered.filter((perk) => {
+        const perkName = perk.name.toLowerCase();
+        const perkDescription = perk.description.toLowerCase();
+        return searchTerms.every(
+          (term) => perkName.includes(term) || perkDescription.includes(term),
+        );
+      });
+    }
+
+    return filtered;
+  }, [contentType, perks, appliedSearch]);
+
+  const displayedItems = useMemo(
+    () => filteredItems.slice(0, currentPage * ITEMS_PER_PAGE),
+    [filteredItems, currentPage],
+  );
+  const displayedCreatures = useMemo(
+    () => filteredCreatures.slice(0, currentPage * ITEMS_PER_PAGE),
+    [filteredCreatures, currentPage],
+  );
+  const displayedPerks = useMemo(
+    () => filteredPerks.slice(0, currentPage * ITEMS_PER_PAGE),
+    [filteredPerks, currentPage],
+  );
+  const hasMore =
+    (contentType === "items" &&
+      displayedItems.length < filteredItems.length) ||
+    (contentType === "creatures" &&
+      displayedCreatures.length < filteredCreatures.length) ||
+    (contentType === "perks" && displayedPerks.length < filteredPerks.length);
 
   const handleLoadMore = useCallback(() => {
-    const nextPage = currentPage + 1;
-    setCurrentPage(nextPage);
-
-    if (contentType === "items") {
-      const nextItems = filteredItems.slice(0, nextPage * ITEMS_PER_PAGE);
-      setDisplayedItems(nextItems);
-      setHasMore(nextItems.length < filteredItems.length);
-    } else if (contentType === "creatures") {
-      const nextCreatures = filteredCreatures.slice(
-        0,
-        nextPage * ITEMS_PER_PAGE,
-      );
-      setDisplayedCreatures(nextCreatures);
-      setHasMore(nextCreatures.length < filteredCreatures.length);
-    } else if (contentType === "perks") {
-      const nextPerks = filteredPerks.slice(0, nextPage * ITEMS_PER_PAGE);
-      setDisplayedPerks(nextPerks);
-      setHasMore(nextPerks.length < filteredPerks.length);
-    }
-  }, [
-    filteredItems,
-    filteredCreatures,
-    filteredPerks,
-    currentPage,
-    contentType,
-  ]);
+    setCurrentPage((page) => page + 1);
+  }, []);
 
   const handleSearchTextChange = useCallback(
     (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -317,8 +284,6 @@ const Wiki = () => {
   const handleCategoryChange = useCallback(
     (e: React.ChangeEvent<HTMLSelectElement>) => {
       const newCategory = e.target.value;
-      setCategoryFilter(newCategory);
-      searchContent(searchText, newCategory);
 
       const searchParams = buildSearchParams(
         searchText,
@@ -327,14 +292,12 @@ const Wiki = () => {
       );
       navigate(`/wiki?${searchParams.toString()}`);
     },
-    [searchText, searchContent, navigate, contentType, buildSearchParams],
+    [searchText, navigate, contentType, buildSearchParams],
   );
 
   const handleKeyPress = useCallback(
     (e: React.KeyboardEvent<HTMLInputElement>) => {
       if (e.key === "Enter") {
-        searchContent(searchText, categoryFilter);
-
         const searchParams = buildSearchParams(
           searchText,
           categoryFilter,
@@ -343,41 +306,20 @@ const Wiki = () => {
         navigate(`/wiki?${searchParams.toString()}`);
       }
     },
-    [
-      searchContent,
-      searchText,
-      categoryFilter,
-      navigate,
-      contentType,
-      buildSearchParams,
-    ],
+    [searchText, categoryFilter, navigate, contentType, buildSearchParams],
   );
 
   const handleSearchClick = useCallback(() => {
-    searchContent(searchText, categoryFilter);
-
     const searchParams = buildSearchParams(
       searchText,
       categoryFilter,
       contentType,
     );
     navigate(`/wiki?${searchParams.toString()}`);
-  }, [
-    searchContent,
-    searchText,
-    categoryFilter,
-    navigate,
-    contentType,
-    buildSearchParams,
-  ]);
+  }, [searchText, categoryFilter, navigate, contentType, buildSearchParams]);
 
   const handleContentTypeChange = useCallback(
     (type: "items" | "creatures" | "perks") => {
-      setContentType(type);
-      setSearchText("");
-      setCategoryFilter("All");
-      setCurrentPage(1);
-
       const searchParams = buildSearchParams("", "All", type);
       navigate(`/wiki?${searchParams.toString()}`);
     },

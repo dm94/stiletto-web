@@ -121,4 +121,49 @@ test.describe("Wiki", () => {
       timeout: 15000,
     });
   });
+
+  test("Should restore filters when navigating through history", async ({
+    page,
+  }) => {
+    const searchInput = page
+      .getByTestId("wiki-search")
+      .locator('input[type="search"]');
+
+    await filterByCategory(page, "Resources");
+    await expectItemInContentArea(page, "Aloe");
+    await searchForItem(page, "Apple");
+    await expectItemInContentArea(page, "Apple");
+    await expectItemNotInContentArea(page, "Aloe");
+
+    await page.goBack();
+    await expect(page).toHaveURL(/\?type=items&category=Resources$/);
+    await expect(page.getByLabel("Filter by category")).toHaveValue("Resources");
+    await expect(searchInput).toHaveValue("");
+    await expectItemInContentArea(page, "Aloe");
+
+    await page.goBack();
+    await expect(page).toHaveURL(/\/wiki$/);
+    await expect(page.getByLabel("Filter by category")).toHaveValue("All");
+    await expect(searchInput).toHaveValue("");
+    await expectItemInContentArea(page, "Admin Wingsuit");
+
+    await page.goForward();
+    await expect(page.getByLabel("Filter by category")).toHaveValue("Resources");
+    await expect(searchInput).toHaveValue("");
+    await expectItemInContentArea(page, "Aloe");
+
+    await page.goForward();
+    await expect(searchInput).toHaveValue("Apple");
+    await expectItemInContentArea(page, "Apple");
+    await expectItemNotInContentArea(page, "Aloe");
+  });
+
+  test("Should apply a category from a URL without other parameters", async ({
+    page,
+  }) => {
+    await page.goto("/wiki?category=Resources");
+    await expect(page.getByLabel("Filter by category")).toHaveValue("Resources");
+    await expectItemInContentArea(page, "Aloe");
+    await expectItemNotInContentArea(page, item);
+  });
 });
