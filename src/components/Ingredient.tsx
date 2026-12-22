@@ -27,7 +27,7 @@ const Ingredient: React.FC<IngredientProps> = memo(({ ingredient, value }) => {
     : getItemUrl(ingredient.name);
 
   const getRarityColor = useCallback((value: RarityTierEnum) => {
-    let color = "";
+    let color: string;
 
     switch (value) {
       case RarityTierEnum.LEGENDARY:
