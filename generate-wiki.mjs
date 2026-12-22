@@ -63,12 +63,39 @@ for (const [type, entities] of [
       catalogs[type].set(entity.name, entity);
   }
 }
+const names = {
+  item: new Set(items.map((item) => item.name.toLowerCase())),
+  creature: new Set(creatures.map((creature) => creature.name.toLowerCase())),
+};
+
+function unresolvedReferences(type, entry) {
+  const references =
+    type === "creature"
+      ? (entry.related ?? [])
+      : [
+          entry.parent,
+          ...(entry.crafting ?? []).flatMap((recipe) =>
+            (recipe.ingredients ?? []).map((ingredient) => ingredient.name),
+          ),
+        ];
+  return [
+    ...new Set(
+      references.filter((name) => name && !names[type].has(name.toLowerCase())),
+    ),
+  ];
+}
+
 function pageData({ type, name }) {
   if (type === "wiki") return { items };
   const key = toSnakeCase(name);
   const md = `wiki/${type}s/${key}.md`;
+  const entry = {
+    ...json(`json/${type}s/${key}`),
+    ...catalogs[type].get(name),
+  };
   return {
-    [type]: { ...json(`json/${type}s/${key}`), ...catalogs[type].get(name) },
+    [type]: entry,
+    unresolved: unresolvedReferences(type, entry),
     markdown: existsSync(md) ? read(md) : "",
     ...(type === "item" && { items: related.get(name.toLowerCase()) ?? [] }),
   };

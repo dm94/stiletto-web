@@ -92,6 +92,7 @@ const Detail = () => {
     name: creatureName,
     defaultValue: `Drops, stats and locations for ${creatureName} in Last Oasis.`,
   });
+  const unresolved = initial ? data?.unresolved : undefined;
   const creatureStructuredData = useMemo(() => {
     const additionalProperty: Array<Record<string, unknown>> = [];
     const mentions: Array<Record<string, unknown>> = [];
@@ -140,7 +141,9 @@ const Detail = () => {
       mentions.push({
         "@type": "Thing",
         name: relatedCreature,
-        url: `${domain}${getCreatureUrl(relatedCreature)}`,
+        url: unresolved?.includes(relatedCreature)
+          ? undefined
+          : `${domain}${getCreatureUrl(relatedCreature)}`,
       });
     }
 
@@ -177,6 +180,7 @@ const Detail = () => {
     return data;
   }, [
     canonical,
+    unresolved,
     creatureDescription,
     creatureInfo,
     creatureName,

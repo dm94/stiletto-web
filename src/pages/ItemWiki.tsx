@@ -17,7 +17,10 @@ import SchematicDropInfo from "@components/Wiki/SchematicDropInfo";
 import SchematicItems from "@components/Wiki/SchematicItems";
 import ToolInfo from "@components/Wiki/ToolInfo";
 import WalkerUpgrades from "@components/Wiki/WalkerUpgrades";
-import { useWikiData } from "@components/Wiki/WikiData";
+import {
+  useUnresolvedReferences,
+  useWikiData,
+} from "@components/Wiki/WikiData";
 import WikiDescription from "@components/Wiki/WikiDescription";
 import { type Item, type ItemCompleteInfo, Rarity } from "@ctypes/item";
 import { getItemInfo, getItems } from "@functions/github";
@@ -106,13 +109,19 @@ function useItemDetails(name: string | undefined) {
 type ItemStatsProps = {
   itemInfo?: ItemCompleteInfo;
   category?: string;
+  parentUrl?: string;
   rarity: Rarity;
   textColor: string;
 };
 
-function ItemStats({ itemInfo, category, rarity, textColor }: ItemStatsProps) {
+function ItemStats({
+  itemInfo,
+  category,
+  rarity,
+  textColor,
+  parentUrl,
+}: ItemStatsProps) {
   const { t } = useTranslation();
-  const parentUrl = itemInfo?.parent && getItemUrl(itemInfo.parent);
 
   return (
     <ul className="space-y-2">
@@ -444,6 +453,11 @@ const Detail = () => {
   const category = itemInfo?.category ?? item?.category;
   const craftUrl = getItemCraftUrl(name ?? itemName);
 
+  const unresolved = useUnresolvedReferences("item");
+  const parentUrl =
+    itemInfo?.parent && !unresolved?.includes(itemInfo.parent)
+      ? getItemUrl(itemInfo.parent)
+      : undefined;
   const itemStructuredData = useMemo(() => {
     const additionalProperty = Object.entries({
       category,
@@ -501,7 +515,7 @@ const Detail = () => {
       data.isPartOf = {
         "@type": "DefinedTerm",
         name: itemInfo.parent,
-        url: `${domain}${getItemUrl(itemInfo.parent)}`,
+        url: parentUrl && domain + parentUrl,
       };
     }
 
@@ -512,6 +526,7 @@ const Detail = () => {
     return data;
   }, [
     canonical,
+    parentUrl,
     category,
     domain,
     i18n.language,
@@ -576,6 +591,7 @@ const Detail = () => {
             </div>
             <div className="p-4">
               <ItemStats
+                parentUrl={parentUrl}
                 itemInfo={itemInfo}
                 category={category}
                 rarity={rarity}

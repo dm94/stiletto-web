@@ -2,6 +2,18 @@ import { expect, test } from "@playwright/test";
 
 test.describe("Static wiki", () => {
   test.use({ javaScriptEnabled: false });
+  test("Shows unresolved references without linking to missing pages", async ({
+    page,
+  }) => {
+    await page.goto("/item/purified_water");
+    await expect(
+      page.getByText("Toxic Water", { exact: true }).first(),
+    ).toBeVisible();
+    await expect(page.locator('a[href="/item/toxic_water"]')).toHaveCount(0);
+    await page.goto("/creature/easy_rupu_t1");
+    await expect(page.getByText("Rupu Hero", { exact: true })).toBeVisible();
+    await expect(page.locator('a[href="/creature/rupu_hero"]')).toHaveCount(0);
+  });
   for (const prefix of ["", "/es"]) {
     for (const route of [
       "/wiki",
