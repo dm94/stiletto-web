@@ -10,6 +10,17 @@ export default defineConfig({
     VitePWA({
       registerType: "autoUpdate",
       injectRegister: "auto",
+      workbox: {
+        directoryIndex: null,
+        navigateFallback: null,
+        runtimeCaching: [
+          {
+            urlPattern: ({ request }) => request.mode === "navigate",
+            handler: "NetworkOnly",
+            options: { precacheFallback: { fallbackURL: "index.html" } },
+          },
+        ],
+      },
       manifest: {
         name: "Stiletto Web",
         short_name: "Stiletto",
@@ -40,6 +51,7 @@ export default defineConfig({
     }),
   ],
   build: {
+    assetsDir: `assets/${Date.now()}`,
     outDir: "./build",
     emptyOutDir: true,
     sourcemap: false,

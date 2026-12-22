@@ -2,6 +2,20 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <script>
+      window.addEventListener("error", (event) => {
+        const script = event.target;
+        if (!(script instanceof HTMLScriptElement) || script.type !== "module") return;
+        const url = new URL(script.src, location.href);
+        if (url.origin !== location.origin || !url.pathname.startsWith("/assets/") || url.searchParams.has("retry")) return;
+        url.searchParams.set("retry", Date.now());
+        const retry = document.createElement("script");
+        retry.type = "module";
+        retry.crossOrigin = script.crossOrigin;
+        retry.src = url.href;
+        script.replaceWith(retry);
+      }, true);
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta property="og:title" content="Stiletto for Last Oasis" />
     <meta property="og:type" content="website" />
