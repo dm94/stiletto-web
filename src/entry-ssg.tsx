@@ -34,7 +34,7 @@ export async function render(
   try {
     const html = renderToString(
       <I18nextProvider i18n={i18n}>
-        <WikiDataContext.Provider value={data}>
+        <WikiDataContext.Provider value={{ lang, data }}>
           <StaticRouter location={location.pathname}>
             <LanguageRouter>
               <main className="shrink-0">

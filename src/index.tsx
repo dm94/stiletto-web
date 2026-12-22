@@ -1,6 +1,6 @@
 import "@mcp-b/global";
 import LanguageRouter from "@components/LanguageRouter";
-import { type WikiData, WikiDataContext } from "@components/Wiki/WikiData";
+import { type WikiPayload, WikiDataContext } from "@components/Wiki/WikiData";
 import { createRoot, hydrateRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router";
 import CrafterApp from "./CrafterApp";
@@ -24,11 +24,11 @@ const application = (hydrate: boolean) => (
 );
 
 if (payload && !filtered) {
-  const { data } = JSON.parse(payload) as { data: WikiData };
+  const initial = JSON.parse(payload) as WikiPayload;
   void translationsReady.then(() => {
     hydrateRoot(
       root,
-      <WikiDataContext.Provider value={data}>
+      <WikiDataContext.Provider value={initial}>
         {application(true)}
       </WikiDataContext.Provider>,
     );

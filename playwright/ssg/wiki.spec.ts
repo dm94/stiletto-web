@@ -85,3 +85,26 @@ test("Honors filters on a direct wiki request", async ({ page }) => {
     page.getByTestId("wiki-search").getByRole("searchbox"),
   ).toHaveValue("apple");
 });
+
+test("Client navigation drops the previous creature's unresolved references", async ({
+  page,
+}) => {
+  await page.route("**/json/creatures_min.json", async (route) => {
+    await route.fulfill({
+      json: [{ name: "Rupu Scavenger" }, { name: "Rupu Hero" }],
+    });
+  });
+  await page.route("**/json/creatures/rupu_scavenger.json", async (route) => {
+    await route.fulfill({
+      json: { name: "Rupu Scavenger", related: ["Rupu Hero"] },
+    });
+  });
+  await page.goto("/es/creature/easy_rupu_t1");
+  await expect(page.getByRole("contentinfo")).toBeVisible();
+  await expect(page.locator('a[href="/es/creature/rupu_hero"]')).toHaveCount(0);
+  await page.locator('a[href="/es/creature/rupu_scavenger"]').click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Rupu Scavenger",
+  );
+  await expect(page.locator('a[href="/es/creature/rupu_hero"]')).toBeVisible();
+});
