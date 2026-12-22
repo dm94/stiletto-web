@@ -1,5 +1,6 @@
 import type React from "react";
 import { useEffect, useState } from "react";
+import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
 import type { Item } from "@ctypes/item";
 import { getItemInfo } from "@functions/github";
@@ -31,7 +32,7 @@ type WalkerUpgradeTable = Record<
 type WalkerUpgradeCellViewProps = {
   upgradeCell?: WalkerUpgradeCell;
   textColor: string;
-  translate: (key: string, options?: { defaultValue?: string }) => string;
+  translate: TFunction;
 };
 
 type WalkerUpgradesProps = {

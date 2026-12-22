@@ -7,6 +7,7 @@ import { useTranslation } from "react-i18next";
 import { useUser } from "@store/userStore";
 import { supportedLanguages } from "@config/languages";
 import type { Language } from "@ctypes";
+import { useLanguagePrefix } from "@hooks/useLanguagePrefix";
 
 interface MenuProps {
   setRedirectTo?: (url: string) => void;
@@ -22,6 +23,7 @@ const Menu: React.FC<MenuProps> = ({
   const [searchText, setSearchText] = useState<string>("");
   const { t } = useTranslation();
   const { isConnected } = useUser();
+  const { getLanguagePrefixedPath } = useLanguagePrefix();
   const menuRef = useRef<HTMLDivElement>(null);
 
   const closeMenu = (): void => {
@@ -46,7 +48,7 @@ const Menu: React.FC<MenuProps> = ({
   };
 
   const searchItem = (): void => {
-    setRedirectTo?.(`/wiki?s=${searchText}`);
+    setRedirectTo?.(getLanguagePrefixedPath(`/wiki?s=${searchText}`));
     setSearchText("");
   };
 

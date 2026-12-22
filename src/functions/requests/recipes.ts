@@ -12,7 +12,7 @@ export const addRecipe = async (items: Recipe[]): Promise<RecipeListInfo> => {
     }),
   });
 
-  if (response) {
+  if (response.ok) {
     return await response.json();
   }
 
@@ -26,7 +26,7 @@ export const getRecipe = async (
     method: "GET",
   });
 
-  if (response) {
+  if (response.ok) {
     return await response.json();
   }
 

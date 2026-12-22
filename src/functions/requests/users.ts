@@ -115,7 +115,7 @@ export const authDiscord = async (code: string): Promise<LoginInfo> => {
     }),
   });
 
-  if (response) {
+  if (response.ok) {
     return await response.json();
   }
 
