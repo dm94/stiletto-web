@@ -1,23 +1,24 @@
-import { useWebMCP, useWebMCPContext } from "@mcp-b/react-webmcp";
-import type React from "react";
-import { useState } from "react";
-import { useNavigate } from "react-router";
-import i18next from "i18next";
-import { z } from "zod";
-import { supportedLanguages } from "@config/languages";
-import { Helmet } from "react-helmet";
-import VanillaCookieConsent from "@components/VanillaCookieConsent";
-import Menu from "@components/Menu";
 import ChangeLanguageModal from "@components/ChangeLanguageModal";
-import { getStoredItem, storeItem } from "@functions/services";
-import { mcpToolResponse } from "@functions/utils";
-import AppRoutes from "./router";
-import NotificationList from "@components/Notifications/NotificationList";
+import ErrorBoundary from "@components/ErrorBoundary";
 import Footer from "@components/Footer";
-import { UserProvider } from "@store/userStore";
+import Menu from "@components/Menu";
+import NotificationList from "@components/Notifications/NotificationList";
 import { PostHogPageView } from "@components/PostHogProvider";
 import PWAReloadPrompt from "@components/PWAReloadPrompt";
-import ErrorBoundary from "@components/ErrorBoundary";
+import VanillaCookieConsent from "@components/VanillaCookieConsent";
+import { supportedLanguages } from "@config/languages";
+import { storeItem } from "@functions/services";
+import { mcpToolResponse } from "@functions/utils";
+import { normalizeWikiLanguage } from "@hooks/useLanguagePrefix";
+import { useWebMCP, useWebMCPContext } from "@mcp-b/react-webmcp";
+import { UserProvider } from "@store/userStore";
+import i18next from "i18next";
+import type React from "react";
+import { useEffect, useState } from "react";
+import { Helmet } from "react-helmet";
+import { useNavigate } from "react-router";
+import { z } from "zod";
+import AppRoutes from "./router";
 
 const APP_PAGES = [
   "home",
@@ -37,13 +38,15 @@ const APP_PAGES = [
 
 const NAVIGATE_DESCRIPTION = `Navigate to a Stiletto Web page. Available pages: ${APP_PAGES.join(", ")}`;
 
-const CrafterApp: React.FC = () => {
+const CrafterApp: React.FC<{ hydrate?: boolean }> = ({ hydrate = false }) => {
+  const [ready, setReady] = useState(!hydrate);
+  useEffect(() => setReady(true), []);
   const navigate = useNavigate();
   const [showChangeLanguageModal, setShowChangeLanguageModal] =
     useState<boolean>(false);
   const [redirectTo, setRedirectTo] = useState<string | null>(null);
 
-  const language = getStoredItem("i18nextLng");
+  const language = i18next.language?.split("-")[0];
 
   useWebMCPContext(
     "stiletto_context",
@@ -96,29 +99,35 @@ const CrafterApp: React.FC = () => {
         }}
       />
       <ErrorBoundary>
-      <Menu
-        language={language ?? "en"}
-        openLanguajeModal={() => {
-          setShowChangeLanguageModal(true);
-        }}
-        setRedirectTo={(value: string) => setRedirectTo(value)}
-      />
-      <main className="shrink-0">
-        <div className="container-fluid pt-4">
-          {AppRoutes}
-          {showChangeLanguageModal && (
-            <ChangeLanguageModal
-              switchLanguage={(lng: string) => switchLanguage(lng)}
-              hideModal={() => setShowChangeLanguageModal(false)}
-            />
-          )}
-        </div>
-      </main>
-      <Footer />
+        {ready && (
+          <Menu
+            language={language ?? "en"}
+            openLanguajeModal={() => {
+              setShowChangeLanguageModal(true);
+            }}
+            setRedirectTo={(value: string) => setRedirectTo(value)}
+          />
+        )}
+        <main className="shrink-0">
+          <div className="container-fluid pt-4">
+            {AppRoutes}
+            {showChangeLanguageModal && (
+              <ChangeLanguageModal
+                switchLanguage={(lng: string) => switchLanguage(lng)}
+                hideModal={() => setShowChangeLanguageModal(false)}
+              />
+            )}
+          </div>
+        </main>
+        {ready && <Footer />}
       </ErrorBoundary>
-      <VanillaCookieConsent />
-      <NotificationList />
-      <PWAReloadPrompt />
+      {ready && (
+        <>
+          <VanillaCookieConsent />
+          <NotificationList />
+          <PWAReloadPrompt />
+        </>
+      )}
     </UserProvider>
   );
 };
@@ -134,13 +143,11 @@ function switchLanguage(lng: string): void {
   const firstSegment = pathSegments[0];
 
   if (firstSegment && supportedLangCodes.includes(firstSegment)) {
-    pathSegments[0] = lng;
-    const normalizedPath = `/${pathSegments.join("/")}`;
-    globalThis.location.href = `${normalizedPath.replaceAll(/\/+/g, "/")}${globalThis.location.search}`;
-  } else {
-    const normalizedPath = `/${lng}${currentPath}`;
-    globalThis.location.href = `${normalizedPath.replaceAll(/\/+/g, "/")}${globalThis.location.search}`;
+    pathSegments.shift();
   }
+  globalThis.location.pathname = normalizeWikiLanguage(
+    `/${[lng, ...pathSegments].join("/")}`,
+  );
 }
 
 export default CrafterApp;

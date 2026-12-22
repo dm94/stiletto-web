@@ -1,8 +1,10 @@
 {
-  "routes": [
-    {
-      "src": "/[^.]+",
-      "dest": "/"
-    }
+  "redirects": [
+    { "source": "/en/wiki", "destination": "/wiki", "permanent": true },
+    { "source": "/en/item/:name", "destination": "/item/:name", "permanent": true },
+    { "source": "/en/creature/:name", "destination": "/creature/:name", "permanent": true }
+  ],
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/index.html" }
   ]
 }

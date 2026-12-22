@@ -1,71 +1,64 @@
-import React, {
-  useState,
-  useEffect,
-  Suspense,
-  useMemo,
-  useCallback,
-} from "react";
-import { useTranslation } from "react-i18next";
-import { getItems, getItemInfo } from "@functions/github";
-import { Navigate, useParams, useNavigate } from "react-router";
-import Ingredients from "@components/Ingredients";
-import Station from "@components/Station";
-import Icon from "@components/Icon";
 import CraftingTime from "@components/CraftingTime";
+import HeaderMeta, { OpenGraphType } from "@components/HeaderMeta";
+import Icon from "@components/Icon";
+import Ingredients from "@components/Ingredients";
 import LoadingScreen from "@components/LoadingScreen";
-import ModuleInfo from "@components/Wiki/ModuleInfo";
-import ToolInfo from "@components/Wiki/ToolInfo";
-import GenericInfo from "@components/Wiki/GenericInfo";
+import ReportIncidentModal from "@components/ReportIncidentModal";
+import Station from "@components/Station";
+import CanBeUsedInfo from "@components/Wiki/CanBeUsedInfo";
 import Comments from "@components/Wiki/Comments";
-import WalkerUpgrades from "@components/Wiki/WalkerUpgrades";
+import CreatureDropsInfo from "@components/Wiki/CreatureDropsInfo";
+import DropsInfo from "@components/Wiki/DropsInfo";
+import ExtraInfo from "@components/Wiki/ExtraInfo";
+import GenericInfo from "@components/Wiki/GenericInfo";
+import ModuleInfo from "@components/Wiki/ModuleInfo";
 import RigSlotsInfo from "@components/Wiki/RigSlotsInfo";
+import SchematicDropInfo from "@components/Wiki/SchematicDropInfo";
+import SchematicItems from "@components/Wiki/SchematicItems";
+import ToolInfo from "@components/Wiki/ToolInfo";
+import WalkerUpgrades from "@components/Wiki/WalkerUpgrades";
+import {
+  useUnresolvedReferences,
+  useWikiData,
+} from "@components/Wiki/WikiData";
+import WikiDescription from "@components/Wiki/WikiDescription";
+import { type Item, type ItemCompleteInfo, Rarity } from "@ctypes/item";
+import { getItemInfo, getItems } from "@functions/github";
 import { calcRarityUpgradePrice, calcRarityValue } from "@functions/rarityCalc";
 import {
   getCreatureUrl,
   getDomain,
-  getItemUrl,
   getItemCraftUrl,
   getItemDecodedName,
+  getItemUrl,
+  getWikiUrl,
 } from "@functions/utils";
-import HeaderMeta, { OpenGraphType } from "@components/HeaderMeta";
-import { type Item, type ItemCompleteInfo, Rarity } from "@ctypes/item";
-import { FaTools, FaExclamationTriangle } from "react-icons/fa";
-import ExtraInfo from "@components/Wiki/ExtraInfo";
-import ReportIncidentModal from "@components/ReportIncidentModal";
+import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { FaExclamationTriangle, FaTools } from "react-icons/fa";
+import { Navigate, useNavigate, useParams } from "react-router";
 
-const WikiDescription = React.lazy(
-  () => import("@components/Wiki/WikiDescription"),
-);
-const SchematicDropInfo = React.lazy(
-  () => import("@components/Wiki/SchematicDropInfo"),
-);
-const DropsInfo = React.lazy(() => import("@components/Wiki/DropsInfo"));
-const CanBeUsedInfo = React.lazy(
-  () => import("@components/Wiki/CanBeUsedInfo"),
-);
-const SchematicItems = React.lazy(
-  () => import("@components/Wiki/SchematicItems"),
-);
-const CreatureDropsInfo = React.lazy(
-  () => import("@components/Wiki/CreatureDropsInfo"),
-);
+const ItemWiki = () => <Detail key={useParams().name} />;
 
-const ItemWiki = () => {
-  const { t, i18n } = useTranslation();
-  const navigate = useNavigate();
-  const { name, rarity: rarityParam } = useParams();
-  const [item, setItem] = useState<Item>();
-  const [itemInfo, setItemInfo] = useState<ItemCompleteInfo>();
-  const [isLoaded, setIsLoaded] = useState<boolean>(false);
-  const [allItems, setAllItems] = useState<Item[]>([]);
-  const [textColor, setTextColor] = useState<string>("text-gray-400");
-  const [isReportModalOpen, setIsReportModalOpen] = useState<boolean>(false);
-
-  const rarity = Object.values(Rarity).includes(rarityParam as Rarity)
-    ? (rarityParam as Rarity)
-    : Rarity.Common;
+function useItemDetails(name: string | undefined) {
+  const data = useWikiData();
+  const initial =
+    data?.item?.name.toLowerCase() === getItemDecodedName(name ?? "")
+      ? data.item
+      : undefined;
+  const [item, setItem] = useState<Item | undefined>(initial);
+  const [itemInfo, setItemInfo] = useState<ItemCompleteInfo | undefined>(
+    initial,
+  );
+  const [isLoaded, setIsLoaded] = useState<boolean>(!!initial);
+  const [allItems, setAllItems] = useState<Item[]>(
+    initial ? (data?.items ?? []) : [],
+  );
 
   useEffect(() => {
+    if (initial) {
+      return;
+    }
     const loadData = async () => {
       try {
         let itemName = name;
@@ -102,7 +95,219 @@ const ItemWiki = () => {
     };
 
     void loadData();
-  }, [name]);
+  }, [name, initial]);
+
+  return {
+    item,
+    itemInfo,
+    isLoaded,
+    allItems,
+    markdown: initial ? data?.markdown : undefined,
+  };
+}
+
+type ItemStatsProps = {
+  itemInfo?: ItemCompleteInfo;
+  category?: string;
+  parentUrl?: string;
+  rarity: Rarity;
+  textColor: string;
+};
+
+function ItemStats({
+  itemInfo,
+  category,
+  rarity,
+  textColor,
+  parentUrl,
+}: ItemStatsProps) {
+  const { t } = useTranslation();
+
+  return (
+    <ul className="space-y-2">
+      {itemInfo?.cost && (
+        <li className="flex justify-between items-center p-3 border-b border-gray-700 last:border-b-0">
+          <div className="text-gray-300">{t("crafting.costToLearn")}</div>
+          <div className="text-gray-400">
+            {`${itemInfo?.cost?.count ?? ""} ${
+              itemInfo?.cost?.name ? t(itemInfo?.cost?.name) : ""
+            }`}
+          </div>
+        </li>
+      )}
+      {category && (
+        <li className="flex justify-between items-center p-3 border-b border-gray-700 last:border-b-0">
+          <div className="text-gray-300">{t("common.category")}</div>
+          <div className="text-gray-400">{t(category, { ns: "items" })}</div>
+        </li>
+      )}
+      {itemInfo?.parent && (
+        <li className="flex justify-between items-center p-3 border-b border-gray-700 last:border-b-0">
+          <div className="text-gray-300">{t("common.parent")}</div>
+          <div className="text-gray-400">
+            <a href={parentUrl} className="hover:text-blue-400">
+              {t(itemInfo.parent, { ns: "items" })}
+            </a>
+          </div>
+        </li>
+      )}
+      {itemInfo?.trade_price && (
+        <li className="flex justify-between items-center p-3 border-b border-gray-700 last:border-b-0">
+          <div className="text-gray-300">{t("wiki.tradePrice")}</div>
+          <div className="text-gray-400">{itemInfo.trade_price} flots</div>
+        </li>
+      )}
+      {itemInfo?.stackSize && (
+        <li className="flex justify-between items-center p-3 border-b border-gray-700 last:border-b-0">
+          <div className="text-gray-300">{t("wiki.characterStack")}</div>
+          <div className="text-gray-400">{itemInfo.stackSize}</div>
+        </li>
+      )}
+      {itemInfo?.weight && (
+        <li className="flex justify-between items-center p-3 border-b border-gray-700 last:border-b-0">
+          <div className="text-gray-300">{t("wiki.weight")}</div>
+          <div className={textColor}>
+            {calcRarityValue(
+              rarity,
+              "weight",
+              itemInfo.category,
+              itemInfo.weight,
+            )}
+          </div>
+        </li>
+      )}
+      {itemInfo?.experiencieReward && (
+        <li className="flex justify-between items-center p-3 border-b border-gray-700 last:border-b-0">
+          <div className="text-gray-300">{t("wiki.experiencieReward")}</div>
+          <div className={textColor}>
+            {calcRarityValue(
+              rarity,
+              "experiencieReward",
+              itemInfo.category,
+              itemInfo.experiencieReward,
+            )}
+          </div>
+        </li>
+      )}
+      {itemInfo?.durability && (
+        <li className="flex justify-between items-center p-3 border-b border-gray-700 last:border-b-0">
+          <div className="text-gray-300">{t("wiki.durability")}</div>
+          <div className={textColor}>
+            {calcRarityValue(
+              rarity,
+              "durability",
+              itemInfo.category,
+              itemInfo.durability,
+            )}
+          </div>
+        </li>
+      )}
+      {itemInfo?.qualityUpgradePrice && (
+        <li className="flex justify-between items-center p-3 border-b border-gray-700 last:border-b-0">
+          <div className="text-gray-300">{t("wiki.qualityUpgradePrice")}</div>
+          <div className={textColor}>
+            {calcRarityUpgradePrice(rarity, itemInfo.qualityUpgradePrice)}
+          </div>
+        </li>
+      )}
+      {itemInfo?.whereToFarm && (
+        <li className="flex justify-between items-center p-3 border-b border-gray-700 last:border-b-0">
+          <div className="text-gray-300">{t("wiki.whereToFarm")}</div>
+          <div className="text-gray-400">{itemInfo.whereToFarm}</div>
+        </li>
+      )}
+      {itemInfo?.rigSlots && <RigSlotsInfo rigSlots={itemInfo.rigSlots} />}
+    </ul>
+  );
+}
+
+function ItemAttributes({ itemInfo, rarity, textColor }: ItemStatsProps) {
+  return (
+    <>
+      {" "}
+      {itemInfo?.structureInfo && (
+        <GenericInfo
+          key="structureInfo"
+          name="wiki.structureInfo"
+          dataInfo={itemInfo.structureInfo}
+          rarity={rarity}
+          textColor={textColor}
+          category={itemInfo.category}
+        />
+      )}
+      {itemInfo?.projectileDamage && (
+        <GenericInfo
+          key="proyectileInfo"
+          name="wiki.projectileInfo"
+          dataInfo={itemInfo.projectileDamage}
+          rarity={rarity}
+          textColor={textColor}
+          category={itemInfo.category}
+        />
+      )}
+      {itemInfo?.weaponInfo && (
+        <GenericInfo
+          key="weaponinfo"
+          name="wiki.weaponInfo"
+          dataInfo={itemInfo.weaponInfo}
+          rarity={rarity}
+          textColor={textColor}
+          category={itemInfo.category}
+        />
+      )}
+      {itemInfo?.armorInfo && (
+        <GenericInfo
+          key="armorinfo"
+          name="wiki.armorInfo"
+          dataInfo={itemInfo.armorInfo}
+          rarity={rarity}
+          textColor={textColor}
+          category={itemInfo.category}
+        />
+      )}
+      {itemInfo?.upgradeInfo && (
+        <GenericInfo
+          key="upgradeInfo"
+          name="wiki.upgradeInfo"
+          dataInfo={itemInfo.upgradeInfo}
+          rarity={rarity}
+          textColor={textColor}
+          category={itemInfo.category}
+        />
+      )}
+      {itemInfo?.toolInfo && (
+        <ToolInfo
+          key="toolinfo"
+          toolInfo={itemInfo.toolInfo}
+          rarity={rarity}
+          textColor={textColor}
+        />
+      )}
+      {itemInfo?.walkerInfo && (
+        <GenericInfo
+          key="walkerInfo"
+          name="wiki.walkerInfo"
+          dataInfo={itemInfo.walkerInfo}
+          rarity={rarity}
+          textColor={textColor}
+          category={itemInfo.category}
+        />
+      )}
+    </>
+  );
+}
+
+const Detail = () => {
+  const { t, i18n } = useTranslation();
+  const navigate = useNavigate();
+  const { name, rarity: rarityParam } = useParams();
+  const { item, itemInfo, isLoaded, allItems, markdown } = useItemDetails(name);
+  const [textColor, setTextColor] = useState<string>("text-gray-400");
+  const [isReportModalOpen, setIsReportModalOpen] = useState<boolean>(false);
+
+  const rarity = Object.values(Rarity).includes(rarityParam as Rarity)
+    ? (rarityParam as Rarity)
+    : Rarity.Common;
 
   const showIngredient = useCallback((ingre: Item) => {
     if (!ingre?.crafting) {
@@ -178,7 +383,7 @@ const ItemWiki = () => {
   const updateRarity = useCallback(
     (value: Rarity) => {
       if (name) {
-        navigate(getItemUrl(name, value));
+        navigate(getItemUrl(getItemDecodedName(name), value));
       }
     },
     [name, navigate],
@@ -246,76 +451,27 @@ const ItemWiki = () => {
     defaultValue: `Crafting, stats and usages for ${itemName} in Last Oasis.`,
   });
   const category = itemInfo?.category ?? item?.category;
-  const parentUrl = itemInfo?.parent && getItemUrl(itemInfo.parent);
   const craftUrl = getItemCraftUrl(name ?? itemName);
 
+  const unresolved = useUnresolvedReferences("item");
+  const parentUrl =
+    itemInfo?.parent && !unresolved?.includes(itemInfo.parent)
+      ? getItemUrl(itemInfo.parent)
+      : undefined;
   const itemStructuredData = useMemo(() => {
-    const additionalProperty: Array<Record<string, unknown>> = [];
+    const additionalProperty = Object.entries({
+      category,
+      tradePrice: itemInfo?.trade_price,
+      stackSize: itemInfo?.stackSize,
+      weight: itemInfo?.weight,
+      experienceReward: itemInfo?.experiencieReward,
+      durability: itemInfo?.durability,
+      hp: itemInfo?.structureInfo?.hp,
+      structureType: itemInfo?.structureInfo?.type,
+    })
+      .filter(([, value]) => value != null && value !== "")
+      .map(([name, value]) => ({ "@type": "PropertyValue", name, value }));
     const mentions: Array<Record<string, unknown>> = [];
-
-    if (category) {
-      additionalProperty.push({
-        "@type": "PropertyValue",
-        name: "category",
-        value: category,
-      });
-    }
-
-    if (itemInfo?.trade_price !== undefined) {
-      additionalProperty.push({
-        "@type": "PropertyValue",
-        name: "tradePrice",
-        value: itemInfo.trade_price,
-      });
-    }
-
-    if (itemInfo?.stackSize !== undefined) {
-      additionalProperty.push({
-        "@type": "PropertyValue",
-        name: "stackSize",
-        value: itemInfo.stackSize,
-      });
-    }
-
-    if (itemInfo?.weight !== undefined) {
-      additionalProperty.push({
-        "@type": "PropertyValue",
-        name: "weight",
-        value: itemInfo.weight,
-      });
-    }
-
-    if (itemInfo?.experiencieReward !== undefined) {
-      additionalProperty.push({
-        "@type": "PropertyValue",
-        name: "experienceReward",
-        value: itemInfo.experiencieReward,
-      });
-    }
-
-    if (itemInfo?.durability !== undefined) {
-      additionalProperty.push({
-        "@type": "PropertyValue",
-        name: "durability",
-        value: itemInfo.durability,
-      });
-    }
-
-    if (itemInfo?.structureInfo?.hp !== undefined) {
-      additionalProperty.push({
-        "@type": "PropertyValue",
-        name: "hp",
-        value: itemInfo.structureInfo.hp,
-      });
-    }
-
-    if (itemInfo?.structureInfo?.type) {
-      additionalProperty.push({
-        "@type": "PropertyValue",
-        name: "structureType",
-        value: itemInfo.structureInfo.type,
-      });
-    }
 
     for (const itemDrop of itemInfo?.drops ?? []) {
       mentions.push({
@@ -348,7 +504,7 @@ const ItemWiki = () => {
       description: itemDescription,
       url: canonical,
       inLanguage: i18n.language,
-      inDefinedTermSet: `${domain}/wiki`,
+      inDefinedTermSet: `${domain}${getWikiUrl()}`,
     };
 
     if (additionalProperty.length > 0) {
@@ -359,7 +515,7 @@ const ItemWiki = () => {
       data.isPartOf = {
         "@type": "DefinedTerm",
         name: itemInfo.parent,
-        url: `${domain}${getItemUrl(itemInfo.parent)}`,
+        url: parentUrl && domain + parentUrl,
       };
     }
 
@@ -370,6 +526,7 @@ const ItemWiki = () => {
     return data;
   }, [
     canonical,
+    parentUrl,
     category,
     domain,
     i18n.language,
@@ -383,7 +540,7 @@ const ItemWiki = () => {
   }
 
   if (!item) {
-    return <Navigate to={"/wiki"} />;
+    return <Navigate to={getWikiUrl()} />;
   }
 
   return (
@@ -393,6 +550,7 @@ const ItemWiki = () => {
       data-name={itemName}
     >
       <HeaderMeta
+        locale={i18n.language}
         title={t("seo.itemWiki.title", {
           name: itemName,
           defaultValue: `${itemName} Item Wiki - Stiletto for Last Oasis`,
@@ -432,117 +590,13 @@ const ItemWiki = () => {
               </div>
             </div>
             <div className="p-4">
-              <ul className="space-y-2">
-                {itemInfo?.cost && (
-                  <li className="flex justify-between items-center p-3 border-b border-gray-700 last:border-b-0">
-                    <div className="text-gray-300">
-                      {t("crafting.costToLearn")}
-                    </div>
-                    <div className="text-gray-400">
-                      {`${itemInfo?.cost?.count ?? ""} ${
-                        itemInfo?.cost?.name ? t(itemInfo?.cost?.name) : ""
-                      }`}
-                    </div>
-                  </li>
-                )}
-                {category && (
-                  <li className="flex justify-between items-center p-3 border-b border-gray-700 last:border-b-0">
-                    <div className="text-gray-300">{t("common.category")}</div>
-                    <div className="text-gray-400">
-                      {t(category, { ns: "items" })}
-                    </div>
-                  </li>
-                )}
-                {itemInfo?.parent && (
-                  <li className="flex justify-between items-center p-3 border-b border-gray-700 last:border-b-0">
-                    <div className="text-gray-300">{t("common.parent")}</div>
-                    <div className="text-gray-400">
-                      <a href={parentUrl} className="hover:text-blue-400">
-                        {t(itemInfo.parent, { ns: "items" })}
-                      </a>
-                    </div>
-                  </li>
-                )}
-                {itemInfo?.trade_price && (
-                  <li className="flex justify-between items-center p-3 border-b border-gray-700 last:border-b-0">
-                    <div className="text-gray-300">{t("wiki.tradePrice")}</div>
-                    <div className="text-gray-400">
-                      {itemInfo.trade_price} flots
-                    </div>
-                  </li>
-                )}
-                {itemInfo?.stackSize && (
-                  <li className="flex justify-between items-center p-3 border-b border-gray-700 last:border-b-0">
-                    <div className="text-gray-300">
-                      {t("wiki.characterStack")}
-                    </div>
-                    <div className="text-gray-400">{itemInfo.stackSize}</div>
-                  </li>
-                )}
-                {itemInfo?.weight && (
-                  <li className="flex justify-between items-center p-3 border-b border-gray-700 last:border-b-0">
-                    <div className="text-gray-300">{t("wiki.weight")}</div>
-                    <div className={textColor}>
-                      {calcRarityValue(
-                        rarity,
-                        "weight",
-                        itemInfo.category,
-                        itemInfo.weight,
-                      )}
-                    </div>
-                  </li>
-                )}
-                {itemInfo?.experiencieReward && (
-                  <li className="flex justify-between items-center p-3 border-b border-gray-700 last:border-b-0">
-                    <div className="text-gray-300">
-                      {t("wiki.experiencieReward")}
-                    </div>
-                    <div className={textColor}>
-                      {calcRarityValue(
-                        rarity,
-                        "experiencieReward",
-                        itemInfo.category,
-                        itemInfo.experiencieReward,
-                      )}
-                    </div>
-                  </li>
-                )}
-                {itemInfo?.durability && (
-                  <li className="flex justify-between items-center p-3 border-b border-gray-700 last:border-b-0">
-                    <div className="text-gray-300">{t("wiki.durability")}</div>
-                    <div className={textColor}>
-                      {calcRarityValue(
-                        rarity,
-                        "durability",
-                        itemInfo.category,
-                        itemInfo.durability,
-                      )}
-                    </div>
-                  </li>
-                )}
-                {itemInfo?.qualityUpgradePrice && (
-                  <li className="flex justify-between items-center p-3 border-b border-gray-700 last:border-b-0">
-                    <div className="text-gray-300">
-                      {t("wiki.qualityUpgradePrice")}
-                    </div>
-                    <div className={textColor}>
-                      {calcRarityUpgradePrice(
-                        rarity,
-                        itemInfo.qualityUpgradePrice,
-                      )}
-                    </div>
-                  </li>
-                )}
-                {itemInfo?.whereToFarm && (
-                  <li className="flex justify-between items-center p-3 border-b border-gray-700 last:border-b-0">
-                    <div className="text-gray-300">{t("wiki.whereToFarm")}</div>
-                    <div className="text-gray-400">{itemInfo.whereToFarm}</div>
-                  </li>
-                )}
-                {itemInfo?.rigSlots && (
-                  <RigSlotsInfo rigSlots={itemInfo.rigSlots} />
-                )}
-              </ul>
+              <ItemStats
+                parentUrl={parentUrl}
+                itemInfo={itemInfo}
+                category={category}
+                rarity={rarity}
+                textColor={textColor}
+              />
             </div>
             <div className="p-4 bg-gray-900 border-t border-gray-700 text-center">
               <div className="mb-2 text-gray-300">
@@ -603,74 +657,11 @@ const ItemWiki = () => {
           <SchematicItems key="schematicItems" item={item} />
         </Suspense>
         {showDescription}
-        {itemInfo?.structureInfo && (
-          <GenericInfo
-            key="structureInfo"
-            name="wiki.structureInfo"
-            dataInfo={itemInfo.structureInfo}
-            rarity={rarity}
-            textColor={textColor}
-            category={itemInfo.category}
-          />
-        )}
-        {itemInfo?.projectileDamage && (
-          <GenericInfo
-            key="proyectileInfo"
-            name="wiki.projectileInfo"
-            dataInfo={itemInfo.projectileDamage}
-            rarity={rarity}
-            textColor={textColor}
-            category={itemInfo.category}
-          />
-        )}
-        {itemInfo?.weaponInfo && (
-          <GenericInfo
-            key="weaponinfo"
-            name="wiki.weaponInfo"
-            dataInfo={itemInfo.weaponInfo}
-            rarity={rarity}
-            textColor={textColor}
-            category={itemInfo.category}
-          />
-        )}
-        {itemInfo?.armorInfo && (
-          <GenericInfo
-            key="armorinfo"
-            name="wiki.armorInfo"
-            dataInfo={itemInfo.armorInfo}
-            rarity={rarity}
-            textColor={textColor}
-            category={itemInfo.category}
-          />
-        )}
-        {itemInfo?.upgradeInfo && (
-          <GenericInfo
-            key="upgradeInfo"
-            name="wiki.upgradeInfo"
-            dataInfo={itemInfo.upgradeInfo}
-            rarity={rarity}
-            textColor={textColor}
-            category={itemInfo.category}
-          />
-        )}
-        {itemInfo?.toolInfo && (
-          <ToolInfo
-            key="toolinfo"
-            toolInfo={itemInfo.toolInfo}
-            rarity={rarity}
-            textColor={textColor}
-          />
-        )}
-        {itemInfo?.walkerInfo && (
-          <GenericInfo
-            key="walkerInfo"
-            name="wiki.walkerInfo"
-            dataInfo={itemInfo.walkerInfo}
-            rarity={rarity}
-            textColor={textColor}
-            category={itemInfo.category}
-          />
-        )}
+        <ItemAttributes
+          itemInfo={itemInfo}
+          rarity={rarity}
+          textColor={textColor}
+        />
         <WalkerUpgrades
           itemName={itemName}
           category={category}
@@ -702,7 +693,7 @@ const ItemWiki = () => {
           )}
         </Suspense>
         <Suspense fallback={loadingItemPart()}>
-          <ExtraInfo type="items" name={itemName} />
+          <ExtraInfo markdown={markdown} type="items" name={itemName} />
         </Suspense>
         <Suspense fallback={loadingItemPart()}>
           <Comments key="comments" name={itemName} />

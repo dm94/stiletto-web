@@ -1,8 +1,8 @@
+import type { Item } from "@ctypes/item";
 import type React from "react";
-import { useEffect, useState, useMemo, useCallback, memo } from "react";
+import { memo, useCallback, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import Ingredient from "../Ingredient";
-import type { Item } from "@ctypes/item";
 
 interface CanBeUsedInfoProps {
   name: string;
@@ -49,13 +49,11 @@ const getCanBeUsedItems = (items: Item[], name: string): Item[] => {
 
 const CanBeUsedInfo: React.FC<CanBeUsedInfoProps> = ({ name, items = [] }) => {
   const { t } = useTranslation();
-  const [canBeUsed, setCanBeUsed] = useState<Item[]>([]);
+  const canBeUsed = useMemo(
+    () => getCanBeUsedItems(items, name),
+    [items, name],
+  );
   const [visibleItems, setVisibleItems] = useState<number>(ITEMS_PER_PAGE);
-
-  useEffect(() => {
-    setCanBeUsed(getCanBeUsedItems(items, name));
-    setVisibleItems(ITEMS_PER_PAGE);
-  }, [name, items]);
 
   const loadMoreItems = useCallback(() => {
     setVisibleItems((prevVisibleItems) => prevVisibleItems + ITEMS_PER_PAGE);

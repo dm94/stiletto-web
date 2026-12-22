@@ -35,6 +35,11 @@ jobs:
       - name: Run Playwright tests
         run: pnpm run playwright
 
+      - name: Build and verify static wiki pages
+        run: |
+          pnpm build
+          pnpm test:ssg
+
       - name: Upload Playwright report
         if: always() # Always run this step to upload the report
         uses: actions/upload-artifact@v4

@@ -1,7 +1,10 @@
-import { useLocation } from "react-router";
-import i18n from "i18next";
 import { DEFAULT_LANGUAGE } from "@config/config";
 import { supportedLanguages } from "@config/languages";
+import { useTranslation } from "react-i18next";
+import { useLocation } from "react-router";
+
+export const normalizeWikiLanguage = (path: string) =>
+  path.replace(/^\/en(?=\/(?:wiki|item|creature)(?:[/?#]|$))/, "");
 
 /**
  * Custom hook that provides language prefix functionality for routes
@@ -9,6 +12,7 @@ import { supportedLanguages } from "@config/languages";
  */
 export const useLanguagePrefix = () => {
   const location = useLocation();
+  const { i18n } = useTranslation();
   const supportedLangCodes = new Set(
     supportedLanguages.map((lang) => lang.key),
   );
@@ -38,20 +42,13 @@ export const useLanguagePrefix = () => {
   const getLanguagePrefixedPath = (path: string): string => {
     const currentLang = getCurrentLanguage();
 
-    // If the path already starts with a valid language code, don't modify it
-    const pathWithoutLeadingSlash = path.startsWith("/")
-      ? path.substring(1)
-      : path;
-    const segments = pathWithoutLeadingSlash.split("/");
-
-    // If the first segment is a valid language code, do not modify the route
-    if (segments[0] && supportedLangCodes.has(segments[0])) {
-      return path;
-    }
-
-    // Add the language prefix to the path
-    const pathWithPrefix = path.startsWith("/") ? path : `/${path}`;
-    return `/${currentLang}${pathWithPrefix}`;
+    const absolutePath = path.startsWith("/") ? path : `/${path}`;
+    const prefix = absolutePath.split("/")[1];
+    return normalizeWikiLanguage(
+      supportedLangCodes.has(prefix)
+        ? absolutePath
+        : `/${currentLang}${absolutePath}`,
+    );
   };
 
   return { getLanguagePrefixedPath, getCurrentLanguage };

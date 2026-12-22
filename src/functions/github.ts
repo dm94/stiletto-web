@@ -9,14 +9,14 @@ import type { RarityFactors } from "@ctypes/rarity";
 
 const USER_REPO = "dm94/stiletto-web";
 const RESOURCE_CACHE_TIME_CHECK = import.meta.env.PROD ? 86400000 : 1;
-const REPO_URL = `https://raw.githubusercontent.com/${USER_REPO}/master`;
-const REPO_JSON_URL = import.meta.env.PROD
-  ? `${REPO_URL}/public/json`
-  : "/json";
+const REPO_JSON_URL = "/json";
 
 const GITHUB_API_URL = `https://api.github.com/repos/${USER_REPO}`;
 
-const WIKI_MD_URL = `${REPO_URL}/wiki`;
+const markdown = import.meta.glob<string>("/wiki/*/*.md", {
+  query: "?raw",
+  import: "default",
+});
 
 const fetchResource = async <T>(
   filePath: string,
@@ -107,17 +107,5 @@ export const getMDContent = async (
   type: "items" | "creatures",
   name: string,
 ): Promise<string> => {
-  try {
-    const response = await fetch(`${WIKI_MD_URL}/${type}/${name}.md`, {
-      method: "GET",
-    });
-
-    if (!response.ok) {
-      throw new Error("errors.pageNotFound");
-    }
-
-    return await response.text();
-  } catch {
-    throw new Error("errors.apiConnection");
-  }
+  return (await markdown[`/wiki/${type}/${name}.md`]?.()) ?? "";
 };

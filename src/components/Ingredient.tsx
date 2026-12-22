@@ -1,3 +1,4 @@
+import { useUnresolvedReferences } from "./Wiki/WikiData";
 import type React from "react";
 import { useState, memo, useCallback } from "react";
 import { useTranslation } from "react-i18next";
@@ -20,10 +21,13 @@ const Ingredient: React.FC<IngredientProps> = memo(({ ingredient, value }) => {
   const hasIngredients =
     ingredient?.ingredients && ingredient?.ingredients.length > 0;
 
-  const url = getItemUrl(ingredient?.name);
+  const unresolved = useUnresolvedReferences("item");
+  const url = unresolved?.includes(ingredient.name)
+    ? undefined
+    : getItemUrl(ingredient.name);
 
   const getRarityColor = useCallback((value: RarityTierEnum) => {
-    let color = "";
+    let color: string;
 
     switch (value) {
       case RarityTierEnum.LEGENDARY:
@@ -138,7 +142,11 @@ const Ingredient: React.FC<IngredientProps> = memo(({ ingredient, value }) => {
               )}
               <a
                 href={url}
-                className="text-blue-400 hover:text-blue-300 transition-colors duration-200 font-medium"
+                className={
+                  url
+                    ? "text-blue-400 hover:text-blue-300 transition-colors duration-200 font-medium"
+                    : "text-neutral-300"
+                }
               >
                 {t(ingredient?.name, { ns: "items" })}
               </a>

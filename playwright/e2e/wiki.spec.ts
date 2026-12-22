@@ -130,6 +130,7 @@ test.describe("Wiki", () => {
       .locator('input[type="search"]');
 
     await filterByCategory(page, "Resources");
+    await expect(page).toHaveURL(/\?type=items&category=Resources$/);
     await expectItemInContentArea(page, "Aloe");
     await searchForItem(page, "Apple");
     await expectItemInContentArea(page, "Apple");

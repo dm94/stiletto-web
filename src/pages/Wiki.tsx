@@ -1,26 +1,31 @@
+import { useWikiData } from "@components/Wiki/WikiData";
 import type React from "react";
-import { useState, useEffect, useCallback, useMemo } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import "../styles/loader-small.css";
-import { useTranslation } from "react-i18next";
-import queryString from "query-string";
+import HeaderMeta from "@components/HeaderMeta";
+import CategoryFilter from "@components/Wiki/CategoryFilter";
+import ContentTypeSelector from "@components/Wiki/ContentTypeSelector";
+import Pagination from "@components/Wiki/Pagination";
+import SearchBar from "@components/Wiki/SearchBar";
+import WikiContent from "@components/Wiki/WikiContent";
+import type { Creature } from "@ctypes/creature";
+import type { Item } from "@ctypes/item";
+import type { Perk } from "@ctypes/perk";
 import {
-  getItems,
   getCreatures,
+  getItems,
   getPerks,
   getWikiLastUpdate,
 } from "@functions/github";
-import { getCreatureUrl, getDomain, getItemUrl } from "@functions/utils";
-import HeaderMeta from "@components/HeaderMeta";
+import {
+  getCreatureUrl,
+  getDomain,
+  getItemUrl,
+  getWikiUrl,
+} from "@functions/utils";
+import queryString from "query-string";
+import { useTranslation } from "react-i18next";
 import { useLocation, useNavigate } from "react-router";
-import type { Item } from "@ctypes/item";
-import type { Creature } from "@ctypes/creature";
-import type { Perk } from "@ctypes/perk";
-
-import ContentTypeSelector from "@components/Wiki/ContentTypeSelector";
-import SearchBar from "@components/Wiki/SearchBar";
-import CategoryFilter from "@components/Wiki/CategoryFilter";
-import WikiContent from "@components/Wiki/WikiContent";
-import Pagination from "@components/Wiki/Pagination";
 
 type WikiContentType = "items" | "creatures" | "perks";
 
@@ -46,18 +51,23 @@ const parseWikiParams = (search: string) => {
 };
 
 const Wiki = () => {
+  const data = useWikiData();
+  const initialItems = data?.item ? undefined : data?.items;
   const location = useLocation();
   const navigate = useNavigate();
   const { t, i18n } = useTranslation();
   const domain = getDomain();
-  const wikiCanonical = `${domain}/wiki`;
+  const wikiCanonical = `${domain}${getWikiUrl()}`;
   const wikiDescription = t("seo.wiki.description");
-  const { contentType, categoryFilter, searchText: appliedSearch } =
-    useMemo(() => parseWikiParams(location.search), [location.search]);
+  const {
+    contentType,
+    categoryFilter,
+    searchText: appliedSearch,
+  } = useMemo(() => parseWikiParams(location.search), [location.search]);
   const [wikiLastUpdate, setWikiLastUpdate] = useState<string>();
 
   // Items state
-  const [items, setItems] = useState<Item[]>([]);
+  const [items, setItems] = useState<Item[]>(initialItems ?? []);
 
   // Creatures state
   const [creatures, setCreatures] = useState<Creature[]>([]);
@@ -67,7 +77,7 @@ const Wiki = () => {
 
   // Common state
   const [searchText, setSearchText] = useState<string>(appliedSearch);
-  const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [isLoading, setIsLoading] = useState<boolean>(!initialItems);
   const [currentPage, setCurrentPage] = useState<number>(1);
 
   // Keep the search input in sync with history navigation
@@ -96,7 +106,7 @@ const Wiki = () => {
         }
       }
 
-      return allCategories.sort((a, b) => a.localeCompare(b));
+      return allCategories.sort((a, b) => a.localeCompare(b, "en"));
     },
     [],
   );
@@ -149,13 +159,17 @@ const Wiki = () => {
       }
     };
 
-    loadData();
+    if (contentType !== "items" || !initialItems) {
+      void loadData();
+    } else {
+      setIsLoading(false);
+    }
     fetchWikiUpdate();
 
     return () => {
       cancelled = true;
     };
-  }, [contentType]);
+  }, [contentType, initialItems]);
 
   const filteredItems = useMemo(() => {
     if (contentType !== "items") {
@@ -237,8 +251,7 @@ const Wiki = () => {
     [filteredPerks, currentPage],
   );
   const hasMore =
-    (contentType === "items" &&
-      displayedItems.length < filteredItems.length) ||
+    (contentType === "items" && displayedItems.length < filteredItems.length) ||
     (contentType === "creatures" &&
       displayedCreatures.length < filteredCreatures.length) ||
     (contentType === "perks" && displayedPerks.length < filteredPerks.length);
@@ -290,7 +303,7 @@ const Wiki = () => {
         newCategory,
         contentType,
       );
-      navigate(`/wiki?${searchParams.toString()}`);
+      navigate(`${getWikiUrl()}?${searchParams.toString()}`);
     },
     [searchText, navigate, contentType, buildSearchParams],
   );
@@ -303,7 +316,7 @@ const Wiki = () => {
           categoryFilter,
           contentType,
         );
-        navigate(`/wiki?${searchParams.toString()}`);
+        navigate(`${getWikiUrl()}?${searchParams.toString()}`);
       }
     },
     [searchText, categoryFilter, navigate, contentType, buildSearchParams],
@@ -315,13 +328,13 @@ const Wiki = () => {
       categoryFilter,
       contentType,
     );
-    navigate(`/wiki?${searchParams.toString()}`);
+    navigate(`${getWikiUrl()}?${searchParams.toString()}`);
   }, [searchText, categoryFilter, navigate, contentType, buildSearchParams]);
 
   const handleContentTypeChange = useCallback(
     (type: "items" | "creatures" | "perks") => {
       const searchParams = buildSearchParams("", "All", type);
-      navigate(`/wiki?${searchParams.toString()}`);
+      navigate(`${getWikiUrl()}?${searchParams.toString()}`);
     },
     [navigate, buildSearchParams],
   );
@@ -412,6 +425,7 @@ const Wiki = () => {
   return (
     <div className="container mx-auto px-4 py-8">
       <HeaderMeta
+        locale={i18n.language}
         title={t("seo.wiki.title")}
         description={wikiDescription}
         canonical={wikiCanonical}

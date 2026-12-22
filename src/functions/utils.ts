@@ -1,6 +1,7 @@
 import { config } from "@config/config";
 import { supportedLanguages } from "@config/languages";
 import type { Rarity } from "@ctypes/item";
+import { decodeWikiSlug, wikiPath, wikiSlug } from "../../wiki-routes.mjs";
 
 export const getDomain = () =>
   globalThis.location.protocol
@@ -8,32 +9,30 @@ export const getDomain = () =>
     .concat(globalThis.location.hostname) +
   (globalThis.location.port ? `:${globalThis.location.port}` : "");
 
-export const getItemCodedName = (itemName: string) =>
-  itemName.toLowerCase().replaceAll(" ", "_");
-
-export const getItemDecodedName = (itemName: string) =>
-  decodeURI(String(itemName)).replaceAll("_", " ").toLowerCase().trim();
+export const getItemCodedName = wikiSlug;
+export const getItemDecodedName = decodeWikiSlug;
 
 const getValidLangPrefix = (): string => {
   const currentLang = globalThis.location.pathname
     .split("/")
     .filter(Boolean)[0];
   const supportedLangCodes = supportedLanguages.map((lang) => lang.key);
-  return supportedLangCodes.includes(currentLang) && currentLang
+  return supportedLangCodes.includes(currentLang) &&
+    currentLang &&
+    currentLang !== "en"
     ? `/${currentLang}`
     : "";
 };
 
+export const getWikiUrl = () => getValidLangPrefix() + wikiPath("wiki");
+
 export const getItemUrl = (itemName: string, rarity?: Rarity) => {
-  const langPrefix = getValidLangPrefix();
-  const rarityPath = rarity ? `/${rarity}` : "";
-  return `${langPrefix}/item/${encodeURI(getItemCodedName(itemName))}${rarityPath}`;
+  const rarityPath = rarity && rarity !== "common" ? `/${rarity}` : "";
+  return getValidLangPrefix() + wikiPath("item", itemName) + rarityPath;
 };
 
-export const getCreatureUrl = (creatureName: string) => {
-  const langPrefix = getValidLangPrefix();
-  return `${langPrefix}/creature/${encodeURI(getItemCodedName(creatureName))}`;
-};
+export const getCreatureUrl = (creatureName: string) =>
+  getValidLangPrefix() + wikiPath("creature", creatureName);
 
 export const getItemCraftUrl = (itemName: string) =>
   `${getDomain()}/crafter?craft=${encodeURI(itemName.toLowerCase())}`;
@@ -44,12 +43,7 @@ export const getDiscordLoginUrl = () => {
   }&redirect_uri=${getDomain()}/profile&scope=identify%20guilds&response_type=code`;
 };
 
-export const toSnakeCase = (str: string) =>
-  str
-    .toLowerCase()
-    .replaceAll(/\s+/g, "_")
-    .replaceAll(/[^a-z0-9_]/g, "")
-    .replaceAll(/_+/g, "_");
+export { toSnakeCase } from "../../wiki-routes.mjs";
 
 export const toCamelCase = (str: string) =>
   str

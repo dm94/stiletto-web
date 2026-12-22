@@ -2,6 +2,8 @@ import { existsSync } from "node:fs";
 import { readFile, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { loadEnv } from "vite";
+import { wikiAlternates, wikiRoutes } from "./wiki-routes.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -16,7 +18,10 @@ const SITEMAP_CREATURES_FILENAME = "sitemap-creatures.xml";
 const SITEMAP_INDEX_PATH = path.join(PUBLIC_DIR, SITEMAP_INDEX_FILENAME);
 const SITEMAP_STATIC_PATH = path.join(PUBLIC_DIR, SITEMAP_STATIC_FILENAME);
 const SITEMAP_ITEMS_PATH = path.join(PUBLIC_DIR, SITEMAP_ITEMS_FILENAME);
-const SITEMAP_CREATURES_PATH = path.join(PUBLIC_DIR, SITEMAP_CREATURES_FILENAME);
+const SITEMAP_CREATURES_PATH = path.join(
+  PUBLIC_DIR,
+  SITEMAP_CREATURES_FILENAME,
+);
 
 const STATIC_ROUTES = [
   "",
@@ -38,13 +43,9 @@ const STATIC_ROUTES = [
   "tech/Construction",
   "tech/Walkers",
   "privacy",
-  "wiki",
   "perks",
-  "item",
-  "creature",
 ];
 
-const toCodedName = (name) => name.toLowerCase().replaceAll(" ", "_");
 const SUPPORTED_LANGUAGES = [
   "en",
   "es",
@@ -59,8 +60,6 @@ const SUPPORTED_LANGUAGES = [
   "uk",
 ];
 
-const toItemPath = (name) => `item/${encodeURI(toCodedName(name))}`;
-const toCreaturePath = (name) => `creature/${encodeURI(toCodedName(name))}`;
 const trimSlash = (value) => value.replace(/\/+$/, "");
 
 const escapeXml = (value) =>
@@ -91,7 +90,8 @@ const getDomainFromExistingSitemap = async () => {
 };
 
 const resolveBaseUrl = async () => {
-  const envBaseUrl = process.env.PUBLIC_SITE_URL ?? process.env.VITE_PUBLIC_URL;
+  const env = loadEnv("production", process.cwd(), "");
+  const envBaseUrl = env.PUBLIC_SITE_URL || env.VITE_PUBLIC_URL;
   if (envBaseUrl != null && envBaseUrl.trim() !== "") {
     return trimSlash(envBaseUrl.trim());
   }
@@ -105,7 +105,10 @@ const resolveBaseUrl = async () => {
 };
 
 const getLastModifiedDate = async () => {
-  const stats = await Promise.all([stat(ITEMS_MIN_PATH), stat(CREATURES_MIN_PATH)]);
+  const stats = await Promise.all([
+    stat(ITEMS_MIN_PATH),
+    stat(CREATURES_MIN_PATH),
+  ]);
   let latestMtime = 0;
 
   for (const fileStat of stats) {
@@ -231,24 +234,23 @@ const buildStaticRouteEntries = (baseUrl) => {
   return sortByUrl([...routeMap.values()]);
 };
 
-const buildEntityRouteEntries = (baseUrl, entities, toRoutePath) => {
-  const routeMap = new Map();
-
-  for (const entity of entities) {
-    const name = entity?.name;
-    if (typeof name !== "string" || name.trim() === "") {
-      continue;
-    }
-
-    const routePath = toRoutePath(name);
-    routeMap.set(
-      buildRouteUrl(baseUrl, routePath),
-      createRouteEntry(baseUrl, routePath, "weekly", 0.6),
-    );
-  }
-
-  return sortByUrl([...routeMap.values()]);
-};
+const wikiEntries = (baseUrl, routes, type) =>
+  sortByUrl(
+    routes
+      .filter((route) => route.type === type)
+      .map(({ url }) => ({
+        ...createRouteEntry(
+          baseUrl,
+          url.slice(1),
+          "weekly",
+          type === "wiki" ? 0.8 : 0.6,
+        ),
+        alternates: wikiAlternates(url).map(({ hreflang, href }) => ({
+          hreflang,
+          href: baseUrl + href,
+        })),
+      })),
+  );
 
 const buildSitemapFromEntries = (baseUrl, entries, lastmod) => {
   const urlNodes = [];
@@ -260,7 +262,7 @@ const buildSitemapFromEntries = (baseUrl, entries, lastmod) => {
         lastmod,
         entry.changefreq,
         entry.priority,
-        buildAlternateLinks(baseUrl, entry.routePath),
+        entry.alternates ?? buildAlternateLinks(baseUrl, entry.routePath),
       ),
     );
   }
@@ -281,13 +283,13 @@ const run = async () => {
   const items = Array.isArray(parsedItems) ? parsedItems : [];
   const creatures = Array.isArray(parsedCreatures) ? parsedCreatures : [];
 
-  const staticEntries = buildStaticRouteEntries(baseUrl);
-  const itemEntries = buildEntityRouteEntries(baseUrl, items, toItemPath);
-  const creatureEntries = buildEntityRouteEntries(
-    baseUrl,
-    creatures,
-    toCreaturePath,
-  );
+  const routes = wikiRoutes(items, creatures);
+  const staticEntries = [
+    ...buildStaticRouteEntries(baseUrl),
+    ...wikiEntries(baseUrl, routes, "wiki"),
+  ];
+  const itemEntries = wikiEntries(baseUrl, routes, "item");
+  const creatureEntries = wikiEntries(baseUrl, routes, "creature");
 
   await Promise.all([
     writeFile(
@@ -308,7 +310,10 @@ const run = async () => {
   ]);
 
   const sitemapIndex = buildSitemapIndex([
-    toSitemapIndexNode(buildRouteUrl(baseUrl, SITEMAP_STATIC_FILENAME), lastmod),
+    toSitemapIndexNode(
+      buildRouteUrl(baseUrl, SITEMAP_STATIC_FILENAME),
+      lastmod,
+    ),
     toSitemapIndexNode(buildRouteUrl(baseUrl, SITEMAP_ITEMS_FILENAME), lastmod),
     toSitemapIndexNode(
       buildRouteUrl(baseUrl, SITEMAP_CREATURES_FILENAME),

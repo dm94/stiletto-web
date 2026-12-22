@@ -61,9 +61,7 @@ const Icon: React.FC<IconProps> = ({
 
   return (
     <img
-      src={`${config.RESOURCES_URL}/items/${getProcessedName(
-        initialName,
-      )} icon.png`}
+      src={`${config.RESOURCES_URL}/items/${encodeURIComponent(getProcessedName(initialName))}%20icon.png`}
       loading="lazy"
       width={width}
       height={height ?? width}

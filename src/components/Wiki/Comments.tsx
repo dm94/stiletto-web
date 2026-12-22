@@ -1,6 +1,6 @@
-import type React from "react";
 import Giscus from "@giscus/react";
-import { getStoredItem } from "@functions/services";
+import type React from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 interface CommentsProps {
@@ -8,12 +8,15 @@ interface CommentsProps {
 }
 
 const Comments: React.FC<CommentsProps> = ({ name }) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
 
-  const cookiesAccepted = localStorage.getItem("giscus");
+  const [cookiesAccepted, setCookiesAccepted] = useState(false);
+  useEffect(() => {
+    setCookiesAccepted(Boolean(localStorage.getItem("giscus")));
+  }, []);
 
   if (name && cookiesAccepted) {
-    const language = getStoredItem("i18nextLng");
+    const language = i18n.language;
     return (
       <div className="w-full p-4">
         <div className="bg-gray-800 border border-gray-700 rounded-lg overflow-hidden">
