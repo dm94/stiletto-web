@@ -32,7 +32,11 @@ const fetchResource = async <T>(
   try {
     const response = await fetch(`${REPO_JSON_URL}${filePath}`, {
       method: "GET",
+      cache: cacheKey ? "default" : "no-cache",
     });
+    if (!response.ok) {
+      throw new Error("errors.apiConnection");
+    }
     const data = await response.json();
     if (cacheKey) {
       addCachedData(cacheKey, data);
@@ -75,8 +79,15 @@ export const getWikiLastUpdate = async (): Promise<string | undefined> => {
 export const getMarkers = (): Promise<Marker[]> =>
   fetchResource<Marker[]>("/markers.min.json", "markers");
 
-export const getItems = (): Promise<Item[]> =>
-  fetchResource<Item[]>("/items_min.json", "allItems");
+let itemsRequest: Promise<Item[]> | undefined;
+
+export const getItems = (): Promise<Item[]> => {
+  itemsRequest ??= fetchResource<Item[]>("/items_min.json").catch((error) => {
+    itemsRequest = undefined;
+    throw error;
+  });
+  return itemsRequest;
+};
 
 export const getMapNames = (): Promise<MapJsonInfo[]> =>
   fetchResource<MapJsonInfo[]>("/maps.min.json", "maps");

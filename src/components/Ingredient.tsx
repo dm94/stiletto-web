@@ -1,11 +1,10 @@
-import { useUnresolvedReferences } from "./Wiki/WikiData";
+import WikiReference from "./Wiki/WikiReference";
 import type React from "react";
 import { useState, memo, useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { FaChevronUp, FaChevronDown } from "react-icons/fa";
 import Icon from "./Icon";
 import Ingredients from "./Ingredients";
-import { getItemUrl } from "@functions/utils";
 import type { CustomItem } from "@ctypes";
 import { RarityTierEnum } from "@ctypes/item";
 
@@ -20,11 +19,6 @@ const Ingredient: React.FC<IngredientProps> = memo(({ ingredient, value }) => {
 
   const hasIngredients =
     ingredient?.ingredients && ingredient?.ingredients.length > 0;
-
-  const unresolved = useUnresolvedReferences("item");
-  const url = unresolved?.includes(ingredient.name)
-    ? undefined
-    : getItemUrl(ingredient.name);
 
   const getRarityColor = useCallback((value: RarityTierEnum) => {
     let color: string;
@@ -140,16 +134,13 @@ const Ingredient: React.FC<IngredientProps> = memo(({ ingredient, value }) => {
                   {Math.ceil(ingredient?.count * value)}×
                 </span>
               )}
-              <a
-                href={url}
-                className={
-                  url
-                    ? "text-blue-400 hover:text-blue-300 transition-colors duration-200 font-medium"
-                    : "text-neutral-300"
-                }
+              <WikiReference
+                type="item"
+                name={ingredient.name}
+                className="text-blue-400 hover:text-blue-300 transition-colors duration-200 font-medium"
               >
                 {t(ingredient?.name, { ns: "items" })}
-              </a>
+              </WikiReference>
             </div>
             {ingredient?.category && (
               <div className="text-sm text-gray-400 mt-1">

@@ -1,6 +1,7 @@
 import type React from "react";
 import LanguageLink from "./LanguageLink";
 import { useTranslation } from "react-i18next";
+import { showPreferences } from "vanilla-cookieconsent";
 
 const Footer: React.FC = () => {
   const { t } = useTranslation();
@@ -12,9 +13,20 @@ const Footer: React.FC = () => {
           <div className="flex flex-wrap items-center space-x-2">
             <span>{t("about.byAuthor", "By Dm94Dani")}</span>
             <span>|</span>
-            <LanguageLink className="text-white hover:text-gray-300" to="/privacy">
+            <LanguageLink
+              className="text-white hover:text-gray-300"
+              to="/privacy"
+            >
               {t("common.privacyPolicy")}
             </LanguageLink>
+            <span>|</span>
+            <button
+              type="button"
+              className="text-white hover:text-gray-300"
+              onClick={() => showPreferences()}
+            >
+              {t("common.cookiePreferences")}
+            </button>
             <span>|</span>
             <a
               title="GitHub package.json version"

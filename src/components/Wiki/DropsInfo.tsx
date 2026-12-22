@@ -1,7 +1,7 @@
 import type React from "react";
 import { useTranslation } from "react-i18next";
 import type { Drop } from "@ctypes/item";
-import { getCreatureUrl } from "@functions/utils";
+import WikiReference from "./WikiReference";
 
 interface DropsInfoProps {
   drops?: Drop[];
@@ -19,12 +19,13 @@ const DropsInfo: React.FC<DropsInfoProps> = ({ drops = [] }) => {
       return (
         <li className="inline-block mr-2 mb-2" key={dropKey} title={titleInfo}>
           <div className="p-2 bg-gray-800 border border-gray-700 rounded-lg flex items-center space-x-2">
-            <a
-              href={getCreatureUrl(drop.name)}
+            <WikiReference
+              type="creature"
+              name={drop.name}
               className="text-blue-400 hover:text-blue-300"
             >
               {t(drop.name, { ns: "items" })} {drop?.tier && `(${drop.tier})`}
-            </a>
+            </WikiReference>
           </div>
         </li>
       );

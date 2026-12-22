@@ -1,8 +1,6 @@
-import { useUnresolvedReferences } from "./WikiData";
+import WikiReference from "./WikiReference";
 import type React from "react";
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router";
-import { getCreatureUrl } from "@functions/utils";
 
 interface RelatedCreaturesProps {
   related?: string[];
@@ -13,20 +11,15 @@ const RelatedCreatures: React.FC<RelatedCreaturesProps> = ({
 }) => {
   const { t } = useTranslation();
 
-  const unresolved = useUnresolvedReferences("creature");
   const showRelated = () => {
     return related?.map((related) => {
       return (
         <li className="inline-block mr-2 mb-2" key={related} title={related}>
-          {unresolved?.includes(related) ? (
-            <span className="text-neutral-300">{related}</span>
-          ) : (
-            <Link to={getCreatureUrl(related)}>
-              <div className="p-2 bg-gray-800 border border-gray-700 hover:border-blue-500 rounded-lg text-neutral-300 transition-all duration-300 hover:shadow-lg hover:transform hover:scale-102">
-                {related}
-              </div>
-            </Link>
-          )}
+          <WikiReference type="creature" name={related} clientNavigation>
+            <span className="block p-2 bg-gray-800 border border-gray-700 hover:border-blue-500 rounded-lg text-neutral-300 transition-all duration-300 hover:shadow-lg hover:transform hover:scale-102">
+              {related}
+            </span>
+          </WikiReference>
         </li>
       );
     });

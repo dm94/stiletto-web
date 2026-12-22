@@ -121,9 +121,6 @@ const VanillaCookieConsent = () => {
             },
             giscus: {
               label: "Giscus Comments",
-              onAccept: () => {
-                localStorage.setItem("giscus", "true");
-              },
             },
           },
         },

@@ -38,6 +38,7 @@ const template = read("build/index.html")
   .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, "")
   .replace(/<noscript>.*?<\/noscript>/, "");
 
+const routes = wikiRoutes(items, creatures);
 const related = new Map();
 for (const item of items) {
   const sources = (item.crafting ?? []).flatMap((recipe) =>
@@ -68,16 +69,7 @@ const names = {
   creature: new Set(creatures.map((creature) => creature.name.toLowerCase())),
 };
 
-function unresolvedReferences(type, entry) {
-  const references =
-    type === "creature"
-      ? (entry.related ?? [])
-      : [
-          entry.parent,
-          ...(entry.crafting ?? []).flatMap((recipe) =>
-            (recipe.ingredients ?? []).map((ingredient) => ingredient.name),
-          ),
-        ];
+function missing(type, references) {
   return [
     ...new Set(
       references.filter((name) => name && !names[type].has(name.toLowerCase())),
@@ -95,13 +87,25 @@ function pageData({ type, name }) {
   };
   return {
     [type]: entry,
-    unresolved: unresolvedReferences(type, entry),
+    unresolved: {
+      item: missing("item", [
+        entry.parent,
+        ...(entry.learn ?? []),
+        ...(entry.drops ?? []).map((drop) => drop.name),
+        ...(entry.crafting ?? []).flatMap((recipe) =>
+          (recipe.ingredients ?? []).map((ingredient) => ingredient.name),
+        ),
+      ]),
+      creature: missing("creature", [
+        ...(entry.related ?? []),
+        ...(entry.droppedBy ?? []).map((drop) => drop.name),
+      ]),
+    },
     markdown: existsSync(md) ? read(md) : "",
     ...(type === "item" && { items: related.get(name.toLowerCase()) ?? [] }),
   };
 }
 
-const routes = wikiRoutes(items, creatures);
 const outputs = new Set();
 let bytes = 0;
 for (const route of routes) {

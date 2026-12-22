@@ -2,7 +2,7 @@ import type React from "react";
 import { useTranslation } from "react-i18next";
 import { memo, useMemo } from "react";
 import Icon from "../Icon";
-import { getItemUrl } from "@functions/utils";
+import WikiReference from "./WikiReference";
 import type { ItemCompleteInfo } from "@ctypes/item";
 
 interface SchematicDropInfoProps {
@@ -14,15 +14,17 @@ const SchematicDropInfo: React.FC<SchematicDropInfoProps> = ({ item }) => {
 
   const itemList = useMemo(() => {
     return item.learn?.map((schematic) => {
-      const url = getItemUrl(schematic);
-
       return (
         <li className="inline-block mr-2 mb-2" key={`schematic-${schematic}`}>
           <div className="p-2 bg-gray-800 border border-gray-700 rounded-lg flex items-center space-x-2">
             <Icon key={schematic} name={schematic} />
-            <a href={url} className="text-blue-400 hover:text-blue-300">
+            <WikiReference
+              type="item"
+              name={schematic}
+              className="text-blue-400 hover:text-blue-300"
+            >
               {t(schematic, { ns: "items" })}
-            </a>
+            </WikiReference>
           </div>
         </li>
       );

@@ -21,6 +21,7 @@ import {
   useUnresolvedReferences,
   useWikiData,
 } from "@components/Wiki/WikiData";
+import WikiReference from "@components/Wiki/WikiReference";
 import WikiDescription from "@components/Wiki/WikiDescription";
 import { type Item, type ItemCompleteInfo, Rarity } from "@ctypes/item";
 import { getItemInfo, getItems } from "@functions/github";
@@ -109,18 +110,11 @@ function useItemDetails(name: string | undefined) {
 type ItemStatsProps = {
   itemInfo?: ItemCompleteInfo;
   category?: string;
-  parentUrl?: string;
   rarity: Rarity;
   textColor: string;
 };
 
-function ItemStats({
-  itemInfo,
-  category,
-  rarity,
-  textColor,
-  parentUrl,
-}: ItemStatsProps) {
+function ItemStats({ itemInfo, category, rarity, textColor }: ItemStatsProps) {
   const { t } = useTranslation();
 
   return (
@@ -145,9 +139,13 @@ function ItemStats({
         <li className="flex justify-between items-center p-3 border-b border-gray-700 last:border-b-0">
           <div className="text-gray-300">{t("common.parent")}</div>
           <div className="text-gray-400">
-            <a href={parentUrl} className="hover:text-blue-400">
+            <WikiReference
+              type="item"
+              name={itemInfo.parent}
+              className="hover:text-blue-400"
+            >
               {t(itemInfo.parent, { ns: "items" })}
-            </a>
+            </WikiReference>
           </div>
         </li>
       )}
@@ -454,6 +452,7 @@ const Detail = () => {
   const craftUrl = getItemCraftUrl(name ?? itemName);
 
   const unresolved = useUnresolvedReferences("item");
+  const missingCreatures = useUnresolvedReferences("creature");
   const parentUrl =
     itemInfo?.parent && !unresolved?.includes(itemInfo.parent)
       ? getItemUrl(itemInfo.parent)
@@ -477,7 +476,9 @@ const Detail = () => {
       mentions.push({
         "@type": "Thing",
         name: itemDrop.name,
-        url: `${domain}${getItemUrl(itemDrop.name)}`,
+        url: unresolved?.includes(itemDrop.name)
+          ? undefined
+          : `${domain}${getItemUrl(itemDrop.name)}`,
       });
     }
 
@@ -485,7 +486,9 @@ const Detail = () => {
       mentions.push({
         "@type": "Thing",
         name: droppedBy.name,
-        url: `${domain}${getCreatureUrl(droppedBy.name)}`,
+        url: missingCreatures?.includes(droppedBy.name)
+          ? undefined
+          : `${domain}${getCreatureUrl(droppedBy.name)}`,
       });
     }
 
@@ -493,7 +496,9 @@ const Detail = () => {
       mentions.push({
         "@type": "Thing",
         name: relatedLearn,
-        url: `${domain}${getItemUrl(relatedLearn)}`,
+        url: unresolved?.includes(relatedLearn)
+          ? undefined
+          : `${domain}${getItemUrl(relatedLearn)}`,
       });
     }
 
@@ -527,6 +532,8 @@ const Detail = () => {
   }, [
     canonical,
     parentUrl,
+    unresolved,
+    missingCreatures,
     category,
     domain,
     i18n.language,
@@ -591,7 +598,6 @@ const Detail = () => {
             </div>
             <div className="p-4">
               <ItemStats
-                parentUrl={parentUrl}
                 itemInfo={itemInfo}
                 category={category}
                 rarity={rarity}

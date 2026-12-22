@@ -32,11 +32,20 @@ export const wikiAlternates = (url) => {
 
 export function wikiRoutes(items, creatures) {
   const routes = new Map();
+  const details = new Map();
   function add(type, name) {
-    const path = wikiPath(type, name);
-    if (!name.trim() || [".", ".."].includes(wikiSlug(name))) {
-      throw new Error(`Invalid wiki name: ${name}`);
+    if (typeof name !== "string" || !name.trim() || !toSnakeCase(name)) {
+      throw new Error(`Invalid wiki ${type} name: ${JSON.stringify(name)}`);
     }
+    const key = `${type}/${toSnakeCase(name)}`;
+    const previous = details.get(key);
+    if (previous && previous !== name) {
+      throw new Error(
+        `Conflicting wiki detail key ${key}: ${previous} and ${name}`,
+      );
+    }
+    details.set(key, name);
+    const path = wikiPath(type, name);
     for (const lang of languages) {
       const url = localized(path, lang);
       if (routes.has(url) && routes.get(url).name !== name) {
@@ -47,10 +56,10 @@ export function wikiRoutes(items, creatures) {
   }
   add("wiki", "wiki");
   for (const item of items) {
-    add("item", item.name);
+    add("item", item?.name);
   }
   for (const creature of creatures) {
-    add("creature", creature.name);
+    add("creature", creature?.name);
   }
   return [...routes.values()];
 }
