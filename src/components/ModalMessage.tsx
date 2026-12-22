@@ -1,8 +1,6 @@
 import type React from "react";
 import { useNavigate } from "react-router";
 import { useTranslation } from "react-i18next";
-import { AnalyticsEvent, sendEvent } from "@functions/page-tracking";
-import { useEffect } from "react";
 
 export interface MessageProps {
   isError?: boolean;
@@ -31,15 +29,6 @@ const ActionButton: React.FC<{
 const ModalMessage: React.FC<ModalMessageProps> = ({ message, onClickOk }) => {
   const { t } = useTranslation();
   const navigate = useNavigate();
-
-  useEffect(() => {
-    sendEvent(AnalyticsEvent.MODAL, {
-      props: {
-        action: message?.isError ? "error" : "information",
-        label: message?.text,
-      },
-    });
-  }, [message?.isError, message?.text]);
 
   const navigateTo = (): void => {
     navigate(message?.redirectPage ?? "");

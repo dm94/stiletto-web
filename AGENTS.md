@@ -62,7 +62,6 @@ Core environment variables:
 
 Optional analytics and metadata variables:
 
-- `VITE_PLAUSIBLE_URL`
 - `VITE_PUBLIC_POSTHOG_KEY`
 - `VITE_PUBLIC_POSTHOG_HOST`
 - `VITE_VERSION`
@@ -142,7 +141,6 @@ SEO and sitemap:
 
 Analytics and consent:
 
-- Plausible script injection is handled in `src/functions/page-tracking.ts`.
 - PostHog is initialized in `src/components/PostHogProvider.tsx`.
 - Cookie consent gates analytics behavior via `src/components/VanillaCookieConsent.tsx`.
 

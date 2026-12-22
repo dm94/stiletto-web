@@ -484,7 +484,7 @@
   "privacy.dataCollected.discord": "ID Discorda i tag Discorda, zebrane po podłączeniu konta Discord.",
   "privacy.dataCollected.noOther": "Nie gromadzi się żadnych innych bezpośrednich danych osobowych.",
   "privacy.cookiesTitle": "3. Używanie ciasteczek i trackerów",
-  "privacy.cookies.analytics": "Prawdopodobne dane analityczne są wykorzystywane do analizy podstawowej przyjaznej prywatności. Żadne dane osobowe nie są śledzone.",
+  "privacy.cookies.analytics": "Cloudflare Web Analytics jest używany do podstawowej analityki przyjaznej prywatności. Żadne dane osobowe nie są śledzone.",
   "privacy.cookies.discordWidget": "Oficjalny widżet Discorda jest używany do wyświetlania serwerów/społeczności.",
   "privacy.cookies.giscus": "Giscus jest używany do komentarzy (na podstawie dyskusji na GitHub).",
   "privacy.cookies.library1": "Witryna używa",

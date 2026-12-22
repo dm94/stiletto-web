@@ -9,7 +9,6 @@ import {
   getPerks,
   getWikiLastUpdate,
 } from "@functions/github";
-import { AnalyticsEvent, sendEvent } from "@functions/page-tracking";
 import { getCreatureUrl, getDomain, getItemUrl } from "@functions/utils";
 import HeaderMeta from "@components/HeaderMeta";
 import { useLocation, useNavigate } from "react-router";
@@ -151,8 +150,6 @@ const Wiki = () => {
 
   const searchContent = useCallback(
     (search: string, category: string) => {
-      sendEvent(AnalyticsEvent.SEARCH, { props: { term: search } });
-
       if (contentType === "items") {
         let filtered = items;
 

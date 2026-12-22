@@ -484,7 +484,7 @@
   "privacy.dataCollected.discord": "DiscordのIDとDiscordタグは、Discordアカウントとの接続時に収集されます。",
   "privacy.dataCollected.noOther": "他の直接的な個人データは収集されません。",
   "privacy.cookiesTitle": "3. クッキーとトラッカーの使用",
-  "privacy.cookies.analytics": "Plausible Analytics は、プライバシーに配慮した基本的な分析に使用されます。個人データは追跡されません。",
+  "privacy.cookies.analytics": "Cloudflare Web Analytics は、プライバシーに配慮した基本的な分析に使用されます。個人データは追跡されません。",
   "privacy.cookies.discordWidget": "公式のDiscordウィジェットはサーバー/コミュニティを表示するために使用されます。",
   "privacy.cookies.giscus": "Giscus は (GitHub ディスカッションに基づく) コメントに使用されます。",
   "privacy.cookies.library1": "The website uses the",

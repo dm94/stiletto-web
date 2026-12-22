@@ -1,7 +1,6 @@
 import type { Recipe } from "@ctypes/dto/recipe";
 import type { CraftItem, ItemRecipe } from "@ctypes/item";
 import { sendNotification } from "@functions/broadcast";
-import { AnalyticsEvent, sendEvent } from "@functions/page-tracking";
 import { addRecipe } from "@functions/requests/recipes";
 import { getDomain, getItemUrl } from "@functions/utils";
 import type React from "react";
@@ -21,12 +20,6 @@ const TotalMaterials: React.FC<TotalMaterialsProps> = memo(
     const { t } = useTranslation();
 
     const addRecipeRequest = useCallback(async (): Promise<void> => {
-      sendEvent(AnalyticsEvent.SHARE, {
-        props: {
-          action: "addRecipe",
-        },
-      });
-
       try {
         const items: Recipe[] = selectedItems?.map((item) => ({
           name: item.name,
@@ -137,12 +130,6 @@ const TotalMaterials: React.FC<TotalMaterialsProps> = memo(
     }, [selectedItems]);
 
     const copyMaterials = useCallback((): void => {
-      sendEvent(AnalyticsEvent.SHARE, {
-        props: {
-          action: "copyMaterials",
-        },
-      });
-
       let text = `${t("crafting.toMake")}:\n\n`;
 
       for (const item of selectedItems ?? []) {

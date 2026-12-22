@@ -484,7 +484,7 @@
   "privacy.dataCollected.discord": "Discord ID та Discord Tag, збираються, коли ви підключаєте свій обліковий запис Discord.",
   "privacy.dataCollected.noOther": "Немає інших особистих даних.",
   "privacy.cookiesTitle": "3. Використання Cookies і Trackers",
-  "privacy.cookies.analytics": "Класична аналітика використовується для використання в приватних основних аналітиках. Особисті дані не відстежуються.",
+  "privacy.cookies.analytics": "Cloudflare Web Analytics використовується для приватної базової аналітики. Особисті дані не відстежуються.",
   "privacy.cookies.discordWidget": "Офіційний віджет Discord використовується для відображення серверів/спільнот.",
   "privacy.cookies.giscus": "Giscus використовується для коментарів (на основі GitHub обговорень).",
   "privacy.cookies.library1": "Сайт використовує",

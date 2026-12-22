@@ -484,7 +484,7 @@
   "privacy.dataCollected.discord": "Discord ID y Discord Tag, recogidos cuando conectas tu cuenta de Discord.",
   "privacy.dataCollected.noOther": "No se recogen otros datos personales directos.",
   "privacy.cookiesTitle": "3. Uso de cookies y rastreadores",
-  "privacy.cookies.analytics": "Análisis Plausible se utiliza para análisis básicos amigables con la privacidad. No se rastrea ningún dato personal.",
+  "privacy.cookies.analytics": "Cloudflare Web Analytics se utiliza para análisis básicos amigables con la privacidad. No se rastrea ningún dato personal.",
   "privacy.cookies.discordWidget": "El widget oficial de Discord se utiliza para mostrar servidores/comunidades.",
   "privacy.cookies.giscus": "Giscus se utiliza para comentarios (basado en discusiones de GitHub).",
   "privacy.cookies.library1": "El sitio web utiliza el",

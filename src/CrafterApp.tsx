@@ -12,7 +12,6 @@ import ChangeLanguageModal from "@components/ChangeLanguageModal";
 import { getStoredItem, storeItem } from "@functions/services";
 import { mcpToolResponse } from "@functions/utils";
 import AppRoutes from "./router";
-import { usePageTracking } from "@functions/page-tracking";
 import NotificationList from "@components/Notifications/NotificationList";
 import Footer from "@components/Footer";
 import { UserProvider } from "@store/userStore";
@@ -43,8 +42,6 @@ const CrafterApp: React.FC = () => {
   const [showChangeLanguageModal, setShowChangeLanguageModal] =
     useState<boolean>(false);
   const [redirectTo, setRedirectTo] = useState<string | null>(null);
-
-  usePageTracking();
 
   const language = getStoredItem("i18nextLng");
 

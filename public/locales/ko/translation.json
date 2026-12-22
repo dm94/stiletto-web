@@ -484,7 +484,7 @@
   "privacy.dataCollected.discord": "Discord ID and Discord Tag, collected when you connect your Discord account.",
   "privacy.dataCollected.noOther": "No other direct personal data is collected.",
   "privacy.cookiesTitle": "3. Use of Cookies and Trackers",
-  "privacy.cookies.analytics": "Plausible Analytics is used for privacy-friendly basic analytics. No personal data is tracked.",
+  "privacy.cookies.analytics": "Cloudflare Web Analytics is used for privacy-friendly basic analytics. No personal data is tracked.",
   "privacy.cookies.discordWidget": "The official Discord widget is used to display servers/communities.",
   "privacy.cookies.giscus": "Giscus is used for comments (based on GitHub Discussions).",
   "privacy.cookies.library1": "The website uses the",

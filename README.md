@@ -46,7 +46,6 @@ The website uses several json files to read the game data so that it is always u
 - VITE_RESOURCES_URL= URL API ADDRESS FOR ICONS AND MAPS
 - VITE_API_URL= URL API
 - VITE_DISCORD_CLIENT_ID= DISCORD CLIENT ID
-- VITE_PLAUSIBLE_URL=PLAUSIBLE URL
 
 #### Generate maps
 

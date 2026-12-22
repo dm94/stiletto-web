@@ -484,7 +484,7 @@
   "privacy.dataCollected.discord": "Discord ID and Discord Tag, 当您连接您的 Discord 帐户时收集。",
   "privacy.dataCollected.noOther": "没有收集其他直接的个人数据。",
   "privacy.cookiesTitle": "3. 使用 Cookie 和 Tracker",
-  "privacy.cookies.analytics": "可播放分析用于隐私基本分析。没有个人数据被跟踪。",
+  "privacy.cookies.analytics": "Cloudflare Web Analytics 用于隐私友好的基础分析。不会跟踪任何个人数据。",
   "privacy.cookies.discordWidget": "官方的 Discord 小部件用于显示服务器/社区。",
   "privacy.cookies.giscus": "Giscus用于评论(基于 GitHub 讨论)。",
   "privacy.cookies.library1": "网站使用",
