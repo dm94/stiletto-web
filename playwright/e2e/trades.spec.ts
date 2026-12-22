@@ -210,4 +210,99 @@ test.describe("Trades Page", () => {
     // Assert the payload of the POST request
     expect(postRequestPayload).not.toBeNull();
   });
+
+  test("should allow a connected user to delete their own trade", async ({
+    page,
+  }) => {
+    let deletedPath = "";
+
+    await page.route("**/users", (route) => {
+      route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify({
+          discordtag: "owner#1234",
+          nickname: "Owner",
+          discordid: "owner-id",
+        }),
+      });
+    });
+
+    await page.route("**/trades?**", (route) => {
+      route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify([
+          {
+            idtrade: 1,
+            discordid: "owner-id",
+            type: TradeType.Supply,
+            resource: "Own Item",
+            amount: 10,
+            nickname: "Owner",
+            discordtag: "owner#1234",
+            price: 100,
+          },
+        ]),
+      });
+    });
+
+    await page.route("**/trades/*", async (route) => {
+      const request = route.request();
+      if (request.method() === "DELETE") {
+        deletedPath = new URL(request.url()).pathname;
+        await route.fulfill({
+          status: 200,
+          contentType: "application/json",
+          body: JSON.stringify({ message: "Trade deleted" }),
+        });
+      } else {
+        await route.continue();
+      }
+    });
+
+    await page.evaluate(() => {
+      localStorage.setItem("token", "fake-user-token");
+      localStorage.setItem("discordid", "owner-id");
+    });
+    await page.reload();
+
+    await expect(page.getByText("Own Item")).toBeVisible();
+    await page.getByTestId("delete-trade-btn").click();
+
+    await expect.poll(() => deletedPath).toBe("/trades/1");
+  });
+
+  test("should request trades filtered by type", async ({ page }) => {
+    const filteredRequestPromise = page.waitForRequest(
+      (request) =>
+        request.url().includes("/trades?") &&
+        request.url().includes("type=Demand"),
+    );
+
+    await page.locator("#tradeTypeFilter").selectOption("Demand");
+    const filteredRequest = await filteredRequestPromise;
+
+    expect(new URL(filteredRequest.url()).searchParams.get("type")).toBe(
+      "Demand",
+    );
+  });
+
+  test("should show an error message when the trades API fails", async ({
+    page,
+  }) => {
+    await page.route("**/trades?**", (route) => {
+      route.fulfill({
+        status: 500,
+        contentType: "text/plain",
+        body: "Server error",
+      });
+    });
+
+    await page.reload();
+
+    await expect(page.getByTestId("modal-message-container")).toContainText(
+      "Error when connecting to the API",
+    );
+  });
 });

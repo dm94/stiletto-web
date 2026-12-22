@@ -88,4 +88,23 @@ test.describe("ItemWiki Page", () => {
       timeout: 10000,
     });
   });
+
+  test("Should fall back to common rarity for an invalid rarity", async ({
+    page,
+  }) => {
+    await page.goto(`/item/${ITEM_NAME_URL_ENCODED}/not-a-rarity`);
+    await expect(page.getByTestId("wiki-item")).toBeVisible({ timeout: 20000 });
+
+    await expect(page.getByTestId(`rarity-button-${Rarity.Common}`)).toHaveAttribute(
+      "aria-pressed",
+      "true",
+      { timeout: 10000 },
+    );
+  });
+
+  test("Should load an item whose name contains a slash", async ({ page }) => {
+    await page.goto("/item/cement_floor_~2f_roof");
+    await expect(page.getByTestId("wiki-item")).toBeVisible({ timeout: 20000 });
+    await expect(page.locator("h1")).toContainText("Cement Floor / Roof");
+  });
 });
