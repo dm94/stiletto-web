@@ -546,5 +546,10 @@
   "pwa.updateAvailable": "New Version Available",
   "pwa.updateMessage": "A new version of the app is available. Would you like to update now to get the latest changes?",
   "pwa.updateButton": "Update Now",
-  "pwa.dismissButton": "Later"
+  "pwa.dismissButton": "Later",
+  "common.pagination": "分页",
+  "common.reload": "重新加载页面",
+  "errors.unexpectedError": "出错了",
+  "seo.itemWiki.title": "{{name}} 物品百科 - Stiletto for Last Oasis",
+  "seo.itemWiki.description": "Last Oasis 中 {{name}} 的制作、属性与用途。"
 }

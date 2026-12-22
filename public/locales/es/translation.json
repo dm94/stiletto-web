@@ -546,5 +546,10 @@
   "pwa.updateAvailable": "New Version Available",
   "pwa.updateMessage": "A new version of the app is available. Would you like to update now to get the latest changes?",
   "pwa.updateButton": "Update Now",
-  "pwa.dismissButton": "Later"
+  "pwa.dismissButton": "Later",
+  "common.pagination": "Paginación",
+  "common.reload": "Recargar página",
+  "errors.unexpectedError": "Algo salió mal",
+  "seo.itemWiki.title": "{{name}} - Wiki de objetos - Stiletto para Last Oasis",
+  "seo.itemWiki.description": "Fabricación, estadísticas y usos de {{name}} en Last Oasis."
 }

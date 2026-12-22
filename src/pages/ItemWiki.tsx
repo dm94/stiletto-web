@@ -241,7 +241,10 @@ const ItemWiki = () => {
     item?.name ?? itemInfo?.name ?? getItemDecodedName(name ?? "");
   const domain = getDomain();
   const canonical = `${domain}${getItemUrl(itemName, rarity)}`;
-  const itemDescription = `Crafting, stats and usages for ${itemName} in Last Oasis.`;
+  const itemDescription = t("seo.itemWiki.description", {
+    name: itemName,
+    defaultValue: `Crafting, stats and usages for ${itemName} in Last Oasis.`,
+  });
   const category = itemInfo?.category ?? item?.category;
   const parentUrl = itemInfo?.parent && getItemUrl(itemInfo.parent);
   const craftUrl = getItemCraftUrl(name ?? itemName);
@@ -390,7 +393,10 @@ const ItemWiki = () => {
       data-name={itemName}
     >
       <HeaderMeta
-        title={`${itemName} Item Wiki - Stiletto for Last Oasis`}
+        title={t("seo.itemWiki.title", {
+          name: itemName,
+          defaultValue: `${itemName} Item Wiki - Stiletto for Last Oasis`,
+        })}
         description={itemDescription}
         canonical={canonical}
         ogType={OpenGraphType.Article}

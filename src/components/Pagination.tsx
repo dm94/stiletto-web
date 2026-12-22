@@ -18,7 +18,10 @@ const Pagination: React.FC<PaginationProps> = ({
   const { t } = useTranslation();
 
   return (
-    <nav aria-label="pagination" className="flex justify-end">
+    <nav
+      aria-label={t("common.pagination", "Pagination")}
+      className="flex justify-end"
+    >
       <ul className="flex items-center space-x-2">
         <li>
           <button

@@ -85,7 +85,7 @@ const Menu: React.FC<MenuProps> = ({
             onClick={() => {
               menuRef.current?.classList.toggle("hidden");
             }}
-            aria-label="Toggle Menu"
+            aria-label={t("common.menu")}
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"

@@ -18,6 +18,7 @@ import Footer from "@components/Footer";
 import { UserProvider } from "@store/userStore";
 import { PostHogPageView } from "@components/PostHogProvider";
 import PWAReloadPrompt from "@components/PWAReloadPrompt";
+import ErrorBoundary from "@components/ErrorBoundary";
 
 const APP_PAGES = [
   "home",
@@ -97,6 +98,7 @@ const CrafterApp: React.FC = () => {
           lang: language ?? "en",
         }}
       />
+      <ErrorBoundary>
       <Menu
         language={language ?? "en"}
         openLanguajeModal={() => {
@@ -116,6 +118,7 @@ const CrafterApp: React.FC = () => {
         </div>
       </main>
       <Footer />
+      </ErrorBoundary>
       <VanillaCookieConsent />
       <NotificationList />
       <PWAReloadPrompt />
