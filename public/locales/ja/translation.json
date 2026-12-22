@@ -551,5 +551,7 @@
   "common.reload": "ページを再読み込み",
   "errors.unexpectedError": "問題が発生しました",
   "seo.itemWiki.title": "{{name}} アイテムウィキ - Stiletto for Last Oasis",
-  "seo.itemWiki.description": "Last Oasis における {{name}} のクラフト、ステータス、用途。"
+  "seo.itemWiki.description": "Last Oasis における {{name}} のクラフト、ステータス、用途。",
+  "crafting.emptyTitle": "まだ作成するものはありません",
+  "crafting.emptyHint": "アイテムを検索し、+ を押してリストに追加します。"
 }

@@ -1,17 +1,41 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useLocation } from "react-router";
-import posthog from "posthog-js";
 import {
   ANALYTICS_CONSENT_KEY,
   COOKIE_CONSENT_UPDATED_EVENT,
 } from "../config/analyticsConsentConstants";
 
+type PostHogClient = typeof import("posthog-js").default;
+
 const POSTHOG_KEY = import.meta.env.VITE_PUBLIC_POSTHOG_KEY;
 const POSTHOG_HOST = import.meta.env.VITE_PUBLIC_POSTHOG_HOST;
+let posthogClient: PostHogClient | null = null;
+let posthogImport: Promise<PostHogClient | null> | null = null;
 let isPostHogInitialized = false;
 
 const hasAnalyticsConsent = (): boolean => {
   return globalThis?.localStorage.getItem(ANALYTICS_CONSENT_KEY) === "true";
+};
+
+const loadPostHog = (): Promise<PostHogClient | null> => {
+  if (posthogClient) {
+    return Promise.resolve(posthogClient);
+  }
+
+  if (!posthogImport) {
+    posthogImport = import("posthog-js")
+      .then((module) => {
+        posthogClient = module.default;
+        return posthogClient;
+      })
+      .catch((error) => {
+        console.error("Could not load PostHog:", error);
+        posthogImport = null;
+        return null;
+      });
+  }
+
+  return posthogImport;
 };
 
 const shouldCaptureWithPostHog = (): boolean => {
@@ -22,27 +46,27 @@ const captureException = (
   exception: unknown,
   extraProperties?: Record<string, unknown>,
 ): void => {
-  if (!shouldCaptureWithPostHog()) {
+  if (!posthogClient || !shouldCaptureWithPostHog()) {
     return;
   }
 
-  if (typeof posthog.captureException === "function") {
-    posthog.captureException(exception, extraProperties);
+  if (typeof posthogClient.captureException === "function") {
+    posthogClient.captureException(exception, extraProperties);
     return;
   }
 
-  posthog.capture("exception_autocaptured", {
+  posthogClient.capture("exception_autocaptured", {
     exception: String(exception),
     ...extraProperties,
   });
 };
 
-const initializePostHog = (): void => {
+const initializePostHog = (client: PostHogClient): void => {
   if (!POSTHOG_KEY || isPostHogInitialized) {
     return;
   }
 
-  posthog.init(POSTHOG_KEY, {
+  client.init(POSTHOG_KEY, {
     api_host: POSTHOG_HOST,
     person_profiles: "identified_only",
     capture_pageview: false,
@@ -52,32 +76,43 @@ const initializePostHog = (): void => {
   isPostHogInitialized = true;
 };
 
-const applyAnalyticsConsent = (): void => {
+const applyAnalyticsConsent = async (): Promise<void> => {
   if (!POSTHOG_KEY) {
     return;
   }
 
   if (hasAnalyticsConsent()) {
-    initializePostHog();
-    posthog.opt_in_capturing();
+    const client = await loadPostHog();
+    if (!client || !hasAnalyticsConsent()) {
+      return;
+    }
+    initializePostHog(client);
+    client.opt_in_capturing();
     return;
   }
 
-  if (isPostHogInitialized) {
-    posthog.opt_out_capturing();
-    posthog.reset();
+  if (isPostHogInitialized && posthogClient) {
+    posthogClient.opt_out_capturing();
+    posthogClient.reset();
     isPostHogInitialized = false;
   }
 };
 
 export function PostHogPageView(): null {
   const location = useLocation();
+  const [analyticsReady, setAnalyticsReady] = useState(false);
 
   useEffect(() => {
-    applyAnalyticsConsent();
+    const applyConsent = (): void => {
+      void applyAnalyticsConsent().then(() => {
+        setAnalyticsReady(isPostHogInitialized);
+      });
+    };
+
+    applyConsent();
 
     const handleConsentUpdated = (): void => {
-      applyAnalyticsConsent();
+      applyConsent();
     };
 
     globalThis.addEventListener(
@@ -122,13 +157,13 @@ export function PostHogPageView(): null {
   }, []);
 
   useEffect(() => {
-    if (shouldCaptureWithPostHog()) {
+    if (analyticsReady && posthogClient && shouldCaptureWithPostHog()) {
       const currentUrl = `${globalThis.location.origin}${location.pathname}${location.search}${location.hash}`;
-      posthog.capture("$pageview", {
+      posthogClient.capture("$pageview", {
         $current_url: currentUrl,
       });
     }
-  }, [location]);
+  }, [analyticsReady, location]);
 
   return null;
 }

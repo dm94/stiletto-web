@@ -551,5 +551,7 @@
   "common.reload": "重新加载页面",
   "errors.unexpectedError": "出错了",
   "seo.itemWiki.title": "{{name}} 物品百科 - Stiletto for Last Oasis",
-  "seo.itemWiki.description": "Last Oasis 中 {{name}} 的制作、属性与用途。"
+  "seo.itemWiki.description": "Last Oasis 中 {{name}} 的制作、属性与用途。",
+  "crafting.emptyTitle": "还没有可制作的内容",
+  "crafting.emptyHint": "搜索物品并按 + 将其添加到列表。"
 }

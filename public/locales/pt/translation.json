@@ -551,5 +551,7 @@
   "common.reload": "Recarregar página",
   "errors.unexpectedError": "Algo correu mal",
   "seo.itemWiki.title": "{{name}} - Wiki de itens - Stiletto para Last Oasis",
-  "seo.itemWiki.description": "Fabricação, estatísticas e usos de {{name}} em Last Oasis."
+  "seo.itemWiki.description": "Fabricação, estatísticas e usos de {{name}} em Last Oasis.",
+  "crafting.emptyTitle": "Ainda não há nada para fabricar",
+  "crafting.emptyHint": "Procure um item e pressione + para adicioná-lo à lista."
 }

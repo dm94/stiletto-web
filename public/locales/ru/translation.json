@@ -551,5 +551,7 @@
   "common.reload": "Перезагрузить страницу",
   "errors.unexpectedError": "Что-то пошло не так",
   "seo.itemWiki.title": "{{name}} - Вики предметов - Stiletto для Last Oasis",
-  "seo.itemWiki.description": "Создание, характеристики и применение {{name}} в Last Oasis."
+  "seo.itemWiki.description": "Создание, характеристики и применение {{name}} в Last Oasis.",
+  "crafting.emptyTitle": "Пока нечего создавать",
+  "crafting.emptyHint": "Найдите предмет и нажмите +, чтобы добавить его в список."
 }

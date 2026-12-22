@@ -1,5 +1,5 @@
 import type React from "react";
-import { useState, useRef, type KeyboardEvent } from "react";
+import { useState, type KeyboardEvent } from "react";
 import { FaSearch } from "react-icons/fa";
 import LanguageLink from "./LanguageLink";
 import DiscordButton from "./DiscordButton";
@@ -24,16 +24,10 @@ const Menu: React.FC<MenuProps> = ({
   const { t } = useTranslation();
   const { isConnected } = useUser();
   const { getLanguagePrefixedPath } = useLanguagePrefix();
-  const menuRef = useRef<HTMLDivElement>(null);
+  const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
 
   const closeMenu = (): void => {
-    if (
-      menuRef.current &&
-      !menuRef.current.classList.contains("hidden") &&
-      globalThis.innerWidth < 768
-    ) {
-      menuRef.current.classList.add("hidden");
-    }
+    setIsMenuOpen(false);
   };
 
   const getLanguageFlag = (lng?: string): string => {
@@ -83,9 +77,11 @@ const Menu: React.FC<MenuProps> = ({
             className="md:hidden p-2 text-white hover:bg-gray-700 rounded-lg"
             type="button"
             onClick={() => {
-              menuRef.current?.classList.toggle("hidden");
+              setIsMenuOpen((isOpen) => !isOpen);
             }}
             aria-label={t("common.menu")}
+            aria-expanded={isMenuOpen}
+            aria-controls="main-menu"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -107,8 +103,8 @@ const Menu: React.FC<MenuProps> = ({
 
           {/* Navigation menu */}
           <div
-            ref={menuRef}
-            className="hidden md:flex md:items-center w-full md:justify-around"
+            id="main-menu"
+            className={`${isMenuOpen ? "block" : "hidden"} md:flex md:items-center w-full md:justify-around`}
           >
             <ul className="flex flex-col md:flex-row md:space-x-4 mt-4 md:mt-0">
               <li className="nav-item" data-testid="crafter-link">

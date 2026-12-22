@@ -551,5 +551,7 @@
   "common.reload": "페이지 새로고침",
   "errors.unexpectedError": "문제가 발생했습니다",
   "seo.itemWiki.title": "{{name}} 아이템 위키 - Stiletto for Last Oasis",
-  "seo.itemWiki.description": "Last Oasis에서 {{name}}의 제작, 능력치 및 용도."
+  "seo.itemWiki.description": "Last Oasis에서 {{name}}의 제작, 능력치 및 용도.",
+  "crafting.emptyTitle": "아직 제작할 항목이 없습니다",
+  "crafting.emptyHint": "아이템을 검색하고 +를 눌러 목록에 추가하세요."
 }
