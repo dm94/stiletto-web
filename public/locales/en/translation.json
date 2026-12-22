@@ -86,6 +86,8 @@
   "auth.loginWithDiscord": "Login with discord",
   "auth.connectDemo": "Connect in demo mode",
   "crafting.calculator": "Crafter",
+  "crafting.emptyTitle": "Nothing to craft yet",
+  "crafting.emptyHint": "Search for an item and press + to add it to the list.",
   "crafting.description": "Here you can see and automatically calculate the materials needed to build each item.",
   "auctionTimers.description": "See how much time is left to finish the auctions of the maps you want easily",
   "trades.title": "Trading System",

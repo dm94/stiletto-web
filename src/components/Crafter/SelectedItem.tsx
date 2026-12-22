@@ -1,11 +1,11 @@
+import type { CraftItem, ProjectileDamage } from "@ctypes/item";
+import { getItemUrl } from "@functions/utils";
 import type React from "react";
 import { useTranslation } from "react-i18next";
-import Ingredients from "../Ingredients";
-import Icon from "../Icon";
 import CraftingTime from "../CraftingTime";
+import Icon from "../Icon";
+import Ingredients from "../Ingredients";
 import Station from "../Station";
-import { getItemUrl } from "@functions/utils";
-import type { CraftItem, ProjectileDamage } from "@ctypes/item";
 
 interface SelectedItemProps {
   item: CraftItem & { projectileDamage?: ProjectileDamage };
@@ -40,8 +40,10 @@ const SelectedItem: React.FC<SelectedItemProps> = ({ item, onChangeCount }) => {
       return (
         <div
           className={`${
-            moreThanOne ? "w-full border-l-4 border-green-500" : "w-full"
-          } p-4 bg-gray-900 rounded-lg relative`}
+            moreThanOne
+              ? "w-full border border-green-700"
+              : "w-full border border-transparent"
+          } p-3 sm:p-4 bg-gray-900 rounded-lg relative`}
           key={recipeKey}
         >
           {moreThanOne && (
@@ -72,11 +74,11 @@ const SelectedItem: React.FC<SelectedItemProps> = ({ item, onChangeCount }) => {
     }
 
     return (
-      <div className="w-full text-gray-300 p-4 bg-gray-900 rounded-lg mt-4 border-l-4 border-red-500">
+      <div className="w-full text-gray-300 p-3 sm:p-4 bg-gray-900 rounded-lg mt-4 border border-red-700">
         <div className="font-semibold text-white mb-3 text-lg">
           {t("common.damage")}
         </div>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
           <div className="bg-gray-800 p-3 rounded-lg text-center">
             <div className="text-xs text-gray-400 mb-1">100%</div>
             <div className="text-red-400 font-bold text-lg">
@@ -113,12 +115,12 @@ const SelectedItem: React.FC<SelectedItemProps> = ({ item, onChangeCount }) => {
   const url = getItemUrl(item.name);
 
   return (
-    <div className="w-full" data-testid="selected-item">
+    <div className="min-w-0 w-full" data-testid="selected-item">
       <div className="bg-gray-900 border border-gray-700 rounded-lg overflow-hidden shadow-lg">
-        <div className="p-4 text-center relative bg-gray-800 border-b border-gray-700">
+        <div className="p-3 sm:p-4 text-center relative bg-gray-800 border-b border-gray-700">
           <button
             type="button"
-            className="absolute top-2 right-2 text-gray-400 hover:text-white bg-gray-700 hover:bg-gray-600 rounded-full w-8 h-8 flex items-center justify-center transition-colors duration-200"
+            className="absolute top-2 right-2 inline-flex h-9 w-9 items-center justify-center rounded-full bg-gray-700 text-gray-400 hover:bg-gray-600 hover:text-white transition-colors duration-200"
             aria-label={t("common.removeItem")}
             onClick={() => onChangeCount(item.name, 0)}
           >
@@ -130,74 +132,74 @@ const SelectedItem: React.FC<SelectedItemProps> = ({ item, onChangeCount }) => {
               ×
             </span>
           </button>
-          <div className="flex items-center justify-center space-x-4">
-            <div className="relative">
-              <input
-                type="number"
-                className="w-24 p-2 bg-gray-700 border border-gray-600 rounded-lg text-gray-300 text-center focus:outline-none focus:ring-2 focus:ring-blue-500 font-bold text-lg"
-                value={item.count}
-                onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-                  onChangeCount(item.name, Number.parseInt(e.target.value, 10))
-                }
-                min="1"
-                max="9999"
-              />
-            </div>
-            <div className="flex items-center space-x-3">
-              <Icon key={item.name} name={item.name} width={48} />
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-3 pr-11 sm:pr-8">
+            <div className="flex min-w-0 flex-1 basis-36 items-center justify-center gap-3">
+              <Icon key={item.name} name={item.name} width={44} />
               <a
                 href={url}
-                className="text-blue-400 hover:text-blue-300 transition-colors duration-200 text-xl font-medium"
+                className="min-w-0 break-words text-base font-medium text-blue-400 hover:text-blue-300 transition-colors duration-200 sm:text-lg"
               >
                 {t(item.name, { ns: "items" })}
               </a>
             </div>
+            <input
+              type="number"
+              className="w-20 shrink-0 rounded-lg border border-gray-600 bg-gray-700 p-2 text-center text-base font-bold text-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 sm:w-24 sm:text-lg"
+              value={item.count}
+              onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
+                onChangeCount(item.name, Number.parseInt(e.target.value, 10))
+              }
+              inputMode="numeric"
+              aria-label={t(item.name, { ns: "items" })}
+              min="1"
+              max="9999"
+            />
           </div>
         </div>
-        <div className="p-4">
+        <div className="p-3 sm:p-4">
           <div className="flex flex-wrap gap-4">{showIngredient()}</div>
           {showDamage()}
         </div>
-        <div className="p-4 bg-gray-800 border-t border-gray-700">
-          <div className="grid grid-cols-6 gap-2">
+        <div className="p-3 sm:p-4 bg-gray-800 border-t border-gray-700">
+          <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
             <button
               type="button"
-              className="p-2 bg-green-600 text-white rounded-lg hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 transition-colors duration-200 font-medium"
+              className="min-h-10 rounded-lg bg-green-600 p-2 text-sm font-medium text-white hover:bg-green-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-green-500 transition-colors duration-200"
               onClick={() => handleChange(1)}
             >
               +1
             </button>
             <button
               type="button"
-              className="p-2 bg-green-600 text-white rounded-lg hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 transition-colors duration-200 font-medium"
+              className="min-h-10 rounded-lg bg-green-600 p-2 text-sm font-medium text-white hover:bg-green-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-green-500 transition-colors duration-200"
               onClick={() => handleChange(10)}
             >
               +10
             </button>
             <button
               type="button"
-              className="p-2 bg-green-600 text-white rounded-lg hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 transition-colors duration-200 font-medium"
+              className="min-h-10 rounded-lg bg-green-600 p-2 text-sm font-medium text-white hover:bg-green-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-green-500 transition-colors duration-200"
               onClick={() => handleChange(100)}
             >
               +100
             </button>
             <button
               type="button"
-              className="p-2 bg-red-600 text-white rounded-lg hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 transition-colors duration-200 font-medium"
+              className="min-h-10 rounded-lg bg-red-600 p-2 text-sm font-medium text-white hover:bg-red-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 transition-colors duration-200"
               onClick={() => handleChange(-1)}
             >
               -1
             </button>
             <button
               type="button"
-              className="p-2 bg-red-600 text-white rounded-lg hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 transition-colors duration-200 font-medium"
+              className="min-h-10 rounded-lg bg-red-600 p-2 text-sm font-medium text-white hover:bg-red-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 transition-colors duration-200"
               onClick={() => handleChange(-10)}
             >
               -10
             </button>
             <button
               type="button"
-              className="p-2 bg-red-600 text-white rounded-lg hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 transition-colors duration-200 font-medium"
+              className="min-h-10 rounded-lg bg-red-600 p-2 text-sm font-medium text-white hover:bg-red-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 transition-colors duration-200"
               onClick={() => handleChange(-100)}
             >
               -100

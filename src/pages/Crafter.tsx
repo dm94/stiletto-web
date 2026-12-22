@@ -1,25 +1,25 @@
-import { useWebMCP, useWebMCPContext } from "@mcp-b/react-webmcp";
-import type React from "react";
-import { useState, useEffect, useCallback, useMemo } from "react";
-import { useTranslation } from "react-i18next";
-import queryString from "query-string";
-import { z } from "zod";
-import { getItems } from "@functions/github";
-import ModalMessage from "@components/ModalMessage";
 import Items from "@components/Crafter/Items";
 import SelectedItem from "@components/Crafter/SelectedItem";
 import TotalMaterials from "@components/Crafter/TotalMaterials";
+import HeaderMeta from "@components/HeaderMeta";
+import ModalMessage from "@components/ModalMessage";
+import ReportIncidentModal from "@components/ReportIncidentModal";
+import type { CraftItem, Item, ItemRecipe } from "@ctypes/item";
+import { getItems } from "@functions/github";
+import { getRecipe } from "@functions/requests/recipes";
 import {
   getDomain,
   getItemDecodedName,
   mcpToolResponse,
 } from "@functions/utils";
-import { getRecipe } from "@functions/requests/recipes";
+import { useWebMCP, useWebMCPContext } from "@mcp-b/react-webmcp";
+import queryString from "query-string";
+import type React from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { FaExclamationTriangle, FaList } from "react-icons/fa";
 import { useLocation } from "react-router";
-import type { CraftItem, Item, ItemRecipe } from "@ctypes/item";
-import HeaderMeta from "@components/HeaderMeta";
-import { FaList, FaExclamationTriangle } from "react-icons/fa";
-import ReportIncidentModal from "@components/ReportIncidentModal";
+import { z } from "zod";
 
 const getIngredientsFromItems = (
   itemsMap: Map<string, Item>,
@@ -157,6 +157,12 @@ const Crafter: React.FC = () => {
       if (event) {
         const newSearchText = event.currentTarget.value;
         setSearchText(newSearchText);
+        if (
+          newSearchText.length > 0 &&
+          globalThis.matchMedia?.("(max-width: 1023px)").matches
+        ) {
+          setIsItemsNavVisible(true);
+        }
       }
     },
     [],
@@ -228,14 +234,42 @@ const Crafter: React.FC = () => {
     [allItems, allItemsMap, selectedItems, changeCount, getIngredients],
   );
 
+  const handleAddFromList = useCallback(
+    (itemName: string, count = 1): void => {
+      handleAdd(itemName, count);
+      if (globalThis.matchMedia?.("(max-width: 1023px)").matches) {
+        setIsItemsNavVisible(false);
+      }
+    },
+    [handleAdd],
+  );
+
   const showAllItems = useMemo((): React.ReactNode => {
-    if (filteredItems.length > 0 || searchText.length > 0) {
+    if (allItems.length === 0) {
       return (
-        <Items key="itemListFiltered" items={filteredItems} onAdd={handleAdd} />
+        <div className="p-4 text-sm text-gray-400" role="status">
+          {t("common.loading")}
+        </div>
       );
     }
-    return <Items key="itemList" items={allItems} onAdd={handleAdd} />;
-  }, [filteredItems, searchText, allItems, handleAdd]);
+    if (searchText.length > 0 && filteredItems.length === 0) {
+      return (
+        <div className="p-4 text-sm text-gray-400" role="status">
+          {t("common.noResults")}
+        </div>
+      );
+    }
+    if (searchText.length > 0) {
+      return (
+        <Items
+          key="itemListFiltered"
+          items={filteredItems}
+          onAdd={handleAddFromList}
+        />
+      );
+    }
+    return <Items key="itemList" items={allItems} onAdd={handleAddFromList} />;
+  }, [filteredItems, searchText, allItems, handleAddFromList, t]);
 
   const showSelectedItems = useMemo((): React.ReactNode => {
     return selectedItems.map((item) => (
@@ -390,63 +424,100 @@ const Crafter: React.FC = () => {
   }
 
   return (
-    <div className="flex flex-col lg:flex-row">
+    <div className="px-2 pb-8 sm:px-4">
       <HeaderMeta
         title={t("seo.crafter.title")}
         description={t("crafting.description")}
         canonical={`${getDomain()}/crafter`}
         keywords="Last Oasis crafting, crafting calculator, resource requirements, item crafting, material calculator, Last Oasis items, crafting materials, game crafting system, resource planning, crafting recipes, Last Oasis resources"
       />
-      <div className="w-full lg:w-1/4 mb-4 lg:mb-0">
-        <form className="flex items-center">
-          <input
-            className="flex-1 p-2 bg-gray-700 border border-gray-600 rounded-lg text-gray-300 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
-            type="search"
-            placeholder={t("common.search")}
-            aria-label={t("common.search")}
-            data-testid="crafter-search"
-            onChange={handleInputChangeSearchItem}
-            value={searchText}
-          />
-          <button
-            className="ml-3 p-2 text-gray-300 hover:text-white focus:outline-none bg-transparent"
-            type="button"
-            onClick={toggleReportModal}
-            aria-label={t("crafter.reportBug")}
-            title={t("crafter.reportBug")}
+      <header className="mb-4 lg:mb-6">
+        <h1 className="font-okami text-2xl font-medium text-sand sm:text-3xl">
+          {t("crafting.title")}
+        </h1>
+        <p className="mt-1 max-w-prose text-sm text-gray-400">
+          {t("crafting.description")}
+        </p>
+      </header>
+      <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:gap-6">
+        <aside className="w-full lg:sticky lg:top-4 lg:flex lg:h-[calc(100dvh-2rem)] lg:w-72 lg:flex-col xl:w-80">
+          <search className="flex items-center gap-2">
+            <input
+              className="min-w-0 flex-1 rounded-lg border border-gray-600 bg-gray-800 px-3 py-2.5 text-base text-gray-300 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 lg:py-2 lg:text-sm"
+              type="search"
+              autoComplete="off"
+              enterKeyHint="search"
+              placeholder={t("common.search")}
+              aria-label={t("common.search")}
+              data-testid="crafter-search"
+              onChange={handleInputChangeSearchItem}
+              value={searchText}
+            />
+            <button
+              className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-lg border border-gray-600 bg-gray-800 p-2 text-gray-300 hover:border-tribal hover:bg-gray-700 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-tribal lg:min-h-10 lg:min-w-10"
+              type="button"
+              onClick={toggleReportModal}
+              aria-label={t("crafter.reportBug")}
+              title={t("crafter.reportBug")}
+            >
+              <FaExclamationTriangle className="fa-lg" />
+            </button>
+            <button
+              className="relative inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-lg border border-gray-600 bg-gray-800 p-2 text-gray-300 hover:border-tribal hover:bg-gray-700 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-tribal lg:hidden"
+              type="button"
+              onClick={toggleItemsNav}
+              aria-controls="items-nav"
+              aria-expanded={isItemsNavVisible}
+              aria-label={t("menu.items")}
+            >
+              <FaList className="fa-lg" />
+              {selectedItems.length > 0 && (
+                <span className="absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-tribal px-1 text-xs font-semibold text-charcoal">
+                  {selectedItems.length}
+                </span>
+              )}
+            </button>
+          </search>
+          <nav
+            className={`mt-2 min-h-0 lg:mt-3 lg:block lg:flex-1 ${
+              isItemsNavVisible ? "block" : "hidden"
+            }`}
+            id="items-nav"
+            aria-label={t("menu.items")}
           >
-            <FaExclamationTriangle className="fa-lg" />
-          </button>
-          <button
-            className="lg:hidden ml-3 p-2 text-gray-300 hover:text-white focus:outline-none"
-            type="button"
-            onClick={toggleItemsNav}
-            aria-controls="items-nav"
-            aria-expanded={isItemsNavVisible}
-            aria-label="Toggle items"
-          >
-            <FaList className="fa-lg" />
-          </button>
-        </form>
-        <nav
-          className={`mt-2 lg:block ${isItemsNavVisible ? "block" : "hidden"}`}
-          id="items-nav"
-          aria-label="Items Navs"
-        >
-          <div className="overflow-auto h-[95vh]">{showAllItems}</div>
-        </nav>
+            <div className="h-[55vh] overflow-hidden rounded-lg border border-gray-700 bg-gray-900/40 lg:h-full">
+              {showAllItems}
+            </div>
+          </nav>
+        </aside>
+        <main className="min-w-0 flex-1">
+          {selectedItems.length === 0 ? (
+            <div className="rounded-lg border border-dashed border-gray-600 bg-gray-900/40 px-4 py-10 text-center">
+              <p className="font-okami text-xl text-sand">
+                {t("crafting.emptyTitle", {
+                  defaultValue: "Nothing to craft yet",
+                })}
+              </p>
+              <p className="mx-auto mt-2 max-w-md text-sm text-gray-400">
+                {t("crafting.emptyHint", {
+                  defaultValue:
+                    "Search for an item and press + to add it to the list.",
+                })}
+              </p>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 2xl:grid-cols-3">
+              {showSelectedItems}
+            </div>
+          )}
+          <div className="mt-4">
+            <TotalMaterials
+              key="totalmaterialsid"
+              selectedItems={selectedItems}
+            />
+          </div>
+        </main>
       </div>
-      <main className="w-full lg:w-3/4 p-3">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {showSelectedItems}
-        </div>
-        <div className="mt-4">
-          <TotalMaterials
-            key="totalmaterialsid"
-            selectedItems={selectedItems}
-          />
-        </div>
-      </main>
       {isReportModalOpen && (
         <ReportIncidentModal
           isOpen={isReportModalOpen}

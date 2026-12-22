@@ -1,15 +1,15 @@
+import type { Recipe } from "@ctypes/dto/recipe";
+import type { CraftItem, ItemRecipe } from "@ctypes/item";
+import { sendNotification } from "@functions/broadcast";
+import { AnalyticsEvent, sendEvent } from "@functions/page-tracking";
+import { addRecipe } from "@functions/requests/recipes";
+import { getDomain, getItemUrl } from "@functions/utils";
 import type React from "react";
 import { memo, useCallback, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import ListIngredients from "./ListIngredients";
+import { FaCopy, FaShareAlt } from "react-icons/fa";
 import Icon from "../Icon";
-import { AnalyticsEvent, sendEvent } from "@functions/page-tracking";
-import { sendNotification } from "@functions/broadcast";
-import { getDomain, getItemUrl } from "@functions/utils";
-import { addRecipe } from "@functions/requests/recipes";
-import type { CraftItem, ItemRecipe } from "@ctypes/item";
-import type { Recipe } from "@ctypes/dto/recipe";
-import { FaShareAlt, FaCopy } from "react-icons/fa";
+import ListIngredients from "./ListIngredients";
 
 interface TotalMaterialsProps {
   selectedItems: CraftItem[];
@@ -47,13 +47,13 @@ const TotalMaterials: React.FC<TotalMaterialsProps> = memo(
       (): React.ReactElement => (
         <button
           type="button"
-          className="p-2 bg-green-600 text-white rounded-lg hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500"
+          className="inline-flex min-h-10 shrink-0 items-center justify-center gap-2 rounded-lg bg-green-600 p-2 px-3 text-white hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 disabled:cursor-not-allowed disabled:opacity-50"
           onClick={addRecipeRequest}
           title={t("common.share")}
           data-testid="share-crafter-btn"
           disabled={selectedItems?.length <= 0}
         >
-          <FaShareAlt className="inline" /> {t("common.share")}
+          <FaShareAlt aria-hidden="true" /> {t("common.share")}
         </button>
       ),
       [addRecipeRequest, selectedItems, t],
@@ -63,22 +63,25 @@ const TotalMaterials: React.FC<TotalMaterialsProps> = memo(
       if (recipeToken.length > 0) {
         const url = `${getDomain()}/crafter?recipe=${recipeToken}`;
         return (
-          <div className="flex space-x-2">
+          <div className="flex flex-col gap-2 sm:flex-row">
             <input
               type="text"
-              className="flex-1 p-2 bg-gray-700 border border-gray-600 rounded-lg text-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="min-w-0 flex-1 rounded-lg border border-gray-600 bg-gray-700 p-2 text-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500"
               data-testid="share-crafter-input"
+              aria-label={t("common.generateShareLink")}
               value={url}
               disabled
             />
-            <button
-              className="p-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
-              type="button"
-              onClick={() => navigator.clipboard.writeText(url)}
-            >
-              {t("common.copy")}
-            </button>
-            {shareButton()}
+            <div className="flex gap-2">
+              <button
+                className="inline-flex min-h-10 flex-1 items-center justify-center rounded-lg bg-blue-600 p-2 px-3 text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 sm:flex-none"
+                type="button"
+                onClick={() => navigator.clipboard.writeText(url)}
+              >
+                {t("common.copy")}
+              </button>
+              {shareButton()}
+            </div>
           </div>
         );
       }
@@ -88,15 +91,15 @@ const TotalMaterials: React.FC<TotalMaterialsProps> = memo(
     const itemsList = useMemo((): React.ReactElement[] => {
       return selectedItems?.map((item) => (
         <li
-          className="inline-flex items-center mr-2 text-neutral-300"
+          className="inline-flex min-w-0 max-w-full items-center gap-1 text-neutral-300"
           key={`itemsList-${item.name}`}
         >
           <Icon key={item.name} name={item.name} /> {`${item.count}x `}
           <a
             href={getItemUrl(item.name)}
-            className="text-blue-400 hover:text-blue-300"
+            className="break-words text-blue-400 hover:text-blue-300"
           >
-            {`${t(item.name, { ns: "items" })} - `}
+            {t(item.name, { ns: "items" })}
           </a>
         </li>
       ));
@@ -160,31 +163,33 @@ const TotalMaterials: React.FC<TotalMaterialsProps> = memo(
 
     return (
       <div className="bg-gray-800 border border-yellow-500 rounded-lg overflow-hidden">
-        <div className="p-4 border-b border-yellow-500 flex justify-between items-center">
-          <div className="font-normal text-gray-300">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-yellow-500 p-3 sm:p-4">
+          <h2 className="font-okami text-lg font-normal text-gray-300 sm:text-xl">
             {t("crafting.totalMaterials")}
-          </div>
+          </h2>
           <button
             type="button"
-            className="p-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="inline-flex min-h-10 shrink-0 items-center justify-center gap-2 rounded-lg bg-blue-600 p-2 px-3 text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:cursor-not-allowed disabled:opacity-50"
             title={t("common.copyToClipboard")}
+            aria-label={t("common.copyToClipboard")}
             data-testid="crafter-copy-clipboard"
             onClick={copyMaterials}
             disabled={selectedItems?.length <= 0}
           >
-            <FaCopy />
+            <FaCopy aria-hidden="true" />
+            <span className="hidden sm:inline">{t("common.copy")}</span>
           </button>
         </div>
-        <div className="p-4" id="list-all-items">
-          <ul className="flex flex-wrap gap-2 mb-4">{itemsList}</ul>
+        <div className="p-3 sm:p-4" id="list-all-items">
+          <ul className="mb-4 flex flex-wrap gap-x-3 gap-y-2">{itemsList}</ul>
           <div>
             <ListIngredients selectedItems={selectedItems} />
-            <div className="text-right text-gray-400">
+            <div className="mt-2 break-words text-right text-sm text-gray-400">
               {t("crafting.listOfMaterials")} {getDomain()}
             </div>
           </div>
         </div>
-        <div className="p-4 bg-gray-900 border-t border-gray-700">
+        <div className="p-3 bg-gray-900 border-t border-gray-700 sm:p-4">
           {footerPart()}
         </div>
       </div>

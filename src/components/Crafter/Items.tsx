@@ -1,8 +1,8 @@
-import type React from "react";
-import { useRef, memo } from "react";
-import Item from "./Item";
-import { useVirtualizer } from "@tanstack/react-virtual";
 import type { Item as ItemType } from "@ctypes/item";
+import { useVirtualizer } from "@tanstack/react-virtual";
+import type React from "react";
+import { memo, useRef } from "react";
+import Item from "./Item";
 
 interface ItemsProps {
   items: ItemType[];
@@ -15,8 +15,8 @@ const Items: React.FC<ItemsProps> = memo(({ items = [], onAdd }) => {
   const virtualizer = useVirtualizer({
     count: items.length,
     getScrollElement: () => containerRef.current,
-    estimateSize: () => 60,
-    overscan: 20,
+    estimateSize: () => 56,
+    overscan: 10,
   });
 
   if (items?.length <= 0) {
