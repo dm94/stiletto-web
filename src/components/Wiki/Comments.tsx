@@ -2,6 +2,8 @@ import Giscus from "@giscus/react";
 import type React from "react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { acceptedService } from "vanilla-cookieconsent";
+import { COOKIE_CONSENT_UPDATED_EVENT } from "@config/analyticsConsentConstants";
 
 interface CommentsProps {
   name: string;
@@ -12,7 +14,11 @@ const Comments: React.FC<CommentsProps> = ({ name }) => {
 
   const [cookiesAccepted, setCookiesAccepted] = useState(false);
   useEffect(() => {
-    setCookiesAccepted(Boolean(localStorage.getItem("giscus")));
+    const sync = () =>
+      setCookiesAccepted(acceptedService("giscus", "functionality"));
+    sync();
+    window.addEventListener(COOKIE_CONSENT_UPDATED_EVENT, sync);
+    return () => window.removeEventListener(COOKIE_CONSENT_UPDATED_EVENT, sync);
   }, []);
 
   if (name && cookiesAccepted) {

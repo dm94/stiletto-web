@@ -8,7 +8,7 @@ export type WikiData = {
   items?: Item[];
   item?: ItemCompleteInfo;
   creature?: CreatureCompleteInfo;
-  unresolved?: string[];
+  unresolved?: Record<"item" | "creature", string[]>;
   markdown?: string;
 };
 
@@ -39,5 +39,5 @@ export function useWikiData() {
 
 export function useUnresolvedReferences(type: "item" | "creature") {
   const data = useWikiData();
-  return data?.[type] ? data.unresolved : undefined;
+  return data?.unresolved?.[type];
 }

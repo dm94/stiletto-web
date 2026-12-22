@@ -6,7 +6,6 @@ const PRESERVED_STORAGE_KEYS = new Set([
   "acceptscookies",
   "i18nextLng",
   "discord-iframe",
-  "giscus",
   "cc_cookie",
   ANALYTICS_CONSENT_KEY,
 ]);

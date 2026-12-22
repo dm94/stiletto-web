@@ -141,7 +141,7 @@ const Detail = () => {
       mentions.push({
         "@type": "Thing",
         name: relatedCreature,
-        url: unresolved?.includes(relatedCreature)
+        url: unresolved?.creature.includes(relatedCreature)
           ? undefined
           : `${domain}${getCreatureUrl(relatedCreature)}`,
       });
@@ -151,7 +151,9 @@ const Detail = () => {
       mentions.push({
         "@type": "Thing",
         name: creatureDrop.name,
-        url: `${domain}${getItemUrl(creatureDrop.name)}`,
+        url: unresolved?.item.includes(creatureDrop.name)
+          ? undefined
+          : `${domain}${getItemUrl(creatureDrop.name)}`,
       });
     }
 

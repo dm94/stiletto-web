@@ -9,10 +9,14 @@ test.describe("Static wiki", () => {
     await expect(
       page.getByText("Toxic Water", { exact: true }).first(),
     ).toBeVisible();
-    await expect(page.locator('a[href="/item/toxic_water"]')).toHaveCount(0);
+    await expect(
+      page.locator("a").filter({ hasText: "Toxic Water" }),
+    ).toHaveCount(0);
     await page.goto("/creature/easy_rupu_t1");
     await expect(page.getByText("Rupu Hero", { exact: true })).toBeVisible();
-    await expect(page.locator('a[href="/creature/rupu_hero"]')).toHaveCount(0);
+    await expect(
+      page.locator("a").filter({ hasText: "Rupu Hero" }),
+    ).toHaveCount(0);
   });
   for (const prefix of ["", "/es"]) {
     for (const route of [
@@ -107,4 +111,31 @@ test("Client navigation drops the previous creature's unresolved references", as
     "Rupu Scavenger",
   );
   await expect(page.locator('a[href="/es/creature/rupu_hero"]')).toBeVisible();
+});
+
+test("Ignores an item catalog cached by an older deployment", async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem("allItems", "[]");
+    localStorage.setItem("allItems-lastCheck", String(Date.now()));
+  });
+  await page.goto("/wiki?s=apple&type=items");
+  await expect(page.getByTestId("wiki-content-area").locator('a[href="/item/apple"]')).toBeVisible();
+});
+
+test("Updates comments when Giscus consent changes on an open page", async ({ page }) => {
+  await page.route("https://giscus.app/**", route => route.abort());
+  await page.addInitScript(() => localStorage.setItem("giscus","true"));
+  await page.goto("/item/apple");
+  const button = (name:string) => page.getByRole("button",{name,exact:true});
+  await button("Accept Necessary").click();
+  const comments = page.getByText("Comments",{exact:true});
+  await expect(comments).toHaveCount(0);
+  await button("Cookie Preferences").click();
+  await button("Accept All").click();
+  await expect(comments).toBeVisible();
+  await button("Cookie Preferences").click();
+  await page.getByRole("button",{name:/Functionality/}).click();
+  await page.getByText("Giscus Comments",{exact:true}).click();
+  await button("Save Preferences").click();
+  await expect(comments).toHaveCount(0);
 });
