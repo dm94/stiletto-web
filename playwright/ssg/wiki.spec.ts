@@ -1,0 +1,75 @@
+import { expect, test } from "@playwright/test";
+
+test.describe("Static wiki", () => {
+  test.use({ javaScriptEnabled: false });
+  for (const prefix of ["", "/es"]) {
+    for (const route of [
+      "/wiki",
+      "/item/apple",
+      "/creature/koa",
+      "/item/cement_floor_~2f_roof",
+    ]) {
+      const url = prefix + route;
+      test(url, async ({ page }) => {
+        await page.goto(url);
+        await expect(page.locator("html")).toHaveAttribute(
+          "lang",
+          prefix ? "es" : "en",
+        );
+        await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+        const canonical = await page
+          .locator('link[rel="canonical"]')
+          .getAttribute("href");
+        expect(new URL(canonical!).pathname).toBe(url);
+        await expect(page.locator("link[hreflang]")).toHaveCount(3);
+        expect(
+          JSON.parse(
+            await page
+              .locator('script[type="application/ld+json"]')
+              .innerText(),
+          ),
+        ).toBeTruthy();
+        if (route === "/wiki")
+          await expect(page.getByRole("searchbox")).toBeVisible();
+        if (route === "/item/apple")
+          await expect(page.getByText(/Crisp and delicious/)).toBeVisible();
+      });
+    }
+  }
+});
+
+test("Hydrates the original Spanish item and navigates to a rarity", async ({
+  page,
+}) => {
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.route("**/locales/**", async (route) => {
+    await page.evaluate(() =>
+      Reflect.set(window, "originalHeading", document.querySelector("h1")),
+    );
+    await route.continue();
+  });
+  await page.goto("/es/item/fiber");
+  await expect(page.getByRole("contentinfo")).toBeVisible();
+  expect(
+    await page.evaluate(
+      () =>
+        Reflect.get(window, "originalHeading") === document.querySelector("h1"),
+    ),
+  ).toBe(true);
+  await expect(page.locator("link[hreflang]")).toHaveCount(3);
+  await page.getByTestId("rarity-button-epic").click();
+  await expect(page).toHaveURL(/\/es\/item\/fiber\/epic$/);
+  await expect(page.getByTestId("rarity-button-epic")).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  expect(errors).toEqual([]);
+});
+
+test("Honors filters on a direct wiki request", async ({ page }) => {
+  await page.goto("/es/wiki?s=apple&type=items");
+  await expect(
+    page.getByTestId("wiki-search").getByRole("searchbox"),
+  ).toHaveValue("apple");
+});

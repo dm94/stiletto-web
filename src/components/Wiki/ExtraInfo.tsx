@@ -1,5 +1,5 @@
 import { getMDContent } from "@functions/github";
-import { getItemCodedName } from "@functions/utils";
+import { toSnakeCase } from "@functions/utils";
 import type React from "react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -8,16 +8,20 @@ import ReactMarkdown from "react-markdown";
 interface ExtraInfoProps {
   type: "items" | "creatures";
   name: string;
+  markdown?: string;
 }
 
-const ExtraInfo: React.FC<ExtraInfoProps> = ({ type, name }) => {
-  const [content, setContent] = useState<string>("");
+const ExtraInfo: React.FC<ExtraInfoProps> = ({ type, name, markdown }) => {
+  const [content, setContent] = useState<string>(markdown ?? "");
   const [error, setError] = useState<boolean>(false);
 
-  const codedName = getItemCodedName(name);
+  const codedName = toSnakeCase(name);
   const { t } = useTranslation();
 
   useEffect(() => {
+    if (markdown !== undefined) {
+      return;
+    }
     const fetchMarkdown = async () => {
       try {
         const text = await getMDContent(type, codedName);
@@ -27,7 +31,7 @@ const ExtraInfo: React.FC<ExtraInfoProps> = ({ type, name }) => {
       }
     };
     fetchMarkdown();
-  }, [codedName, type]);
+  }, [codedName, type, markdown]);
 
   if (error || !content) {
     return null;

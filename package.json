@@ -41,11 +41,12 @@
     "start": "vite",
     "generate:sitemap": "node generate-sitemap.mjs",
     "prebuild": "pnpm run generate:sitemap",
-    "build": "vite build",
+    "build": "vite build && node generate-wiki.mjs",
     "preview": "vite preview",
     "format": "biome format --write ./src",
     "lint": "biome lint --write ./src",
     "test": "playwright test",
+    "test:ssg": "playwright test -c playwright.ssg.config.ts",
     "playwright": "playwright test",
     "playwright:ui": "playwright test --ui"
   },

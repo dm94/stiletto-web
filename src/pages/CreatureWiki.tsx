@@ -1,34 +1,45 @@
-import React, { useState, useEffect, Suspense, useMemo } from "react";
-import { useTranslation } from "react-i18next";
-import { getCreatures, getCreatureInfo } from "@functions/github";
-import { Navigate, useParams } from "react-router";
+import HeaderMeta, { OpenGraphType } from "@components/HeaderMeta";
 import Icon from "@components/Icon";
 import LoadingScreen from "@components/LoadingScreen";
 import Comments from "@components/Wiki/Comments";
-import {
-  getDomain,
-  getItemDecodedName,
-  getCreatureUrl,
-  getItemUrl,
-} from "@functions/utils";
-import HeaderMeta, { OpenGraphType } from "@components/HeaderMeta";
-import type { Creature, CreatureCompleteInfo } from "@ctypes/creature";
 import CreatureDropsInfo from "@components/Wiki/CreatureDropsInfo";
 import ExtraInfo from "@components/Wiki/ExtraInfo";
 import RelatedCreatures from "@components/Wiki/RelatedCreatures";
+import { useWikiData } from "@components/Wiki/WikiData";
+import WikiDescription from "@components/Wiki/WikiDescription";
+import type { Creature, CreatureCompleteInfo } from "@ctypes/creature";
+import { getCreatureInfo, getCreatures } from "@functions/github";
+import {
+  getCreatureUrl,
+  getDomain,
+  getItemDecodedName,
+  getItemUrl,
+  getWikiUrl,
+} from "@functions/utils";
+import { Suspense, useEffect, useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { Navigate, useParams } from "react-router";
 
-const WikiDescription = React.lazy(
-  () => import("@components/Wiki/WikiDescription"),
-);
+const CreatureWiki = () => <Detail key={useParams().name} />;
 
-const CreatureWiki = () => {
+const Detail = () => {
   const { t, i18n } = useTranslation();
   const { name } = useParams();
-  const [creature, setCreature] = useState<Creature>();
-  const [creatureInfo, setCreatureInfo] = useState<CreatureCompleteInfo>();
-  const [isLoaded, setIsLoaded] = useState<boolean>(false);
+  const data = useWikiData();
+  const initial =
+    data?.creature?.name.toLowerCase() === getItemDecodedName(name ?? "")
+      ? data.creature
+      : undefined;
+  const [creature, setCreature] = useState<Creature | undefined>(initial);
+  const [creatureInfo, setCreatureInfo] = useState<
+    CreatureCompleteInfo | undefined
+  >(initial);
+  const [isLoaded, setIsLoaded] = useState<boolean>(!!initial);
 
   useEffect(() => {
+    if (initial) {
+      return;
+    }
     const loadData = async () => {
       try {
         let creatureName = name;
@@ -64,7 +75,7 @@ const CreatureWiki = () => {
     };
 
     void loadData();
-  }, [name]);
+  }, [name, initial]);
 
   const loadingCreaturePart = () => (
     <div className="w-full md:w-1/2">
@@ -77,7 +88,10 @@ const CreatureWiki = () => {
     creature?.name ?? creatureInfo?.name ?? getItemDecodedName(name ?? "");
   const domain = getDomain();
   const canonical = `${domain}${getCreatureUrl(creatureName)}`;
-  const creatureDescription = `Drops, stats and locations for ${creatureName} in Last Oasis.`;
+  const creatureDescription = t("seo.creatureWiki.description", {
+    name: creatureName,
+    defaultValue: `Drops, stats and locations for ${creatureName} in Last Oasis.`,
+  });
   const creatureStructuredData = useMemo(() => {
     const additionalProperty: Array<Record<string, unknown>> = [];
     const mentions: Array<Record<string, unknown>> = [];
@@ -148,7 +162,7 @@ const CreatureWiki = () => {
       isPartOf: {
         "@type": "CollectionPage",
         name: t("seo.wiki.title"),
-        url: `${domain}/wiki`,
+        url: `${domain}${getWikiUrl()}`,
       },
     };
 
@@ -176,7 +190,7 @@ const CreatureWiki = () => {
   }
 
   if (!creature) {
-    return <Navigate to={"/wiki"} />;
+    return <Navigate to={getWikiUrl()} />;
   }
 
   const showCreatureInfo = () => {
@@ -229,7 +243,11 @@ const CreatureWiki = () => {
       data-name={creatureName}
     >
       <HeaderMeta
-        title={`${creatureName} Creature Wiki - Stiletto for Last Oasis`}
+        locale={i18n.language}
+        title={t("seo.creatureWiki.title", {
+          name: creatureName,
+          defaultValue: `${creatureName} Creature Wiki - Stiletto for Last Oasis`,
+        })}
         description={creatureDescription}
         canonical={canonical}
         ogType={OpenGraphType.Article}
@@ -264,7 +282,11 @@ const CreatureWiki = () => {
           )}
         </Suspense>
         <Suspense fallback={loadingCreaturePart()}>
-          <ExtraInfo type="creatures" name={creatureName} />
+          <ExtraInfo
+            markdown={initial ? data?.markdown : undefined}
+            type="creatures"
+            name={creatureName}
+          />
         </Suspense>
         <Suspense fallback={loadingCreaturePart()}>
           <WikiDescription key="wikidescription" name={creatureName} />

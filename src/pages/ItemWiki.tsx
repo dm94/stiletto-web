@@ -1,63 +1,59 @@
-import React, {
-  useState,
-  useEffect,
-  Suspense,
-  useMemo,
-  useCallback,
-} from "react";
-import { useTranslation } from "react-i18next";
-import { getItems, getItemInfo } from "@functions/github";
-import { Navigate, useParams, useNavigate } from "react-router";
-import Ingredients from "@components/Ingredients";
-import Station from "@components/Station";
-import Icon from "@components/Icon";
 import CraftingTime from "@components/CraftingTime";
+import HeaderMeta, { OpenGraphType } from "@components/HeaderMeta";
+import Icon from "@components/Icon";
+import Ingredients from "@components/Ingredients";
 import LoadingScreen from "@components/LoadingScreen";
-import ModuleInfo from "@components/Wiki/ModuleInfo";
-import ToolInfo from "@components/Wiki/ToolInfo";
-import GenericInfo from "@components/Wiki/GenericInfo";
+import ReportIncidentModal from "@components/ReportIncidentModal";
+import Station from "@components/Station";
+import CanBeUsedInfo from "@components/Wiki/CanBeUsedInfo";
 import Comments from "@components/Wiki/Comments";
-import WalkerUpgrades from "@components/Wiki/WalkerUpgrades";
+import CreatureDropsInfo from "@components/Wiki/CreatureDropsInfo";
+import DropsInfo from "@components/Wiki/DropsInfo";
+import ExtraInfo from "@components/Wiki/ExtraInfo";
+import GenericInfo from "@components/Wiki/GenericInfo";
+import ModuleInfo from "@components/Wiki/ModuleInfo";
 import RigSlotsInfo from "@components/Wiki/RigSlotsInfo";
+import SchematicDropInfo from "@components/Wiki/SchematicDropInfo";
+import SchematicItems from "@components/Wiki/SchematicItems";
+import ToolInfo from "@components/Wiki/ToolInfo";
+import WalkerUpgrades from "@components/Wiki/WalkerUpgrades";
+import { useWikiData } from "@components/Wiki/WikiData";
+import WikiDescription from "@components/Wiki/WikiDescription";
+import { type Item, type ItemCompleteInfo, Rarity } from "@ctypes/item";
+import { getItemInfo, getItems } from "@functions/github";
 import { calcRarityUpgradePrice, calcRarityValue } from "@functions/rarityCalc";
 import {
   getCreatureUrl,
   getDomain,
-  getItemUrl,
   getItemCraftUrl,
   getItemDecodedName,
+  getItemUrl,
+  getWikiUrl,
 } from "@functions/utils";
-import HeaderMeta, { OpenGraphType } from "@components/HeaderMeta";
-import { type Item, type ItemCompleteInfo, Rarity } from "@ctypes/item";
-import { FaTools, FaExclamationTriangle } from "react-icons/fa";
-import ExtraInfo from "@components/Wiki/ExtraInfo";
-import ReportIncidentModal from "@components/ReportIncidentModal";
+import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { FaExclamationTriangle, FaTools } from "react-icons/fa";
+import { Navigate, useNavigate, useParams } from "react-router";
 
-const WikiDescription = React.lazy(
-  () => import("@components/Wiki/WikiDescription"),
-);
-const SchematicDropInfo = React.lazy(
-  () => import("@components/Wiki/SchematicDropInfo"),
-);
-const DropsInfo = React.lazy(() => import("@components/Wiki/DropsInfo"));
-const CanBeUsedInfo = React.lazy(
-  () => import("@components/Wiki/CanBeUsedInfo"),
-);
-const SchematicItems = React.lazy(
-  () => import("@components/Wiki/SchematicItems"),
-);
-const CreatureDropsInfo = React.lazy(
-  () => import("@components/Wiki/CreatureDropsInfo"),
-);
+const ItemWiki = () => <Detail key={useParams().name} />;
 
-const ItemWiki = () => {
+const Detail = () => {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
   const { name, rarity: rarityParam } = useParams();
-  const [item, setItem] = useState<Item>();
-  const [itemInfo, setItemInfo] = useState<ItemCompleteInfo>();
-  const [isLoaded, setIsLoaded] = useState<boolean>(false);
-  const [allItems, setAllItems] = useState<Item[]>([]);
+  const data = useWikiData();
+  const initial =
+    data?.item?.name.toLowerCase() === getItemDecodedName(name ?? "")
+      ? data.item
+      : undefined;
+  const [item, setItem] = useState<Item | undefined>(initial);
+  const [itemInfo, setItemInfo] = useState<ItemCompleteInfo | undefined>(
+    initial,
+  );
+  const [isLoaded, setIsLoaded] = useState<boolean>(!!initial);
+  const [allItems, setAllItems] = useState<Item[]>(
+    initial ? (data?.items ?? []) : [],
+  );
   const [textColor, setTextColor] = useState<string>("text-gray-400");
   const [isReportModalOpen, setIsReportModalOpen] = useState<boolean>(false);
 
@@ -66,6 +62,9 @@ const ItemWiki = () => {
     : Rarity.Common;
 
   useEffect(() => {
+    if (initial) {
+      return;
+    }
     const loadData = async () => {
       try {
         let itemName = name;
@@ -102,7 +101,7 @@ const ItemWiki = () => {
     };
 
     void loadData();
-  }, [name]);
+  }, [name, initial]);
 
   const showIngredient = useCallback((ingre: Item) => {
     if (!ingre?.crafting) {
@@ -178,7 +177,7 @@ const ItemWiki = () => {
   const updateRarity = useCallback(
     (value: Rarity) => {
       if (name) {
-        navigate(getItemUrl(name, value));
+        navigate(getItemUrl(getItemDecodedName(name), value));
       }
     },
     [name, navigate],
@@ -348,7 +347,7 @@ const ItemWiki = () => {
       description: itemDescription,
       url: canonical,
       inLanguage: i18n.language,
-      inDefinedTermSet: `${domain}/wiki`,
+      inDefinedTermSet: `${domain}${getWikiUrl()}`,
     };
 
     if (additionalProperty.length > 0) {
@@ -383,7 +382,7 @@ const ItemWiki = () => {
   }
 
   if (!item) {
-    return <Navigate to={"/wiki"} />;
+    return <Navigate to={getWikiUrl()} />;
   }
 
   return (
@@ -393,6 +392,7 @@ const ItemWiki = () => {
       data-name={itemName}
     >
       <HeaderMeta
+        locale={i18n.language}
         title={t("seo.itemWiki.title", {
           name: itemName,
           defaultValue: `${itemName} Item Wiki - Stiletto for Last Oasis`,
@@ -702,7 +702,11 @@ const ItemWiki = () => {
           )}
         </Suspense>
         <Suspense fallback={loadingItemPart()}>
-          <ExtraInfo type="items" name={itemName} />
+          <ExtraInfo
+            markdown={initial ? data?.markdown : undefined}
+            type="items"
+            name={itemName}
+          />
         </Suspense>
         <Suspense fallback={loadingItemPart()}>
           <Comments key="comments" name={itemName} />

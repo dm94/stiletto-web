@@ -91,24 +91,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://stiletto.deeme.dev/creature</loc>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://stiletto.deeme.dev/creature" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://stiletto.deeme.dev/en/creature" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://stiletto.deeme.dev/es/creature" />
-    <xhtml:link rel="alternate" hreflang="ru" href="https://stiletto.deeme.dev/ru/creature" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://stiletto.deeme.dev/fr/creature" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://stiletto.deeme.dev/de/creature" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://stiletto.deeme.dev/it/creature" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://stiletto.deeme.dev/ja/creature" />
-    <xhtml:link rel="alternate" hreflang="pl" href="https://stiletto.deeme.dev/pl/creature" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://stiletto.deeme.dev/zh/creature" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://stiletto.deeme.dev/pt/creature" />
-    <xhtml:link rel="alternate" hreflang="uk" href="https://stiletto.deeme.dev/uk/creature" />
-    <lastmod>2026-06-09</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://stiletto.deeme.dev/diplomacy</loc>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://stiletto.deeme.dev/diplomacy" />
     <xhtml:link rel="alternate" hreflang="en" href="https://stiletto.deeme.dev/en/diplomacy" />
@@ -122,24 +104,6 @@
     <xhtml:link rel="alternate" hreflang="zh" href="https://stiletto.deeme.dev/zh/diplomacy" />
     <xhtml:link rel="alternate" hreflang="pt" href="https://stiletto.deeme.dev/pt/diplomacy" />
     <xhtml:link rel="alternate" hreflang="uk" href="https://stiletto.deeme.dev/uk/diplomacy" />
-    <lastmod>2026-06-09</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://stiletto.deeme.dev/item</loc>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://stiletto.deeme.dev/item" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://stiletto.deeme.dev/en/item" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://stiletto.deeme.dev/es/item" />
-    <xhtml:link rel="alternate" hreflang="ru" href="https://stiletto.deeme.dev/ru/item" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://stiletto.deeme.dev/fr/item" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://stiletto.deeme.dev/de/item" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://stiletto.deeme.dev/it/item" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://stiletto.deeme.dev/ja/item" />
-    <xhtml:link rel="alternate" hreflang="pl" href="https://stiletto.deeme.dev/pl/item" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://stiletto.deeme.dev/zh/item" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://stiletto.deeme.dev/pt/item" />
-    <xhtml:link rel="alternate" hreflang="uk" href="https://stiletto.deeme.dev/uk/item" />
     <lastmod>2026-06-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -397,19 +361,19 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://stiletto.deeme.dev/es/wiki</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://stiletto.deeme.dev/wiki" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://stiletto.deeme.dev/wiki" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://stiletto.deeme.dev/es/wiki" />
+    <lastmod>2026-06-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://stiletto.deeme.dev/wiki</loc>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://stiletto.deeme.dev/wiki" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://stiletto.deeme.dev/en/wiki" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://stiletto.deeme.dev/wiki" />
     <xhtml:link rel="alternate" hreflang="es" href="https://stiletto.deeme.dev/es/wiki" />
-    <xhtml:link rel="alternate" hreflang="ru" href="https://stiletto.deeme.dev/ru/wiki" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://stiletto.deeme.dev/fr/wiki" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://stiletto.deeme.dev/de/wiki" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://stiletto.deeme.dev/it/wiki" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://stiletto.deeme.dev/ja/wiki" />
-    <xhtml:link rel="alternate" hreflang="pl" href="https://stiletto.deeme.dev/pl/wiki" />
-    <xhtml:link rel="alternate" hreflang="zh" href="https://stiletto.deeme.dev/zh/wiki" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://stiletto.deeme.dev/pt/wiki" />
-    <xhtml:link rel="alternate" hreflang="uk" href="https://stiletto.deeme.dev/uk/wiki" />
     <lastmod>2026-06-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>

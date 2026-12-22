@@ -1,5 +1,6 @@
 import type React from "react";
 import { Helmet } from "react-helmet";
+import { wikiAlternates } from "../../wiki-routes.mjs";
 
 interface HeaderMetaProps {
   title: string;
@@ -31,6 +32,12 @@ const HeaderMeta: React.FC<HeaderMetaProps> = ({
   ogType = OpenGraphType.Website,
   structuredData,
 }) => {
+  const { pathname, origin } = new URL(canonical);
+  const alternates = /^\/(?:es\/)?(?:wiki|(?:item|creature)\/[^/]+)$/.test(
+    pathname,
+  )
+    ? wikiAlternates(pathname)
+    : [];
   const author = "@Dm94Dani";
 
   const getJsonLd = () => {
@@ -52,10 +59,11 @@ const HeaderMeta: React.FC<HeaderMetaProps> = ({
     }
 
     return JSON.stringify(
-      Array.isArray(structuredData) && structuredData.length > 0
+      structuredData &&
+        (!Array.isArray(structuredData) || structuredData.length > 0)
         ? structuredData
         : baseStructure,
-    );
+    ).replaceAll("<", "\\u003c");
   };
 
   return (
@@ -66,6 +74,14 @@ const HeaderMeta: React.FC<HeaderMetaProps> = ({
       {keywords && <meta name="keywords" content={keywords} />}
       <meta name="robots" content={robots} />
       <link rel="canonical" href={canonical} />
+      {alternates.map(({ hreflang, href }) => (
+        <link
+          key={hreflang}
+          rel="alternate"
+          hrefLang={hreflang}
+          href={origin + href}
+        />
+      ))}
       <meta name="author" content={author} />
       <meta property="og:type" content={ogType} />
       <meta property="og:title" content={title} />
