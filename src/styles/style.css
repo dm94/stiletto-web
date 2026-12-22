@@ -63,6 +63,16 @@
     color: var(--sand-light);
   }
 
+  ::selection {
+    background-color: var(--tribal);
+    color: var(--sand-light);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--tribal);
+    outline-offset: 2px;
+  }
+
   a {
     color: var(--tribal);
     @apply transition-colors duration-300;
