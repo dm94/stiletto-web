@@ -43,6 +43,8 @@ const ModernSkillTree: React.FC<ModernSkillTreeProps> = ({
 }) => {
   const { t } = useTranslation();
   const containerRef = useRef<HTMLDivElement>(null);
+  const treeRef = useRef<HTMLDivElement>(null);
+  const [isFullscreen, setIsFullscreen] = useState(false);
   const [nodes, setNodes] = useState<NodeData[]>([]);
   const [edges, setEdges] = useState<EdgeData[]>([]);
 
@@ -318,6 +320,32 @@ const ModernSkillTree: React.FC<ModernSkillTreeProps> = ({
     setPosition({ x: 0, y: 0 });
   }, []);
 
+  const fullscreenEnabled =
+    typeof document !== "undefined" && document.fullscreenEnabled;
+
+  useEffect(() => {
+    const handleFullscreenChange = () => {
+      setIsFullscreen(document.fullscreenElement === treeRef.current);
+    };
+
+    document.addEventListener("fullscreenchange", handleFullscreenChange);
+    return () => {
+      document.removeEventListener("fullscreenchange", handleFullscreenChange);
+    };
+  }, []);
+
+  const toggleFullscreen = useCallback(async () => {
+    try {
+      if (document.fullscreenElement) {
+        await document.exitFullscreen();
+      } else if (treeRef.current) {
+        await treeRef.current.requestFullscreen();
+      }
+    } catch (error) {
+      console.error("Error toggling fullscreen:", error);
+    }
+  }, []);
+
   useEffect(() => {
     try {
       const savedSkills = getStoredItem(`skills-${treeId}`);
@@ -373,7 +401,10 @@ const ModernSkillTree: React.FC<ModernSkillTreeProps> = ({
   }, [nodes]);
 
   return (
-    <div className="modern-skill-tree p-6 bg-charcoal rounded-lg border-2 border-tribal">
+    <div
+      ref={treeRef}
+      className={`modern-skill-tree p-6 bg-charcoal rounded-lg border-2 border-tribal${isFullscreen ? " fullscreen" : ""}`}
+    >
       <h2 className="text-2xl font-bold mb-6 text-sand font-okami border-b-2 border-tribal pb-2">
         {title}
       </h2>
@@ -506,6 +537,51 @@ const ModernSkillTree: React.FC<ModernSkillTreeProps> = ({
           >
             ↺
           </button>
+          {fullscreenEnabled && (
+            <button
+              type="button"
+              className="zoom-btn"
+              onClick={toggleFullscreen}
+              aria-label={
+                isFullscreen
+                  ? t("techTree.exitFullscreen")
+                  : t("techTree.fullscreen")
+              }
+              title={
+                isFullscreen
+                  ? t("techTree.exitFullscreen")
+                  : t("techTree.fullscreen")
+              }
+            >
+              <svg
+                viewBox="0 0 24 24"
+                width="18"
+                height="18"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                {isFullscreen ? (
+                  <>
+                    <path d="M8 3v3a2 2 0 0 1-2 2H3" />
+                    <path d="M21 8h-3a2 2 0 0 1-2-2V3" />
+                    <path d="M3 16h3a2 2 0 0 1 2 2v3" />
+                    <path d="M16 21v-3a2 2 0 0 1 2-2h3" />
+                  </>
+                ) : (
+                  <>
+                    <path d="M8 3H5a2 2 0 0 0-2 2v3" />
+                    <path d="M21 8V5a2 2 0 0 0-2-2h-3" />
+                    <path d="M3 16v3a2 2 0 0 0 2 2h3" />
+                    <path d="M16 21h3a2 2 0 0 0 2-2v-3" />
+                  </>
+                )}
+              </svg>
+            </button>
+          )}
         </div>
       </div>
     </div>

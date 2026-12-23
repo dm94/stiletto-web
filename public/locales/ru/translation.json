@@ -309,6 +309,8 @@
   "techTree.toggleLearned": "Переключить изученные",
   "techTree.level": "Уровень",
   "techTree.pointsCost": "Стоимость баллов",
+  "techTree.fullscreen": "Полноэкранный режим",
+  "techTree.exitFullscreen": "Выйти из полноэкранного режима",
   "common.privacyPolicy": "Политика конфиденциальности",
   "walkers.searchWalkers": "Поиск Кошелеков",
   "common.yes": "Да",

@@ -72,14 +72,14 @@ export default defineConfig(({ isSsrBuild }) => ({
   },
   resolve: {
     alias: {
-      "@": path.resolve(__dirname, "./src"),
-      "@functions": path.resolve(__dirname, "./src/functions"),
-      "@components": path.resolve(__dirname, "./src/components"),
-      "@pages": path.resolve(__dirname, "./src/pages"),
-      "@store": path.resolve(__dirname, "./src/store"),
-      "@ctypes": path.resolve(__dirname, "./src/types"),
-      "@config": path.resolve(__dirname, "./src/config"),
-      "@hooks": path.resolve(__dirname, "./src/hooks"),
+      "@": path.resolve(import.meta.dirname, "./src"),
+      "@functions": path.resolve(import.meta.dirname, "./src/functions"),
+      "@components": path.resolve(import.meta.dirname, "./src/components"),
+      "@pages": path.resolve(import.meta.dirname, "./src/pages"),
+      "@store": path.resolve(import.meta.dirname, "./src/store"),
+      "@ctypes": path.resolve(import.meta.dirname, "./src/types"),
+      "@config": path.resolve(import.meta.dirname, "./src/config"),
+      "@hooks": path.resolve(import.meta.dirname, "./src/hooks"),
     },
   },
 }));
