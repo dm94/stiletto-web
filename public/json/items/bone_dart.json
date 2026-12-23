@@ -1,6 +1,6 @@
 {
   "name": "Bone Dart",
-  "parent": "Repeater",
+  "parent": "Wooden Dart",
   "type": "BoneDart_C",
   "category": "Ammo",
   "trade_price": 5,

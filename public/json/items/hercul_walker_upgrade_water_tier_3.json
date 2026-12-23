@@ -6,23 +6,18 @@
     {
       "ingredients": [
         {
-          "name": "Ceramic Shard",
-          "count": 24,
-          "quality": 3
-        },
-        {
           "name": "Hide",
-          "count": 52,
+          "count": 62,
           "quality": 3
         },
         {
-          "name": "Wood",
-          "count": 45,
+          "name": "Walker Mount",
+          "count": 50,
           "quality": 3
         },
         {
           "name": "Fiber Weave",
-          "count": 32,
+          "count": 44,
           "quality": 3
         }
       ]

@@ -19,11 +19,16 @@
           "name": "Leather",
           "count": 8,
           "quality": 1
+        },
+        {
+          "name": "Walker Mount",
+          "count": 1,
+          "quality": 1
         }
       ]
     }
   ],
   "upgradeInfo": {
-    "stackSize": 200
+    "stackSize": 90
   }
 }

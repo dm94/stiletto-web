@@ -6,8 +6,13 @@
     {
       "ingredients": [
         {
-          "name": "Compacted Torque Battery",
-          "count": 1,
+          "name": "Walker Mount",
+          "count": 50,
+          "quality": 3
+        },
+        {
+          "name": "Tallow",
+          "count": 13,
           "quality": 3
         },
         {
@@ -16,8 +21,8 @@
           "quality": 3
         },
         {
-          "name": "Tallow",
-          "count": 13,
+          "name": "Compacted Torque Battery",
+          "count": 1,
           "quality": 3
         }
       ]

@@ -5,7 +5,7 @@
   "description": "Dinghy Walker",
   "rigSlots": {
     "cosmetic": 10,
-    "edgeSmall": 2,
+    "edgeSmall": 1,
     "edgeMedium": 0,
     "edgeLarge": 0,
     "small": 4,

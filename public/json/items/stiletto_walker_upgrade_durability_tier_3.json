@@ -6,8 +6,13 @@
     {
       "ingredients": [
         {
-          "name": "Wood",
-          "count": 56,
+          "name": "Walker Mount",
+          "count": 50,
+          "quality": 3
+        },
+        {
+          "name": "Triple Stitch Fabric",
+          "count": 18,
           "quality": 3
         },
         {
@@ -16,14 +21,14 @@
           "quality": 3
         },
         {
-          "name": "Triple Stitch Fabric",
-          "count": 18,
+          "name": "Wood",
+          "count": 56,
           "quality": 3
         }
       ]
     }
   ],
   "upgradeInfo": {
-    "bonusHp": 14000
+    "bonusHp": 40000
   }
 }

@@ -6,6 +6,11 @@
     {
       "ingredients": [
         {
+          "name": "Walker Mount",
+          "count": 100,
+          "quality": 4
+        },
+        {
           "name": "Gelatinous Goo",
           "count": 3,
           "quality": 4
@@ -24,6 +29,6 @@
     }
   ],
   "upgradeInfo": {
-    "stackSize": 400
+    "stackSize": 360
   }
 }

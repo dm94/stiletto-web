@@ -6,6 +6,11 @@
     {
       "ingredients": [
         {
+          "name": "Walker Mount",
+          "count": 10,
+          "quality": 2
+        },
+        {
           "name": "Tar",
           "count": 12,
           "quality": 2

@@ -6,8 +6,8 @@
     {
       "ingredients": [
         {
-          "name": "Salt Rock",
-          "count": 16,
+          "name": "Leather",
+          "count": 30,
           "quality": 1
         },
         {
@@ -16,14 +16,19 @@
           "quality": 1
         },
         {
-          "name": "Leather",
-          "count": 30,
+          "name": "Salt Rock",
+          "count": 16,
+          "quality": 1
+        },
+        {
+          "name": "Walker Mount",
+          "count": 1,
           "quality": 1
         }
       ]
     }
   ],
   "upgradeInfo": {
-    "stackSize": 100
+    "stackSize": 50
   }
 }

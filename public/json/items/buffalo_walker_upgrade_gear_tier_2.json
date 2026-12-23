@@ -11,19 +11,24 @@
           "quality": 2
         },
         {
-          "name": "Tar",
-          "count": 15,
+          "name": "Walker Mount",
+          "count": 10,
           "quality": 2
         },
         {
           "name": "Triple Stitch Fabric",
           "count": 9,
           "quality": 2
+        },
+        {
+          "name": "Tar",
+          "count": 15,
+          "quality": 2
         }
       ]
     }
   ],
   "upgradeInfo": {
-    "slots": 15
+    "slots": 10
   }
 }

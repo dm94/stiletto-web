@@ -6,13 +6,18 @@
     {
       "ingredients": [
         {
-          "name": "Earth Wax",
-          "count": 7,
+          "name": "Walker Mount",
+          "count": 10,
           "quality": 2
         },
         {
           "name": "Wood Shaft",
           "count": 13,
+          "quality": 2
+        },
+        {
+          "name": "Earth Wax",
+          "count": 7,
           "quality": 2
         },
         {

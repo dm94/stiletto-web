@@ -19,11 +19,16 @@
           "name": "Spearmint",
           "count": 40,
           "quality": 3
+        },
+        {
+          "name": "Walker Mount",
+          "count": 50,
+          "quality": 3
         }
       ]
     }
   ],
   "upgradeInfo": {
-    "stackSize": 360
+    "stackSize": 420
   }
 }

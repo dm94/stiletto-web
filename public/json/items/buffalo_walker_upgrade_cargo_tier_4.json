@@ -6,8 +6,13 @@
     {
       "ingredients": [
         {
-          "name": "Stone",
-          "count": 22,
+          "name": "Walker Mount",
+          "count": 100,
+          "quality": 4
+        },
+        {
+          "name": "Chitin Plate",
+          "count": 10,
           "quality": 4
         },
         {
@@ -16,14 +21,14 @@
           "quality": 4
         },
         {
-          "name": "Chitin Plate",
-          "count": 10,
+          "name": "Stone",
+          "count": 22,
           "quality": 4
         }
       ]
     }
   ],
   "upgradeInfo": {
-    "slots": 19
+    "slots": 24
   }
 }

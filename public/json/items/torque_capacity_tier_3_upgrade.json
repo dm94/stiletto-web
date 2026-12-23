@@ -3,7 +3,7 @@
   "type": "SparePartClayTorque_C",
   "category": "Spare Parts",
   "description": "Produces torque while the walker is moving. Hold SHIFT to consume torque on a walker, or use it to power advanced crafting stations.",
-  "experiencieReward": 30,
+  "experiencieReward": 2500,
   "durability": 100,
   "wikiVisibility": false
 }

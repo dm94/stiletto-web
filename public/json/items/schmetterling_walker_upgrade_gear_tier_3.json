@@ -6,24 +6,29 @@
     {
       "ingredients": [
         {
-          "name": "Nomad Cloth",
-          "count": 20,
+          "name": "Lightwood",
+          "count": 55,
           "quality": 3
         },
         {
-          "name": "Lightwood",
-          "count": 55,
+          "name": "Nomad Cloth",
+          "count": 20,
           "quality": 3
         },
         {
           "name": "Iron Nails",
           "count": 45,
           "quality": 3
+        },
+        {
+          "name": "Walker Mount",
+          "count": 50,
+          "quality": 3
         }
       ]
     }
   ],
   "upgradeInfo": {
-    "slots": 20
+    "slots": 15
   }
 }

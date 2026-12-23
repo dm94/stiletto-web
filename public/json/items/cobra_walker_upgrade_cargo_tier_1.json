@@ -6,18 +6,8 @@
     {
       "ingredients": [
         {
-          "name": "Wood",
-          "count": 48,
-          "quality": 1
-        },
-        {
-          "name": "Fiber",
-          "count": 32,
-          "quality": 1
-        },
-        {
-          "name": "Stone",
-          "count": 16,
+          "name": "Walker Mount",
+          "count": 1,
           "quality": 1
         }
       ]

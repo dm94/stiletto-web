@@ -6,28 +6,23 @@
     {
       "ingredients": [
         {
-          "name": "Iron Ingot",
+          "name": "Walker Mount",
+          "count": 100,
+          "quality": 4
+        },
+        {
+          "name": "Stone",
           "count": 16,
           "quality": 4
         },
         {
-          "name": "Nomad Cloth",
-          "count": 45,
+          "name": "Fiber",
+          "count": 32,
           "quality": 4
         },
         {
-          "name": "Bone Glue",
-          "count": 20,
-          "quality": 4
-        },
-        {
-          "name": "Redwood Wood",
-          "count": 96,
-          "quality": 4
-        },
-        {
-          "name": "Worm Silk",
-          "count": 25,
+          "name": "Wood",
+          "count": 48,
           "quality": 4
         }
       ]

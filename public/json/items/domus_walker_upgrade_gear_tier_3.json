@@ -6,6 +6,11 @@
     {
       "ingredients": [
         {
+          "name": "Walker Mount",
+          "count": 50,
+          "quality": 3
+        },
+        {
           "name": "Nomad Cloth",
           "count": 45,
           "quality": 3
@@ -24,6 +29,6 @@
     }
   ],
   "upgradeInfo": {
-    "slots": 20
+    "slots": 15
   }
 }

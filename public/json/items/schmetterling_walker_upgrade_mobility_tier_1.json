@@ -19,6 +19,11 @@
           "name": "Reinforced Plank",
           "count": 24,
           "quality": 1
+        },
+        {
+          "name": "Walker Mount",
+          "count": 1,
+          "quality": 1
         }
       ]
     }

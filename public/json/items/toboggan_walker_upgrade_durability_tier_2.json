@@ -11,6 +11,11 @@
           "quality": 2
         },
         {
+          "name": "Walker Mount",
+          "count": 10,
+          "quality": 2
+        },
+        {
           "name": "Triple Stitch Fabric",
           "count": 24,
           "quality": 2
@@ -24,6 +29,6 @@
     }
   ],
   "upgradeInfo": {
-    "bonusHp": 8000
+    "bonusHp": 24000
   }
 }

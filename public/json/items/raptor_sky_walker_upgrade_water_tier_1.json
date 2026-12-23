@@ -6,8 +6,8 @@
     {
       "ingredients": [
         {
-          "name": "Rubber Block",
-          "count": 15,
+          "name": "Lightwood",
+          "count": 12,
           "quality": 1
         },
         {
@@ -16,8 +16,13 @@
           "quality": 1
         },
         {
-          "name": "Lightwood",
-          "count": 12,
+          "name": "Rubber Block",
+          "count": 15,
+          "quality": 1
+        },
+        {
+          "name": "Walker Mount",
+          "count": 1,
           "quality": 1
         }
       ]

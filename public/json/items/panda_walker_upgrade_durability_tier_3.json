@@ -19,11 +19,16 @@
           "name": "Hollowbone",
           "count": 38,
           "quality": 3
+        },
+        {
+          "name": "Walker Mount",
+          "count": 50,
+          "quality": 3
         }
       ]
     }
   ],
   "upgradeInfo": {
-    "bonusHp": 30000
+    "bonusHp": 120000
   }
 }

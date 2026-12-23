@@ -6,19 +6,24 @@
     {
       "ingredients": [
         {
+          "name": "Fiber",
+          "count": 22,
+          "quality": 2
+        },
+        {
           "name": "Wood",
           "count": 40,
           "quality": 2
         },
         {
-          "name": "Fiber Weave",
-          "count": 6,
+          "name": "Walker Mount",
+          "count": 10,
           "quality": 2
         }
       ]
     }
   ],
   "upgradeInfo": {
-    "slots": 16
+    "slots": 14
   }
 }

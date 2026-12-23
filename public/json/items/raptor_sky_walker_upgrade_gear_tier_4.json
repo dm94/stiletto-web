@@ -6,8 +6,13 @@
     {
       "ingredients": [
         {
-          "name": "Shardrock",
-          "count": 15,
+          "name": "Walker Mount",
+          "count": 100,
+          "quality": 4
+        },
+        {
+          "name": "Lightwood",
+          "count": 12,
           "quality": 4
         },
         {
@@ -16,8 +21,8 @@
           "quality": 4
         },
         {
-          "name": "Lightwood",
-          "count": 12,
+          "name": "Shardrock",
+          "count": 15,
           "quality": 4
         }
       ]

@@ -6,6 +6,11 @@
     {
       "ingredients": [
         {
+          "name": "Walker Mount",
+          "count": 5,
+          "quality": 3
+        },
+        {
           "name": "Rupu Pelt",
           "count": 5,
           "quality": 3

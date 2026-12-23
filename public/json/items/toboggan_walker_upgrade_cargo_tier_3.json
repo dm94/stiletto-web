@@ -6,6 +6,11 @@
     {
       "ingredients": [
         {
+          "name": "Walker Mount",
+          "count": 50,
+          "quality": 3
+        },
+        {
           "name": "Bone Splinter",
           "count": 30,
           "quality": 3

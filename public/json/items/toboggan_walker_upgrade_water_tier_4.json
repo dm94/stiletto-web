@@ -6,8 +6,8 @@
     {
       "ingredients": [
         {
-          "name": "Salt Rock",
-          "count": 16,
+          "name": "Walker Mount",
+          "count": 100,
           "quality": 4
         },
         {
@@ -18,6 +18,11 @@
         {
           "name": "Earth Wax",
           "count": 28,
+          "quality": 4
+        },
+        {
+          "name": "Salt Rock",
+          "count": 16,
           "quality": 4
         }
       ]

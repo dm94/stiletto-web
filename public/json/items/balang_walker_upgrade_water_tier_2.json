@@ -6,12 +6,17 @@
     {
       "ingredients": [
         {
+          "name": "Bone Glue",
+          "count": 10,
+          "quality": 2
+        },
+        {
           "name": "Fiber",
           "count": 45,
           "quality": 2
         },
         {
-          "name": "Bone Glue",
+          "name": "Walker Mount",
           "count": 10,
           "quality": 2
         }

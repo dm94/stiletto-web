@@ -6,23 +6,28 @@
     {
       "ingredients": [
         {
-          "name": "Bone Splinter",
-          "count": 24,
+          "name": "Rupu Vine",
+          "count": 56,
           "quality": 2
         },
         {
-          "name": "Fiber",
-          "count": 104,
+          "name": "Ceramic Shard",
+          "count": 48,
           "quality": 2
         },
         {
           "name": "Wood",
-          "count": 96,
+          "count": 128,
           "quality": 2
         },
         {
           "name": "Rope",
-          "count": 20,
+          "count": 40,
+          "quality": 2
+        },
+        {
+          "name": "Walker Mount",
+          "count": 10,
           "quality": 2
         }
       ]

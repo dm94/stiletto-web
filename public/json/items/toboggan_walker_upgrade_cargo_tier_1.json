@@ -6,8 +6,8 @@
     {
       "ingredients": [
         {
-          "name": "Wooden Slab",
-          "count": 8,
+          "name": "Bone Splinter",
+          "count": 30,
           "quality": 1
         },
         {
@@ -16,8 +16,13 @@
           "quality": 1
         },
         {
-          "name": "Bone Splinter",
-          "count": 30,
+          "name": "Wooden Slab",
+          "count": 8,
+          "quality": 1
+        },
+        {
+          "name": "Walker Mount",
+          "count": 1,
           "quality": 1
         }
       ]

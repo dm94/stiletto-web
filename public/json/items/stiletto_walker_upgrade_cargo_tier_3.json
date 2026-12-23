@@ -6,24 +6,29 @@
     {
       "ingredients": [
         {
-          "name": "Wood",
-          "count": 40,
-          "quality": 3
-        },
-        {
-          "name": "Fiber Weave",
-          "count": 6,
+          "name": "Walker Mount",
+          "count": 50,
           "quality": 3
         },
         {
           "name": "Bone Splinter",
           "count": 24,
           "quality": 3
+        },
+        {
+          "name": "Fiber",
+          "count": 22,
+          "quality": 3
+        },
+        {
+          "name": "Wood",
+          "count": 40,
+          "quality": 3
         }
       ]
     }
   ],
   "upgradeInfo": {
-    "slots": 24
+    "slots": 20
   }
 }

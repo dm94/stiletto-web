@@ -6,8 +6,8 @@
     {
       "ingredients": [
         {
-          "name": "Rope",
-          "count": 7,
+          "name": "Iron Ore",
+          "count": 32,
           "quality": 1
         },
         {
@@ -16,8 +16,13 @@
           "quality": 1
         },
         {
-          "name": "Iron Ore",
-          "count": 32,
+          "name": "Walker Mount",
+          "count": 1,
+          "quality": 1
+        },
+        {
+          "name": "Rope",
+          "count": 7,
           "quality": 1
         }
       ]

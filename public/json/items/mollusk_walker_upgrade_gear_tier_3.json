@@ -19,11 +19,16 @@
           "name": "Bone Splinter",
           "count": 13,
           "quality": 3
+        },
+        {
+          "name": "Walker Mount",
+          "count": 50,
+          "quality": 3
         }
       ]
     }
   ],
   "upgradeInfo": {
-    "slots": 26
+    "slots": 15
   }
 }

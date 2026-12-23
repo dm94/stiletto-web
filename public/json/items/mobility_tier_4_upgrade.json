@@ -3,7 +3,7 @@
   "type": "SparePartIronGears_C",
   "category": "Spare Parts",
   "description": "Gears increase the maneuverability of your Walker. Faster acceleration and turn rates help you traverse the world more efficiently.",
-  "experiencieReward": 40,
+  "experiencieReward": 25000,
   "durability": 100,
   "wikiVisibility": false
 }

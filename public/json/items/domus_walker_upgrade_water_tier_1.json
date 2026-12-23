@@ -24,11 +24,16 @@
           "name": "Iron Nails",
           "count": 45,
           "quality": 1
+        },
+        {
+          "name": "Walker Mount",
+          "count": 1,
+          "quality": 1
         }
       ]
     }
   ],
   "upgradeInfo": {
-    "stackSize": 210
+    "stackSize": 200
   }
 }

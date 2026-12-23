@@ -6,6 +6,11 @@
     {
       "ingredients": [
         {
+          "name": "Walker Mount",
+          "count": 1,
+          "quality": 2
+        },
+        {
           "name": "Fiber",
           "count": 25,
           "quality": 2
@@ -24,6 +29,6 @@
     }
   ],
   "upgradeInfo": {
-    "stackSize": 50
+    "stackSize": 60
   }
 }

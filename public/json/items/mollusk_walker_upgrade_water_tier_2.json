@@ -12,18 +12,23 @@
         },
         {
           "name": "Nomad Cloth",
-          "count": 15,
+          "count": 6,
           "quality": 2
         },
         {
           "name": "Wood Shaft",
-          "count": 48,
+          "count": 12,
+          "quality": 2
+        },
+        {
+          "name": "Walker Mount",
+          "count": 10,
           "quality": 2
         }
       ]
     }
   ],
   "upgradeInfo": {
-    "stackSize": 100
+    "stackSize": 60
   }
 }

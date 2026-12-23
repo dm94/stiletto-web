@@ -11,19 +11,24 @@
           "quality": 3
         },
         {
+          "name": "Chitin Plate",
+          "count": 15,
+          "quality": 3
+        },
+        {
           "name": "Wood Shaft",
           "count": 31,
           "quality": 3
         },
         {
-          "name": "Chitin Plate",
-          "count": 15,
+          "name": "Walker Mount",
+          "count": 50,
           "quality": 3
         }
       ]
     }
   ],
   "upgradeInfo": {
-    "slots": 20
+    "slots": 22
   }
 }

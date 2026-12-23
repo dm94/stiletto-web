@@ -19,11 +19,16 @@
           "name": "Iron Ore",
           "count": 23,
           "quality": 2
+        },
+        {
+          "name": "Walker Mount",
+          "count": 10,
+          "quality": 2
         }
       ]
     }
   ],
   "upgradeInfo": {
-    "stackSize": 320
+    "stackSize": 440
   }
 }

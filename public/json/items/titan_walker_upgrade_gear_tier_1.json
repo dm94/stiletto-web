@@ -19,11 +19,16 @@
           "name": "Triple Stitch Fabric",
           "count": 55,
           "quality": 1
+        },
+        {
+          "name": "Walker Mount",
+          "count": 1,
+          "quality": 1
         }
       ]
     }
   ],
   "upgradeInfo": {
-    "slots": 10
+    "slots": 5
   }
 }

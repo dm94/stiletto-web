@@ -6,13 +6,18 @@
     {
       "ingredients": [
         {
-          "name": "Bone Splinter",
-          "count": 28,
+          "name": "Walker Mount",
+          "count": 50,
           "quality": 3
         },
         {
           "name": "Triple Stitch Fabric",
           "count": 24,
+          "quality": 3
+        },
+        {
+          "name": "Bone Splinter",
+          "count": 28,
           "quality": 3
         },
         {
@@ -24,6 +29,6 @@
     }
   ],
   "upgradeInfo": {
-    "bonusHp": 15000
+    "bonusHp": 48000
   }
 }

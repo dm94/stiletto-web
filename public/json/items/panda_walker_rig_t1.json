@@ -5,8 +5,8 @@
   "description": "Panda Walker",
   "rigSlots": {
     "cosmetic": 20,
-    "edgeSmall": 4,
-    "edgeMedium": 4,
+    "edgeSmall": 2,
+    "edgeMedium": 2,
     "edgeLarge": 2,
     "small": 20,
     "medium": 7,

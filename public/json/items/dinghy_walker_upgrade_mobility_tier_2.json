@@ -6,13 +6,18 @@
     {
       "ingredients": [
         {
-          "name": "Palm Leaves",
-          "count": 20,
+          "name": "Walker Mount",
+          "count": 10,
           "quality": 2
         },
         {
           "name": "Wood Shaft",
           "count": 15,
+          "quality": 2
+        },
+        {
+          "name": "Palm Leaves",
+          "count": 20,
           "quality": 2
         },
         {

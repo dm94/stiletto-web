@@ -6,19 +6,24 @@
     {
       "ingredients": [
         {
-          "name": "Fiber Weave",
-          "count": 28,
+          "name": "Walker Mount",
+          "count": 10,
           "quality": 2
         },
         {
           "name": "Earth Wax",
           "count": 12,
           "quality": 2
+        },
+        {
+          "name": "Fiber Weave",
+          "count": 28,
+          "quality": 2
         }
       ]
     }
   ],
   "upgradeInfo": {
-    "stackSize": 110
+    "stackSize": 140
   }
 }

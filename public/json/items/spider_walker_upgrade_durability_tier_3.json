@@ -6,8 +6,13 @@
     {
       "ingredients": [
         {
-          "name": "Wood",
-          "count": 40,
+          "name": "Walker Mount",
+          "count": 5,
+          "quality": 3
+        },
+        {
+          "name": "Hide",
+          "count": 8,
           "quality": 3
         },
         {
@@ -16,8 +21,8 @@
           "quality": 3
         },
         {
-          "name": "Hide",
-          "count": 8,
+          "name": "Wood",
+          "count": 40,
           "quality": 3
         }
       ]

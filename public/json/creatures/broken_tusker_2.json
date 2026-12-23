@@ -255,6 +255,13 @@
       "minQuantity": 3,
       "maxQuantity": 9,
       "source": "components_t1"
+    },
+    {
+      "name": "Walker Mount",
+      "chance": 25,
+      "minQuantity": 1,
+      "maxQuantity": 1,
+      "source": "walkermount_t2"
     }
   ],
   "originalName": "BrokenTusker 2"

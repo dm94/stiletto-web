@@ -6,8 +6,8 @@
     {
       "ingredients": [
         {
-          "name": "Wooden Gear",
-          "count": 1,
+          "name": "Rope",
+          "count": 13,
           "quality": 1
         },
         {
@@ -16,8 +16,13 @@
           "quality": 1
         },
         {
-          "name": "Rope",
-          "count": 13,
+          "name": "Wooden Gear",
+          "count": 1,
+          "quality": 1
+        },
+        {
+          "name": "Walker Mount",
+          "count": 1,
           "quality": 1
         }
       ]

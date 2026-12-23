@@ -237,29 +237,22 @@
       "source": "weapons_t1"
     },
     {
-      "name": "Firefly Walker Rig T2 Schematic",
-      "chance": 0.08333333600000001,
-      "minQuantity": 1,
-      "maxQuantity": 1,
-      "source": "rigs_t1"
-    },
-    {
       "name": "Dinghy Walker Rig T2 Schematic",
-      "chance": 0.08333333600000001,
-      "minQuantity": 1,
-      "maxQuantity": 1,
-      "source": "rigs_t1"
-    },
-    {
-      "name": "Firefly Walker Rig T3 Schematic",
-      "chance": 0.016666666,
+      "chance": 0.13966481,
       "minQuantity": 1,
       "maxQuantity": 1,
       "source": "rigs_t1"
     },
     {
       "name": "Dinghy Walker Rig T3 Schematic",
-      "chance": 0.016666666,
+      "chance": 0.04022346,
+      "minQuantity": 1,
+      "maxQuantity": 1,
+      "source": "rigs_t1"
+    },
+    {
+      "name": "Stiletto Walker Rig T2 Schematic",
+      "chance": 0.02011173,
       "minQuantity": 1,
       "maxQuantity": 1,
       "source": "rigs_t1"

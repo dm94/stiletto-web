@@ -6,13 +6,18 @@
     {
       "ingredients": [
         {
-          "name": "Wooden Gear",
-          "count": 1,
+          "name": "Walker Mount",
+          "count": 10,
           "quality": 2
         },
         {
           "name": "Earth Wax",
           "count": 16,
+          "quality": 2
+        },
+        {
+          "name": "Wooden Gear",
+          "count": 1,
           "quality": 2
         },
         {

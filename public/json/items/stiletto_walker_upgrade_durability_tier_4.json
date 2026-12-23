@@ -6,8 +6,13 @@
     {
       "ingredients": [
         {
-          "name": "Wood",
-          "count": 56,
+          "name": "Walker Mount",
+          "count": 100,
+          "quality": 4
+        },
+        {
+          "name": "Bone Glue",
+          "count": 18,
           "quality": 4
         },
         {
@@ -16,14 +21,14 @@
           "quality": 4
         },
         {
-          "name": "Bone Glue",
-          "count": 18,
+          "name": "Wood",
+          "count": 56,
           "quality": 4
         }
       ]
     }
   ],
   "upgradeInfo": {
-    "bonusHp": 25000
+    "bonusHp": 80000
   }
 }

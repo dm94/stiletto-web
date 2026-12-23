@@ -6,8 +6,13 @@
     {
       "ingredients": [
         {
-          "name": "Compacted Torque Battery",
-          "count": 1,
+          "name": "Walker Mount",
+          "count": 100,
+          "quality": 4
+        },
+        {
+          "name": "Rope",
+          "count": 6,
           "quality": 4
         },
         {
@@ -16,8 +21,8 @@
           "quality": 4
         },
         {
-          "name": "Rope",
-          "count": 6,
+          "name": "Compacted Torque Battery",
+          "count": 1,
           "quality": 4
         }
       ]

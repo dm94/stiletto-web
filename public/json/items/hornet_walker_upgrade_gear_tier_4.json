@@ -19,6 +19,11 @@
           "name": "Triple Stitch Fabric",
           "count": 17,
           "quality": 4
+        },
+        {
+          "name": "Walker Mount",
+          "count": 100,
+          "quality": 4
         }
       ]
     }

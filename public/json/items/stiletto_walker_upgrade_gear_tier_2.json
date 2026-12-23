@@ -6,7 +6,7 @@
     {
       "ingredients": [
         {
-          "name": "Wood Shaft",
+          "name": "Walker Mount",
           "count": 10,
           "quality": 2
         },
@@ -14,11 +14,16 @@
           "name": "Fiber Weave",
           "count": 16,
           "quality": 2
+        },
+        {
+          "name": "Wood Shaft",
+          "count": 10,
+          "quality": 2
         }
       ]
     }
   ],
   "upgradeInfo": {
-    "slots": 15
+    "slots": 10
   }
 }

@@ -24,11 +24,16 @@
           "name": "Worm Scale",
           "count": 24,
           "quality": 3
+        },
+        {
+          "name": "Walker Mount",
+          "count": 50,
+          "quality": 3
         }
       ]
     }
   ],
   "upgradeInfo": {
-    "bonusHp": 20000
+    "bonusHp": 120000
   }
 }

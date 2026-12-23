@@ -6,6 +6,7 @@
   "weight": 2,
   "description": "Small Ballista for remote control while steering. Needs to be reloaded manually.",
   "experiencieReward": 78,
+  "onlyDevs": true,
   "crafting": [
     {
       "ingredients": [

@@ -6,12 +6,17 @@
     {
       "ingredients": [
         {
-          "name": "Obsidian",
-          "count": 65,
+          "name": "Walker Mount",
+          "count": 50,
           "quality": 3
         },
         {
           "name": "Tar",
+          "count": 24,
+          "quality": 3
+        },
+        {
+          "name": "Obsidian",
           "count": 65,
           "quality": 3
         },
@@ -24,6 +29,6 @@
     }
   ],
   "upgradeInfo": {
-    "bonusHp": 20000
+    "bonusHp": 100000
   }
 }

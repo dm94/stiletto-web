@@ -19,11 +19,16 @@
           "name": "Rupu Pelt",
           "count": 38,
           "quality": 1
+        },
+        {
+          "name": "Walker Mount",
+          "count": 1,
+          "quality": 1
         }
       ]
     }
   ],
   "upgradeInfo": {
-    "bonusHp": 1500
+    "bonusHp": 15000
   }
 }

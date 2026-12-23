@@ -6,8 +6,13 @@
     {
       "ingredients": [
         {
-          "name": "Chitin Plate",
-          "count": 56,
+          "name": "Walker Mount",
+          "count": 50,
+          "quality": 3
+        },
+        {
+          "name": "Reinforced Gear",
+          "count": 5,
           "quality": 3
         },
         {
@@ -16,15 +21,15 @@
           "quality": 3
         },
         {
-          "name": "Reinforced Gear",
-          "count": 5,
+          "name": "Chitin Plate",
+          "count": 56,
           "quality": 3
         }
       ]
     }
   ],
   "upgradeInfo": {
-    "engineTorqueMultiplier": 1.7,
+    "engineTorqueMultiplier": 1.55,
     "sprintingTorqueDiscount": 0.3
   }
 }

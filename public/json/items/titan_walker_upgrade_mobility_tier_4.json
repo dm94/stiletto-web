@@ -19,6 +19,11 @@
           "name": "Iron Gear",
           "count": 3,
           "quality": 4
+        },
+        {
+          "name": "Walker Mount",
+          "count": 100,
+          "quality": 4
         }
       ]
     }

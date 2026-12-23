@@ -277,6 +277,13 @@
       "minQuantity": 1,
       "maxQuantity": 1,
       "source": "rigs_t2"
+    },
+    {
+      "name": "Walker Mount",
+      "chance": 10,
+      "minQuantity": 1,
+      "maxQuantity": 1,
+      "source": "walkermount_t2"
     }
   ],
   "related": [

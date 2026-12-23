@@ -27,8 +27,8 @@
     }
   ],
   "moduleInfo": {
-    "max": 20,
-    "increase": 0.25
+    "max": 5,
+    "increase": 3
   },
   "droppedBy": [
     {

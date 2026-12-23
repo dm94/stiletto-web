@@ -24,11 +24,16 @@
           "name": "Charcoal",
           "count": 8,
           "quality": 4
+        },
+        {
+          "name": "Walker Mount",
+          "count": 100,
+          "quality": 4
         }
       ]
     }
   ],
   "upgradeInfo": {
-    "stackSize": 800
+    "stackSize": 720
   }
 }

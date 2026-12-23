@@ -6,18 +6,23 @@
     {
       "ingredients": [
         {
-          "name": "Reinforced Plank",
-          "count": 20,
-          "quality": 4
-        },
-        {
           "name": "Tar",
           "count": 25,
           "quality": 4
         },
         {
+          "name": "Reinforced Plank",
+          "count": 20,
+          "quality": 4
+        },
+        {
           "name": "Hollowbone",
           "count": 12,
+          "quality": 4
+        },
+        {
+          "name": "Walker Mount",
+          "count": 100,
           "quality": 4
         }
       ]

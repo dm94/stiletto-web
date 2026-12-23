@@ -6,6 +6,11 @@
     {
       "ingredients": [
         {
+          "name": "Walker Mount",
+          "count": 100,
+          "quality": 4
+        },
+        {
           "name": "Earth Wax",
           "count": 8,
           "quality": 4

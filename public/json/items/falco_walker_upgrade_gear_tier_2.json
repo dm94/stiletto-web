@@ -19,6 +19,11 @@
           "name": "Redwood Wood",
           "count": 45,
           "quality": 2
+        },
+        {
+          "name": "Walker Mount",
+          "count": 10,
+          "quality": 2
         }
       ]
     }

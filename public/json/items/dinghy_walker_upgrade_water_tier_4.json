@@ -6,8 +6,13 @@
     {
       "ingredients": [
         {
-          "name": "Wood Shaft",
-          "count": 30,
+          "name": "Walker Mount",
+          "count": 100,
+          "quality": 4
+        },
+        {
+          "name": "Rupu Pelt",
+          "count": 5,
           "quality": 4
         },
         {
@@ -16,14 +21,14 @@
           "quality": 4
         },
         {
-          "name": "Rupu Pelt",
-          "count": 5,
+          "name": "Wood Shaft",
+          "count": 30,
           "quality": 4
         }
       ]
     }
   ],
   "upgradeInfo": {
-    "stackSize": 120
+    "stackSize": 160
   }
 }

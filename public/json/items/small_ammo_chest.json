@@ -1,0 +1,31 @@
+{
+  "name": "Small Ammo Chest",
+  "type": "ChestAmmoSmall_C",
+  "category": "Containers",
+  "weight": 5.8,
+  "description": "When placed on a walker, weapons will use the ammo from the chest to reload. Placing in a base will only allow to store ammo.",
+  "experiencieReward": 32,
+  "crafting": [
+    {
+      "ingredients": [
+        {
+          "name": "Wood Shaft",
+          "count": 12
+        },
+        {
+          "name": "Fiber",
+          "count": 40
+        },
+        {
+          "name": "Wood",
+          "count": 25
+        }
+      ]
+    }
+  ],
+  "structureInfo": {
+    "hp": 2750,
+    "type": "Soft",
+    "containerCapacity": 4
+  }
+}

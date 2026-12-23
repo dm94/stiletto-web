@@ -6,23 +6,23 @@
     {
       "ingredients": [
         {
-          "name": "Bone Splinter",
-          "count": 16,
+          "name": "Ceramic Shard",
+          "count": 32,
           "quality": 2
         },
         {
-          "name": "Fiber",
-          "count": 160,
+          "name": "Fiber Weave",
+          "count": 44,
           "quality": 2
         },
         {
           "name": "Hide",
-          "count": 24,
+          "count": 62,
           "quality": 2
         },
         {
-          "name": "Wood",
-          "count": 24,
+          "name": "Walker Mount",
+          "count": 10,
           "quality": 2
         }
       ]

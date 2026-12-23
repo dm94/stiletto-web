@@ -6,8 +6,13 @@
     {
       "ingredients": [
         {
-          "name": "Tar",
-          "count": 50,
+          "name": "Walker Mount",
+          "count": 10,
+          "quality": 2
+        },
+        {
+          "name": "Reinforced Gear",
+          "count": 5,
           "quality": 2
         },
         {
@@ -16,8 +21,8 @@
           "quality": 2
         },
         {
-          "name": "Reinforced Gear",
-          "count": 5,
+          "name": "Tar",
+          "count": 50,
           "quality": 2
         }
       ]

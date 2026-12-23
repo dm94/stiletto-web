@@ -11,13 +11,18 @@
           "quality": 3
         },
         {
+          "name": "Wood Shaft",
+          "count": 8,
+          "quality": 3
+        },
+        {
           "name": "Earth Wax",
           "count": 28,
           "quality": 3
         },
         {
-          "name": "Wood Shaft",
-          "count": 8,
+          "name": "Walker Mount",
+          "count": 50,
           "quality": 3
         }
       ]

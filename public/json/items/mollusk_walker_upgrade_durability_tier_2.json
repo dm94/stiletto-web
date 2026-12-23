@@ -9,11 +9,16 @@
           "name": "Bone Splinter",
           "count": 28,
           "quality": 2
+        },
+        {
+          "name": "Walker Mount",
+          "count": 10,
+          "quality": 2
         }
       ]
     }
   ],
   "upgradeInfo": {
-    "bonusHp": 10000
+    "bonusHp": 24000
   }
 }

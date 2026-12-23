@@ -19,11 +19,16 @@
           "name": "Rubber Block",
           "count": 15,
           "quality": 1
+        },
+        {
+          "name": "Walker Mount",
+          "count": 1,
+          "quality": 1
         }
       ]
     }
   ],
   "upgradeInfo": {
-    "slots": 12
+    "slots": 25
   }
 }

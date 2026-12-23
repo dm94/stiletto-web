@@ -6,13 +6,18 @@
     {
       "ingredients": [
         {
+          "name": "Wood Shaft",
+          "count": 42,
+          "quality": 1
+        },
+        {
           "name": "Rope",
           "count": 28,
           "quality": 1
         },
         {
-          "name": "Wood Shaft",
-          "count": 42,
+          "name": "Walker Mount",
+          "count": 1,
           "quality": 1
         }
       ]

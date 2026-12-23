@@ -6,8 +6,13 @@
     {
       "ingredients": [
         {
-          "name": "Wood Shaft",
-          "count": 8,
+          "name": "Walker Mount",
+          "count": 10,
+          "quality": 2
+        },
+        {
+          "name": "Rupu Vine",
+          "count": 12,
           "quality": 2
         },
         {
@@ -16,8 +21,8 @@
           "quality": 2
         },
         {
-          "name": "Rupu Vine",
-          "count": 12,
+          "name": "Wood Shaft",
+          "count": 8,
           "quality": 2
         }
       ]

@@ -19,11 +19,16 @@
           "name": "Iron Ore",
           "count": 25,
           "quality": 3
+        },
+        {
+          "name": "Walker Mount",
+          "count": 50,
+          "quality": 3
         }
       ]
     }
   ],
   "upgradeInfo": {
-    "slots": 30
+    "slots": 35
   }
 }

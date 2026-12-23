@@ -286,13 +286,6 @@
       "source": "ac_relic_2"
     },
     {
-      "name": "Forebear Coin",
-      "chance": 25,
-      "minQuantity": 5,
-      "maxQuantity": 25,
-      "source": "ac_forebearcoins"
-    },
-    {
       "name": "Stiletto Walker Rig T2 Schematic",
       "chance": 0.10526316,
       "minQuantity": 1,

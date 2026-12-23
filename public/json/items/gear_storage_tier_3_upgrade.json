@@ -3,7 +3,7 @@
   "type": "SparePartClayHatch_C",
   "category": "Spare Parts",
   "description": "The gear storage holds weapons and armors and is automatically equipped on respawn. Keep your gear storage stocked and sorted - you will need if hostile nomads engage you.",
-  "experiencieReward": 30,
+  "experiencieReward": 2500,
   "durability": 100,
   "wikiVisibility": false
 }

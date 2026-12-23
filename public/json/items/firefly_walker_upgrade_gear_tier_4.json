@@ -14,11 +14,16 @@
           "name": "Wooden Slab",
           "count": 4,
           "quality": 4
+        },
+        {
+          "name": "Walker Mount",
+          "count": 10,
+          "quality": 4
         }
       ]
     }
   ],
   "upgradeInfo": {
-    "slots": 18
+    "slots": 15
   }
 }

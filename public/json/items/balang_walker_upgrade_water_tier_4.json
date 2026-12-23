@@ -6,13 +6,18 @@
     {
       "ingredients": [
         {
+          "name": "Rupu Pelt",
+          "count": 15,
+          "quality": 4
+        },
+        {
           "name": "Fiber",
           "count": 45,
           "quality": 4
         },
         {
-          "name": "Rupu Pelt",
-          "count": 15,
+          "name": "Walker Mount",
+          "count": 100,
           "quality": 4
         },
         {

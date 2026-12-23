@@ -26,7 +26,7 @@
   ],
   "structureInfo": {
     "hp": 4500,
-    "type": "Medium",
-    "containerCapacity": 32
+    "type": "Soft",
+    "containerCapacity": 40
   }
 }

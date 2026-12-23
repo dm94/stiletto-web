@@ -6,13 +6,18 @@
     {
       "ingredients": [
         {
+          "name": "Gelatinous Goo",
+          "count": 12,
+          "quality": 1
+        },
+        {
           "name": "Leather",
           "count": 48,
           "quality": 1
         },
         {
-          "name": "Gelatinous Goo",
-          "count": 12,
+          "name": "Walker Mount",
+          "count": 1,
           "quality": 1
         }
       ]

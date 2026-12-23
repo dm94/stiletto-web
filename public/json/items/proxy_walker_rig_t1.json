@@ -5,8 +5,8 @@
   "description": "Proxy Walker",
   "rigSlots": {
     "cosmetic": 15,
-    "edgeSmall": 5,
-    "edgeMedium": 2,
+    "edgeSmall": 2,
+    "edgeMedium": 1,
     "edgeLarge": 0,
     "small": 7,
     "medium": 5,

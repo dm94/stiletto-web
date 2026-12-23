@@ -6,19 +6,19 @@
     {
       "ingredients": [
         {
-          "name": "Wood Shaft",
-          "count": 30,
+          "name": "Fiber Weave",
+          "count": 25,
           "quality": 1
         },
         {
-          "name": "Fiber Weave",
-          "count": 25,
+          "name": "Wood Shaft",
+          "count": 30,
           "quality": 1
         }
       ]
     }
   ],
   "upgradeInfo": {
-    "stackSize": 60
+    "stackSize": 40
   }
 }

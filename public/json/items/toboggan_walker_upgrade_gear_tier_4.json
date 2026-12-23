@@ -6,6 +6,16 @@
     {
       "ingredients": [
         {
+          "name": "Walker Mount",
+          "count": 100,
+          "quality": 4
+        },
+        {
+          "name": "Fiber Weave",
+          "count": 16,
+          "quality": 4
+        },
+        {
           "name": "Bone Splinter",
           "count": 18,
           "quality": 4
@@ -13,11 +23,6 @@
         {
           "name": "Wood",
           "count": 45,
-          "quality": 4
-        },
-        {
-          "name": "Fiber Weave",
-          "count": 16,
           "quality": 4
         }
       ]

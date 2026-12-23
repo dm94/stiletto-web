@@ -6,13 +6,18 @@
     {
       "ingredients": [
         {
-          "name": "Chitin Plate",
+          "name": "Walker Mount",
           "count": 50,
           "quality": 3
         },
         {
           "name": "Redwood Wood",
           "count": 75,
+          "quality": 3
+        },
+        {
+          "name": "Chitin Plate",
+          "count": 50,
           "quality": 3
         },
         {
@@ -24,6 +29,6 @@
     }
   ],
   "upgradeInfo": {
-    "slots": 40
+    "slots": 32
   }
 }

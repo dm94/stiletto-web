@@ -6,6 +6,11 @@
     {
       "ingredients": [
         {
+          "name": "Walker Mount",
+          "count": 1,
+          "quality": 2
+        },
+        {
           "name": "Palm Leaves",
           "count": 20,
           "quality": 2

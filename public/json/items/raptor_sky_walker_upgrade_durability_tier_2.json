@@ -6,8 +6,13 @@
     {
       "ingredients": [
         {
-          "name": "Rubber Block",
-          "count": 32,
+          "name": "Walker Mount",
+          "count": 10,
+          "quality": 2
+        },
+        {
+          "name": "Hollowbone",
+          "count": 15,
           "quality": 2
         },
         {
@@ -16,8 +21,8 @@
           "quality": 2
         },
         {
-          "name": "Hollowbone",
-          "count": 15,
+          "name": "Rubber Block",
+          "count": 32,
           "quality": 2
         }
       ]

@@ -6,6 +6,11 @@
     {
       "ingredients": [
         {
+          "name": "Walker Mount",
+          "count": 1,
+          "quality": 1
+        },
+        {
           "name": "Redwood Wood",
           "count": 48,
           "quality": 1
@@ -19,6 +24,6 @@
     }
   ],
   "upgradeInfo": {
-    "slots": 14
+    "slots": 10
   }
 }

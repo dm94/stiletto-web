@@ -6,13 +6,18 @@
     {
       "ingredients": [
         {
+          "name": "Walker Mount",
+          "count": 100,
+          "quality": 4
+        },
+        {
           "name": "Chitin Plate",
           "count": 70,
           "quality": 4
         },
         {
           "name": "Tar",
-          "count": 65,
+          "count": 24,
           "quality": 4
         },
         {
@@ -24,6 +29,6 @@
     }
   ],
   "upgradeInfo": {
-    "bonusHp": 40000
+    "bonusHp": 200000
   }
 }

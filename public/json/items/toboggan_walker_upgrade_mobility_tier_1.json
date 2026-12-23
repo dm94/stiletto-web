@@ -6,8 +6,8 @@
     {
       "ingredients": [
         {
-          "name": "Bone Splinter",
-          "count": 40,
+          "name": "Wooden Gear",
+          "count": 3,
           "quality": 1
         },
         {
@@ -16,8 +16,13 @@
           "quality": 1
         },
         {
-          "name": "Wooden Gear",
-          "count": 3,
+          "name": "Bone Splinter",
+          "count": 40,
+          "quality": 1
+        },
+        {
+          "name": "Walker Mount",
+          "count": 1,
           "quality": 1
         }
       ]

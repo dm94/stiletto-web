@@ -19,6 +19,11 @@
           "name": "Earth Wax",
           "count": 10,
           "quality": 4
+        },
+        {
+          "name": "Walker Mount",
+          "count": 100,
+          "quality": 4
         }
       ]
     }

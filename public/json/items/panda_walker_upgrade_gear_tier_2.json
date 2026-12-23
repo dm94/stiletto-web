@@ -19,6 +19,11 @@
           "name": "Hollowbone",
           "count": 8,
           "quality": 2
+        },
+        {
+          "name": "Walker Mount",
+          "count": 10,
+          "quality": 2
         }
       ]
     }

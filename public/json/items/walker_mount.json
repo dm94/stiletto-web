@@ -1,0 +1,56 @@
+{
+  "name": "Walker Mount",
+  "type": "WalkerMount_C",
+  "category": "Resources",
+  "trade_price": 450,
+  "stackSize": 100,
+  "weight": 0.4,
+  "description": "A specially crafted mechanism which allows Nomads to improve the capabilities of their walkers.",
+  "experiencieReward": 3,
+  "crafting": [
+    {
+      "ingredients": [
+        {
+          "name": "Wooden Gear",
+          "count": 3
+        },
+        {
+          "name": "Earth Wax",
+          "count": 5
+        }
+      ],
+      "time": 300,
+      "station": "Ancient Fabricator"
+    }
+  ],
+  "droppedBy": [
+    {
+      "name": "Big Hotspot Loot T2",
+      "chance": 10,
+      "minQuantity": 1,
+      "maxQuantity": 1,
+      "tier": "T2"
+    },
+    {
+      "name": "Broken Tusker 2",
+      "chance": 25,
+      "minQuantity": 1,
+      "maxQuantity": 1
+    },
+    {
+      "name": "Hard Rupu Camp T2",
+      "chance": 2,
+      "minQuantity": 1,
+      "maxQuantity": 1,
+      "tier": "T2"
+    },
+    {
+      "name": "Treasure Chest T2",
+      "chance": 4,
+      "minQuantity": 1,
+      "maxQuantity": 1,
+      "tier": "T2"
+    }
+  ],
+  "whereToFarm": "Crafted at Ancient Crafting Sites and occasionally found throughout the wastes."
+}

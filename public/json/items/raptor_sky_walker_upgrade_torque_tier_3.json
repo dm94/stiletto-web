@@ -6,6 +6,11 @@
     {
       "ingredients": [
         {
+          "name": "Iron Ore",
+          "count": 32,
+          "quality": 3
+        },
+        {
           "name": "Lightwood",
           "count": 12,
           "quality": 3
@@ -16,8 +21,8 @@
           "quality": 3
         },
         {
-          "name": "Iron Ore",
-          "count": 32,
+          "name": "Walker Mount",
+          "count": 50,
           "quality": 3
         }
       ]

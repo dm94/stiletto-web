@@ -1,6 +1,6 @@
 {
   "name": "Ammo Chest",
-  "parent": "Small Chest",
+  "parent": "ChestAmmoSmal",
   "type": "ChestAmmo_C",
   "category": "Containers",
   "weight": 5.8,
@@ -18,8 +18,8 @@
           "count": 20
         },
         {
-          "name": "Fiber",
-          "count": 40
+          "name": "Rope",
+          "count": 15
         },
         {
           "name": "Wood",
@@ -29,7 +29,7 @@
     }
   ],
   "structureInfo": {
-    "hp": 3750,
-    "type": "Soft"
+    "hp": 2800,
+    "type": "Medium"
   }
 }

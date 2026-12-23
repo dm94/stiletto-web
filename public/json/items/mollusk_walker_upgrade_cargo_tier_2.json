@@ -14,11 +14,16 @@
           "name": "Wood Shaft",
           "count": 40,
           "quality": 2
+        },
+        {
+          "name": "Walker Mount",
+          "count": 10,
+          "quality": 2
         }
       ]
     }
   ],
   "upgradeInfo": {
-    "slots": 18
+    "slots": 12
   }
 }

@@ -270,6 +270,13 @@
       "minQuantity": 20,
       "maxQuantity": 40,
       "source": "extraresources_t2"
+    },
+    {
+      "name": "Walker Mount",
+      "chance": 4,
+      "minQuantity": 1,
+      "maxQuantity": 1,
+      "source": "walkermount_t2"
     }
   ],
   "originalName": "TreasureChest T2"

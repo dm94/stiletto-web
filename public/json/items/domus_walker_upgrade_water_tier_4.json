@@ -6,6 +6,11 @@
     {
       "ingredients": [
         {
+          "name": "Walker Mount",
+          "count": 100,
+          "quality": 4
+        },
+        {
           "name": "Rubber Block",
           "count": 15,
           "quality": 4
@@ -29,6 +34,6 @@
     }
   ],
   "upgradeInfo": {
-    "stackSize": 2100
+    "stackSize": 800
   }
 }

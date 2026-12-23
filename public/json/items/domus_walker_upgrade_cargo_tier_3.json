@@ -6,6 +6,11 @@
     {
       "ingredients": [
         {
+          "name": "Walker Mount",
+          "count": 50,
+          "quality": 3
+        },
+        {
           "name": "Lightwood",
           "count": 75,
           "quality": 3
@@ -24,6 +29,6 @@
     }
   ],
   "upgradeInfo": {
-    "slots": 18
+    "slots": 42
   }
 }

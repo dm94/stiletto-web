@@ -6,8 +6,8 @@
     {
       "ingredients": [
         {
-          "name": "Tar",
-          "count": 20,
+          "name": "Cotton",
+          "count": 55,
           "quality": 1
         },
         {
@@ -16,8 +16,13 @@
           "quality": 1
         },
         {
-          "name": "Cotton",
-          "count": 55,
+          "name": "Tar",
+          "count": 20,
+          "quality": 1
+        },
+        {
+          "name": "Walker Mount",
+          "count": 1,
           "quality": 1
         }
       ]

@@ -14,8 +14,8 @@
   ],
   "rigSlots": {
     "cosmetic": 5,
-    "edgeSmall": 3,
-    "edgeMedium": 1,
+    "edgeSmall": 2,
+    "edgeMedium": 0,
     "edgeLarge": 0,
     "small": 3,
     "medium": 1,

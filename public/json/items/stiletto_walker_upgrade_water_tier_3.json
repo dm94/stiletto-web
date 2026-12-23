@@ -6,6 +6,11 @@
     {
       "ingredients": [
         {
+          "name": "Walker Mount",
+          "count": 50,
+          "quality": 3
+        },
+        {
           "name": "Hide",
           "count": 24,
           "quality": 3
@@ -24,6 +29,6 @@
     }
   ],
   "upgradeInfo": {
-    "stackSize": 140
+    "stackSize": 210
   }
 }

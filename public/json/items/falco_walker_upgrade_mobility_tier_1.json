@@ -19,12 +19,17 @@
           "name": "Reinforced Gear",
           "count": 5,
           "quality": 1
+        },
+        {
+          "name": "Walker Mount",
+          "count": 1,
+          "quality": 1
         }
       ]
     }
   ],
   "upgradeInfo": {
-    "engineTorqueMultiplier": 1.05,
+    "engineTorqueMultiplier": 1.025,
     "sprintingTorqueDiscount": 0.1
   }
 }

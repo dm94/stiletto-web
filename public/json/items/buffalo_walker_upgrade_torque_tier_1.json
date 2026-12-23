@@ -6,13 +6,18 @@
     {
       "ingredients": [
         {
+          "name": "Redwood Wood",
+          "count": 36,
+          "quality": 1
+        },
+        {
           "name": "Earth Wax",
           "count": 17,
           "quality": 1
         },
         {
-          "name": "Redwood Wood",
-          "count": 36,
+          "name": "Walker Mount",
+          "count": 1,
           "quality": 1
         }
       ]

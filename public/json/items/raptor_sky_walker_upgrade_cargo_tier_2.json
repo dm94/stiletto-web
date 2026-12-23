@@ -6,8 +6,13 @@
     {
       "ingredients": [
         {
-          "name": "Hollowbone",
-          "count": 15,
+          "name": "Walker Mount",
+          "count": 10,
+          "quality": 2
+        },
+        {
+          "name": "Lightwood",
+          "count": 12,
           "quality": 2
         },
         {
@@ -16,8 +21,8 @@
           "quality": 2
         },
         {
-          "name": "Lightwood",
-          "count": 12,
+          "name": "Hollowbone",
+          "count": 15,
           "quality": 2
         }
       ]

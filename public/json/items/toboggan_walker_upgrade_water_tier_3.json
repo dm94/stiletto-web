@@ -6,24 +6,29 @@
     {
       "ingredients": [
         {
-          "name": "Leather",
-          "count": 30,
+          "name": "Walker Mount",
+          "count": 50,
           "quality": 3
         },
         {
-          "name": "Salt Rock",
-          "count": 16,
+          "name": "Leather",
+          "count": 30,
           "quality": 3
         },
         {
           "name": "Earth Wax",
           "count": 28,
           "quality": 3
+        },
+        {
+          "name": "Salt Rock",
+          "count": 16,
+          "quality": 3
         }
       ]
     }
   ],
   "upgradeInfo": {
-    "stackSize": 160
+    "stackSize": 150
   }
 }

@@ -286,29 +286,22 @@
       "source": "components_t1"
     },
     {
-      "name": "Firefly Walker Rig T2 Schematic",
-      "chance": 0.20833334,
-      "minQuantity": 1,
-      "maxQuantity": 1,
-      "source": "rigs_t1"
-    },
-    {
       "name": "Dinghy Walker Rig T2 Schematic",
-      "chance": 0.20833334,
-      "minQuantity": 1,
-      "maxQuantity": 1,
-      "source": "rigs_t1"
-    },
-    {
-      "name": "Firefly Walker Rig T3 Schematic",
-      "chance": 0.041666665,
+      "chance": 0.349162025,
       "minQuantity": 1,
       "maxQuantity": 1,
       "source": "rigs_t1"
     },
     {
       "name": "Dinghy Walker Rig T3 Schematic",
-      "chance": 0.041666665,
+      "chance": 0.10055865000000001,
+      "minQuantity": 1,
+      "maxQuantity": 1,
+      "source": "rigs_t1"
+    },
+    {
+      "name": "Stiletto Walker Rig T2 Schematic",
+      "chance": 0.05027932500000001,
       "minQuantity": 1,
       "maxQuantity": 1,
       "source": "rigs_t1"

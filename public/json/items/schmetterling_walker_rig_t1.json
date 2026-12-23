@@ -5,8 +5,8 @@
   "description": "Schmetterling Walker",
   "rigSlots": {
     "cosmetic": 20,
-    "edgeSmall": 5,
-    "edgeMedium": 3,
+    "edgeSmall": 3,
+    "edgeMedium": 2,
     "edgeLarge": 1,
     "small": 18,
     "medium": 4,

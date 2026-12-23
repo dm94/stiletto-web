@@ -19,11 +19,16 @@
           "name": "Iron Nails",
           "count": 45,
           "quality": 4
+        },
+        {
+          "name": "Walker Mount",
+          "count": 100,
+          "quality": 4
         }
       ]
     }
   ],
   "upgradeInfo": {
-    "slots": 30
+    "slots": 20
   }
 }

@@ -6,6 +6,11 @@
     {
       "ingredients": [
         {
+          "name": "Walker Mount",
+          "count": 10,
+          "quality": 4
+        },
+        {
           "name": "Rupu Pelt",
           "count": 3,
           "quality": 4
@@ -24,6 +29,6 @@
     }
   ],
   "upgradeInfo": {
-    "stackSize": 80
+    "stackSize": 120
   }
 }

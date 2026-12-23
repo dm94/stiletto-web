@@ -11,13 +11,18 @@
           "quality": 4
         },
         {
+          "name": "Bone Splinter",
+          "count": 15,
+          "quality": 4
+        },
+        {
           "name": "Redwood Wood",
           "count": 45,
           "quality": 4
         },
         {
-          "name": "Bone Splinter",
-          "count": 15,
+          "name": "Walker Mount",
+          "count": 100,
           "quality": 4
         }
       ]

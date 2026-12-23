@@ -6,19 +6,24 @@
     {
       "ingredients": [
         {
-          "name": "Wood Shaft",
-          "count": 45,
+          "name": "Walker Mount",
+          "count": 1,
           "quality": 1
         },
         {
           "name": "Rope",
           "count": 22,
           "quality": 1
+        },
+        {
+          "name": "Wood Shaft",
+          "count": 45,
+          "quality": 1
         }
       ]
     }
   ],
   "upgradeInfo": {
-    "stackSize": 160
+    "stackSize": 30
   }
 }

@@ -6,6 +6,11 @@
     {
       "ingredients": [
         {
+          "name": "Walker Mount",
+          "count": 5,
+          "quality": 3
+        },
+        {
           "name": "Fiber Weave",
           "count": 20,
           "quality": 3
@@ -24,6 +29,6 @@
     }
   ],
   "upgradeInfo": {
-    "slots": 18
+    "slots": 12
   }
 }

@@ -11,19 +11,24 @@
           "quality": 3
         },
         {
+          "name": "Triple Stitch Fabric",
+          "count": 22,
+          "quality": 3
+        },
+        {
           "name": "Wood Shaft",
           "count": 40,
           "quality": 3
         },
         {
-          "name": "Triple Stitch Fabric",
-          "count": 22,
+          "name": "Walker Mount",
+          "count": 50,
           "quality": 3
         }
       ]
     }
   ],
   "upgradeInfo": {
-    "slots": 28
+    "slots": 18
   }
 }

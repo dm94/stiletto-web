@@ -6,6 +6,11 @@
     {
       "ingredients": [
         {
+          "name": "Bone Glue",
+          "count": 10,
+          "quality": 3
+        },
+        {
           "name": "Rupu Pelt",
           "count": 15,
           "quality": 3
@@ -16,8 +21,8 @@
           "quality": 3
         },
         {
-          "name": "Bone Glue",
-          "count": 10,
+          "name": "Walker Mount",
+          "count": 50,
           "quality": 3
         }
       ]

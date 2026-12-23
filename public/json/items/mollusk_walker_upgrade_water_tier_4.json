@@ -7,7 +7,7 @@
       "ingredients": [
         {
           "name": "Nomad Cloth",
-          "count": 15,
+          "count": 6,
           "quality": 4
         },
         {
@@ -17,13 +17,18 @@
         },
         {
           "name": "Wood Shaft",
-          "count": 48,
+          "count": 12,
+          "quality": 4
+        },
+        {
+          "name": "Walker Mount",
+          "count": 100,
           "quality": 4
         }
       ]
     }
   ],
   "upgradeInfo": {
-    "stackSize": 160
+    "stackSize": 120
   }
 }

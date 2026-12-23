@@ -6,13 +6,18 @@
     {
       "ingredients": [
         {
-          "name": "Wood",
-          "count": 20,
+          "name": "Walker Mount",
+          "count": 5,
           "quality": 3
         },
         {
           "name": "Fiber",
           "count": 15,
+          "quality": 3
+        },
+        {
+          "name": "Wood",
+          "count": 20,
           "quality": 3
         },
         {
@@ -24,6 +29,6 @@
     }
   ],
   "upgradeInfo": {
-    "slots": 14
+    "slots": 8
   }
 }

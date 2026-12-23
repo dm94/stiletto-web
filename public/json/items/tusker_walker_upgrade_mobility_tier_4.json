@@ -6,13 +6,18 @@
     {
       "ingredients": [
         {
-          "name": "Obsidian",
-          "count": 38,
+          "name": "Walker Mount",
+          "count": 100,
           "quality": 4
         },
         {
           "name": "Reinforced Gear",
           "count": 5,
+          "quality": 4
+        },
+        {
+          "name": "Obsidian",
+          "count": 38,
           "quality": 4
         },
         {

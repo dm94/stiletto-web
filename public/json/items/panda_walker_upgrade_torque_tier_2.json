@@ -19,6 +19,11 @@
           "name": "Lightwood",
           "count": 55,
           "quality": 2
+        },
+        {
+          "name": "Walker Mount",
+          "count": 10,
+          "quality": 2
         }
       ]
     }

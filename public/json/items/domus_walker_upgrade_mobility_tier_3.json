@@ -19,6 +19,11 @@
           "name": "Shardrock",
           "count": 23,
           "quality": 3
+        },
+        {
+          "name": "Walker Mount",
+          "count": 50,
+          "quality": 3
         }
       ]
     }

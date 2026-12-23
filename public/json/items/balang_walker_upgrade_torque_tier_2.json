@@ -6,23 +6,8 @@
     {
       "ingredients": [
         {
-          "name": "Bone Splinter",
-          "count": 15,
-          "quality": 2
-        },
-        {
-          "name": "Fiber",
-          "count": 65,
-          "quality": 2
-        },
-        {
-          "name": "Wood",
-          "count": 60,
-          "quality": 2
-        },
-        {
-          "name": "Rope",
-          "count": 12,
+          "name": "Walker Mount",
+          "count": 10,
           "quality": 2
         }
       ]

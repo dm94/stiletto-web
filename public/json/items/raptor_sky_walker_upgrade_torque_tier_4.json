@@ -11,13 +11,18 @@
           "quality": 4
         },
         {
+          "name": "Iron Ore",
+          "count": 32,
+          "quality": 4
+        },
+        {
           "name": "Lightwood",
           "count": 12,
           "quality": 4
         },
         {
-          "name": "Iron Ore",
-          "count": 32,
+          "name": "Walker Mount",
+          "count": 100,
           "quality": 4
         }
       ]

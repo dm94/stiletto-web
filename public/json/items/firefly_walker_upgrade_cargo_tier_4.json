@@ -6,8 +6,13 @@
     {
       "ingredients": [
         {
-          "name": "Wood",
-          "count": 20,
+          "name": "Walker Mount",
+          "count": 10,
+          "quality": 4
+        },
+        {
+          "name": "Stone",
+          "count": 10,
           "quality": 4
         },
         {
@@ -16,14 +21,14 @@
           "quality": 4
         },
         {
-          "name": "Stone",
-          "count": 10,
+          "name": "Wood",
+          "count": 20,
           "quality": 4
         }
       ]
     }
   ],
   "upgradeInfo": {
-    "slots": 20
+    "slots": 10
   }
 }

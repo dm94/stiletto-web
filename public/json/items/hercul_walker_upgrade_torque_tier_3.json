@@ -6,23 +6,8 @@
     {
       "ingredients": [
         {
-          "name": "Ceramic Shard",
-          "count": 48,
-          "quality": 3
-        },
-        {
-          "name": "Rupu Vine",
-          "count": 56,
-          "quality": 3
-        },
-        {
-          "name": "Rope",
-          "count": 40,
-          "quality": 3
-        },
-        {
-          "name": "Wood",
-          "count": 128,
+          "name": "Walker Mount",
+          "count": 50,
           "quality": 3
         }
       ]

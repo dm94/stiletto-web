@@ -6,23 +6,23 @@
     {
       "ingredients": [
         {
-          "name": "Ceramic Shard",
-          "count": 40,
+          "name": "Walker Mount",
+          "count": 50,
           "quality": 3
         },
         {
-          "name": "Nomad Cloth",
-          "count": 20,
+          "name": "Fiber",
+          "count": 32,
           "quality": 3
         },
         {
-          "name": "Wood Shaft",
-          "count": 56,
+          "name": "Wood",
+          "count": 48,
           "quality": 3
         },
         {
           "name": "Stone",
-          "count": 80,
+          "count": 16,
           "quality": 3
         }
       ]

@@ -57,7 +57,7 @@
   ],
   "projectileDamage": {
     "damage": 150,
-    "penetration": 15,
+    "penetration": 40,
     "effectivenessVsSoak": 120,
     "effectivenessVsReduce": 150
   },

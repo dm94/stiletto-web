@@ -7,17 +7,22 @@
       "ingredients": [
         {
           "name": "Bone Splinter",
-          "count": 28,
-          "quality": 2
-        },
-        {
-          "name": "Earth Wax",
           "count": 14,
           "quality": 2
         },
         {
           "name": "Wood Shaft",
           "count": 8,
+          "quality": 2
+        },
+        {
+          "name": "Earth Wax",
+          "count": 28,
+          "quality": 2
+        },
+        {
+          "name": "Walker Mount",
+          "count": 10,
           "quality": 2
         }
       ]

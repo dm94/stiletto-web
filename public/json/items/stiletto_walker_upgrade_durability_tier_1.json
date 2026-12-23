@@ -11,19 +11,24 @@
           "quality": 1
         },
         {
+          "name": "Bone Glue",
+          "count": 18,
+          "quality": 1
+        },
+        {
           "name": "Triple Stitch Fabric",
           "count": 18,
           "quality": 1
         },
         {
-          "name": "Bone Glue",
-          "count": 18,
+          "name": "Walker Mount",
+          "count": 1,
           "quality": 1
         }
       ]
     }
   ],
   "upgradeInfo": {
-    "bonusHp": 1000
+    "bonusHp": 10000
   }
 }

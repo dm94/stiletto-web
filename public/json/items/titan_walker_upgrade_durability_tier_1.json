@@ -19,11 +19,16 @@
           "name": "Reinforced Plank",
           "count": 38,
           "quality": 1
+        },
+        {
+          "name": "Walker Mount",
+          "count": 1,
+          "quality": 1
         }
       ]
     }
   ],
   "upgradeInfo": {
-    "bonusHp": 5000
+    "bonusHp": 40000
   }
 }

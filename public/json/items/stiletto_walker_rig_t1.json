@@ -5,8 +5,8 @@
   "description": "Stiletto Walker",
   "rigSlots": {
     "cosmetic": 10,
-    "edgeSmall": 3,
-    "edgeMedium": 0,
+    "edgeSmall": 1,
+    "edgeMedium": 1,
     "edgeLarge": 0,
     "small": 5,
     "medium": 2,

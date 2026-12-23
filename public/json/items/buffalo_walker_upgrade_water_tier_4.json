@@ -6,8 +6,13 @@
     {
       "ingredients": [
         {
-          "name": "Leather",
-          "count": 17,
+          "name": "Walker Mount",
+          "count": 100,
+          "quality": 4
+        },
+        {
+          "name": "Charcoal",
+          "count": 25,
           "quality": 4
         },
         {
@@ -16,14 +21,14 @@
           "quality": 4
         },
         {
-          "name": "Charcoal",
-          "count": 25,
+          "name": "Leather",
+          "count": 17,
           "quality": 4
         }
       ]
     }
   ],
   "upgradeInfo": {
-    "stackSize": 350
+    "stackSize": 400
   }
 }

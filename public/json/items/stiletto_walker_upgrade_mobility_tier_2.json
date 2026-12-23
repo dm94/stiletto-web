@@ -11,13 +11,18 @@
           "quality": 2
         },
         {
-          "name": "Wood Shaft",
-          "count": 8,
+          "name": "Walker Mount",
+          "count": 10,
           "quality": 2
         },
         {
           "name": "Palm Leaves",
           "count": 28,
+          "quality": 2
+        },
+        {
+          "name": "Wood Shaft",
+          "count": 8,
           "quality": 2
         }
       ]

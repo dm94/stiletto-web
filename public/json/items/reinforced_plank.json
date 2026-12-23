@@ -12,21 +12,6 @@
       "ingredients": [
         {
           "name": "Wood",
-          "count": 50
-        },
-        {
-          "name": "Iron Ingot",
-          "count": 1
-        }
-      ],
-      "output": 5,
-      "time": 250,
-      "station": "Ancient Fabricator"
-    },
-    {
-      "ingredients": [
-        {
-          "name": "Wood",
           "count": 15
         },
         {
