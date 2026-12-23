@@ -1,6 +1,6 @@
 {
   "name": "Ammo Chest",
-  "parent": "ChestAmmoSmal",
+  "parent": "Small Ammo Chest",
   "type": "ChestAmmo_C",
   "category": "Containers",
   "weight": 5.8,

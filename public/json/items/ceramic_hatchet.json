@@ -1,6 +1,6 @@
 {
   "name": "Ceramic Hatchet",
-  "parent": "OneHandedBoneAxe",
+  "parent": "Rawbone Hand Axe",
   "type": "OneHandedZirconiumAxe_C",
   "category": "Weapons",
   "trade_price": 56.2,

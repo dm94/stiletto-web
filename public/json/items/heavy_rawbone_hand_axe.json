@@ -1,6 +1,6 @@
 {
   "name": "Heavy Rawbone Hand Axe",
-  "parent": "OneHandedBoneAxe",
+  "parent": "Rawbone Hand Axe",
   "type": "LargeBoneAxe_C",
   "category": "Weapons",
   "trade_price": 10.7,
