@@ -309,6 +309,8 @@
   "techTree.toggleLearned": "Alternar aprendido",
   "techTree.level": "Nivel",
   "techTree.pointsCost": "Coste de puntos",
+  "techTree.fullscreen": "Pantalla completa",
+  "techTree.exitFullscreen": "Salir de pantalla completa",
   "common.privacyPolicy": "Política de privacidad",
   "walkers.searchWalkers": "Buscar walkers",
   "common.yes": "Sí",

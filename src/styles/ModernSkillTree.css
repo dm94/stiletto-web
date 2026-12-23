@@ -23,6 +23,21 @@
   width: 100%;
 }
 
+.modern-skill-tree.fullscreen {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  min-height: 100vh;
+  padding: 12px;
+  border: none;
+  border-radius: 0;
+}
+
+.modern-skill-tree.fullscreen .skill-tree-wrapper {
+  flex: 1;
+  min-height: 0;
+}
+
 /* Node styling */
 .skill-node {
   position: absolute;

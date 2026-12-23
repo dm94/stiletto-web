@@ -309,6 +309,8 @@
   "techTree.toggleLearned": "Toggle learned",
   "techTree.level": "Level",
   "techTree.pointsCost": "Points Cost",
+  "techTree.fullscreen": "전체 화면",
+  "techTree.exitFullscreen": "전체 화면 종료",
   "common.privacyPolicy": "Privacy Policy",
   "walkers.searchWalkers": "Search Walkers",
   "common.yes": "Yes",

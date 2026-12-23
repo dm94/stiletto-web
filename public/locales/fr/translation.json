@@ -309,6 +309,8 @@
   "techTree.toggleLearned": "Activer/désactiver les apprenants",
   "techTree.level": "Niveau",
   "techTree.pointsCost": "Coût des points",
+  "techTree.fullscreen": "Plein écran",
+  "techTree.exitFullscreen": "Quitter le plein écran",
   "common.privacyPolicy": "Politique de confidentialité",
   "walkers.searchWalkers": "Rechercher marcheurs",
   "common.yes": "Oui",
